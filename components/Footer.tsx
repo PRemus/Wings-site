@@ -11,6 +11,7 @@ const productLinks = [
 ];
 
 const legalLinks = [
+  { label: "Delete account", href: "/delete-account" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms of Service", href: "/terms-of-service" },
   { label: "Cookie Policy", href: "/cookie-policy" },

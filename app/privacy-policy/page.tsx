@@ -763,6 +763,11 @@ export default function PrivacyPolicyPage() {
               title="How Can You Review, Update, or Delete the Data We Collect From You?"
             >
               <p>
+                To request deletion of your Wings account without the installed app,
+                visit our <Link href="/delete-account" className="text-cyan-400 hover:text-cyan-300">account deletion page</Link>.
+                You can also use Settings → Account data → Delete account inside Wings.
+              </p>
+              <p>
                 You may have the right to request access to the personal
                 information we collect, details on processing, correct
                 inaccuracies, or delete personal information, and withdraw
@@ -863,8 +868,9 @@ function ProviderList() {
     ["Subscription entitlement and status management", "RevenueCat"],
     ["Android and web trainer subscription payment processing", "Stripe"],
     ["Client-to-trainer coaching package payments", "Stripe Connect"],
-    ["Web and Mobile Analytics", "Google Analytics for Firebase"],
-    ["Website Performance Monitoring", "Firebase Crash Reporting"],
+    ["Mobile analytics", "Google Analytics for Firebase"],
+    ["Mobile crash reporting", "Firebase Crashlytics"],
+    ["Mobile performance monitoring", "Firebase Performance Monitoring"],
     ["Backend, database, authentication and file storage", "Supabase"],
     ["Push notifications", "Expo Push Notifications"],
     ["Push notification delivery", "Firebase Cloud Messaging"],
