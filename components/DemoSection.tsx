@@ -1,48 +1,65 @@
+import Image from "next/image";
+import { Film } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
-import {
-  SectionHeading,
-  VideoPlaceholder,
-} from "@/components/marketing/MarketingUI";
-
-const demos = [
-  {
-    title: "Creating a workout plan",
-    description:
-      "See how a trainer builds, structures, and assigns a complete workout program.",
-  },
-  {
-    title: "Creating a nutrition plan",
-    description:
-      "See how nutrition guidance is created and delivered inside the coaching workflow.",
-  },
-  {
-    title: "Client app experience",
-    description:
-      "See how clients follow plans, log activity, message their trainer, and review progress.",
-  },
-];
+import { SectionHeading } from "@/components/marketing/MarketingUI";
+import { productDemos } from "@/lib/marketing";
 
 export default function DemoSection() {
   return (
-    <RevealSection
-      id="demo"
-      className="relative px-4 py-24 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto max-w-7xl">
+    <RevealSection id="demo" className="marketing-section demo-section">
+      <div className="marketing-container">
         <SectionHeading
-          eyebrow="Product demos"
-          title="See Wings in action"
-          description="Short, focused walkthroughs will show the complete trainer and client workflow. The final product videos will be added here."
+          eyebrow="A CLOSER LOOK"
+          title="See Wings in Action"
+          description="Explore how Wings makes everyday coaching simpler."
         />
-
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          {demos.map((demo) => (
-            <VideoPlaceholder
-              key={demo.title}
-              title={demo.title}
-              description={demo.description}
-              className="reveal aspect-video rounded-lg"
-            />
+        <div className="demo-grid">
+          {productDemos.map((demo, index) => (
+            <article key={demo.id} className="demo-item reveal">
+              <div className="demo-media">
+                {demo.src ? (
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={demo.poster}
+                    aria-label={demo.title}
+                  >
+                    <source src={demo.src} type="video/mp4" />
+                    {demo.captions && (
+                      <track
+                        kind="captions"
+                        src={demo.captions}
+                        srcLang="en"
+                        label="English"
+                        default
+                      />
+                    )}
+                    Your browser does not support video playback.{" "}
+                    <a href={demo.src}>Download {demo.title}</a>.
+                  </video>
+                ) : (
+                  <>
+                    <Image
+                      src={demo.poster}
+                      alt={`Preview of ${demo.title.toLowerCase()} inside the Wings app`}
+                      fill
+                      sizes="(max-width: 700px) 100vw, 33vw"
+                    />
+                    <span className="demo-coming">
+                      <Film size={12} aria-hidden="true" /> Video coming soon
+                    </span>
+                  </>
+                )}
+              </div>
+              <div className="demo-caption">
+                <span className="demo-number">0{index + 1}</span>
+                <div>
+                  <h3>{demo.title}</h3>
+                  <p>{demo.description}</p>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

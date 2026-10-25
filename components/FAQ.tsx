@@ -1,78 +1,82 @@
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { Plus } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
 import { SectionHeading } from "@/components/marketing/MarketingUI";
 
 const faqs = [
   {
-    question: "Who is Wings for?",
+    question: "Who is Wings built for?",
     answer:
-      "Wings is built for personal trainers, online coaches, and fitness professionals who manage clients and want workouts, nutrition, scheduling, communication, and progress in one system.",
+      "Personal trainers, online coaches and the clients they work with. Whether your sessions happen in the gym or online, Wings keeps your coaching workflow together.",
   },
   {
-    question: "Can clients use the app for free?",
+    question: "Do my clients need a subscription?",
     answer:
-      "Yes. Trainers choose a paid plan based on their active-client capacity. Invited clients use the Wings client experience without purchasing a subscription.",
+      "No. Trainer subscriptions are based on your active-client capacity. Your clients can use the Wings client app without buying a Wings subscription. Any coaching packages you offer are separate.",
   },
   {
-    question: "Can I create workout templates?",
+    question: "Can I use Wings on iPhone and Android?",
     answer:
-      "Yes. Trainers can reuse structured workout templates and adapt them for each client's goals and current program.",
+      "Yes. Wings is available on the App Store and Google Play. An Apple Watch companion works with the iPhone app during active workouts.",
   },
   {
-    question: "Can I create nutrition plans?",
+    question: "What's the difference between Starter and Pro?",
     answer:
-      "Yes. Wings supports trainer-created nutrition programs and gives clients a clear place to follow and log their nutrition activity.",
+      "Both plans include workout and nutrition planning, templates, progress tracking and communication. Starter supports up to 5 active clients; Pro supports up to 30.",
   },
   {
-    question: "Can clients track meals and progress?",
+    question: "Can I reuse my workout and nutrition plans?",
     answer:
-      "Yes. Clients can log meal activity, workouts, measurements, and other progress information for their trainer to review.",
+      "Yes. Build reusable workout and meal templates, then personalize exercises, set types, portions and targets for each client.",
   },
   {
-    question: "Does Wings support progress photos?",
+    question: "How do subscriptions and payments work?",
     answer:
-      "Yes. Clients can upload private progress photos that stay organized within their coaching relationship.",
+      "Trainer plans are available through the website and supported app stores. Website checkout is hosted by Stripe. Coaching package payments use Stripe, with trainers connecting their own account. Manage or cancel your subscription through the provider you purchased it from.",
   },
   {
-    question: "Can I cancel anytime?",
+    question: "Can I try Wings before paying?",
     answer:
-      "Yes. Trainer subscriptions can be managed or canceled through the secure Stripe Customer Portal.",
+      "New trainer web subscriptions include a 14-day trial. Trial eligibility on iOS and Android is shown by the app store before purchase. Changing an existing plan does not start a second trial.",
   },
   {
-    question: "Is there a free trial?",
+    question: "Which languages does Wings support?",
     answer:
-      "Yes. New trainer subscriptions include a 14-day free trial. Existing subscriptions do not receive a second trial when changing plans.",
+      "Wings supports English, Romanian, Italian, German, French and Spanish. You can choose your language in the app settings.",
   },
 ];
 
 export default function FAQ() {
   return (
-    <RevealSection
-      id="faq"
-      className="px-4 py-24 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto max-w-4xl">
-        <SectionHeading
-          eyebrow="Frequently asked questions"
-          title="The details trainers ask before getting started"
-        />
-
-        <div className="reveal mt-14 border-t border-white/10">
+    <RevealSection id="faq" className="marketing-section faq-section">
+      <div className="marketing-container faq-layout">
+        <div>
+          <SectionHeading
+            eyebrow="A LITTLE MORE CLARITY"
+            title={
+              <>
+                Good questions.
+                <br />
+                Straight answers.
+              </>
+            }
+          />
+          <p className="faq-contact">
+            Something else on your mind?
+            <br />
+            <Link href="/support" className="text-link">
+              Talk to Wings support
+            </Link>
+          </p>
+        </div>
+        <div className="faq-list reveal">
           {faqs.map((faq) => (
-            <details
-              key={faq.question}
-              className="group border-b border-white/10"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-6 text-left text-base font-semibold text-white">
+            <details key={faq.question}>
+              <summary>
                 {faq.question}
-                <ChevronDown
-                  className="h-5 w-5 shrink-0 text-slate-500 transition-transform group-open:rotate-180"
-                  aria-hidden="true"
-                />
+                <Plus size={18} aria-hidden="true" />
               </summary>
-              <p className="max-w-3xl pb-6 pr-10 text-sm leading-7 text-slate-400">
-                {faq.answer}
-              </p>
+              <p>{faq.answer}</p>
             </details>
           ))}
         </div>

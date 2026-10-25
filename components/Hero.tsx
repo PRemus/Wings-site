@@ -1,89 +1,67 @@
+import { ArrowDown, Check, MoveUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, Check, Play } from "lucide-react";
-import { VideoPlaceholder } from "@/components/marketing/MarketingUI";
+import StoreLinks from "@/components/marketing/StoreLinks";
+import ProductPhone from "@/components/marketing/ProductPhone";
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden border-b border-white/5 px-4 pb-16 pt-24 sm:px-6 sm:pt-28 lg:px-8"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-          maskImage:
-            "linear-gradient(to bottom, black 0%, black 65%, transparent 100%)",
-        }}
-      />
-
-      <div className="relative mx-auto max-w-7xl">
-        <div className="mx-auto max-w-5xl text-center">
-          <div className="mb-6 flex justify-center">
-            <Image
-              src="/wings-logo.png"
-              alt="Wings"
-              width={76}
-              height={51}
-              className="h-auto object-contain drop-shadow-[0_0_28px_rgba(34,211,238,0.24)]"
-              priority
-            />
-          </div>
-
-          <p className="mb-5 text-sm font-semibold text-emerald-300">
-            Coaching software for trainers who want one clear system
-          </p>
-          <h1 className="text-4xl font-extrabold leading-[1.08] text-white sm:text-6xl">
-            The all-in-one coaching platform for personal trainers
-          </h1>
-          <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-slate-300 sm:text-xl sm:leading-8">
-            Create workout plans, build nutrition programs, schedule sessions,
-            chat with clients, and track progress from one powerful app.
-          </p>
-
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link
-              href="/pricing"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-emerald-400 px-6 text-sm font-bold text-slate-950 transition-colors hover:bg-emerald-300"
-            >
-              Start Free Trial
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href="#demo"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-semibold text-white transition-colors hover:bg-white/[0.08]"
-            >
-              <Play className="h-4 w-4" aria-hidden="true" />
-              Watch Demo
-            </a>
-          </div>
-
+    <section id="home" className="wings-hero">
+      <div className="hero-copy marketing-container">
+        <div className="hero-brand">
+          <Image src="/wings-logo.png" alt="" width={46} height={26} />
+          <strong>Wings</strong>
+          <span>Fly to your goals.</span>
         </div>
-
-        <VideoPlaceholder
-          hero
-          title="Wings app preview"
-          description="A short product film will be added here."
-          className="mt-10 aspect-[16/9] min-h-[320px] rounded-lg shadow-2xl shadow-black/40 sm:aspect-[16/7]"
-        />
-
-        <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-500 sm:text-sm">
-          {["14 days free", "Clients use Wings free", "Cancel anytime"].map(
-            (item) => (
-              <span key={item} className="inline-flex items-center gap-2">
-                <Check
-                  className="h-3.5 w-3.5 text-emerald-400"
-                  aria-hidden="true"
-                />
-                {item}
-              </span>
-            )
-          )}
+        <h1>
+          <span>Coach smarter.</span>
+          <span className="hero-line-accent">Grow faster.</span>
+        </h1>
+        <p className="hero-description">
+          Manage workouts, nutrition, client progress, communication and
+          payments — all in one place.
+        </p>
+        <StoreLinks />
+        <p className="hero-availability">
+          <Check size={13} aria-hidden="true" /> Available on iOS &amp; Android{" "}
+          <span>·</span> Free for your clients
+        </p>
+      </div>
+      <div className="hero-product marketing-container">
+        <div className="hero-side-note">
+          <span className="tiny-label">THE WINGS WORKSPACE</span>
+          <p>
+            Less admin.
+            <br />
+            More coaching.
+          </p>
+          <span className="note-line" />
         </div>
+        <div className="hero-phones" aria-label="Inside the Wings coaching app">
+          <ProductPhone screen="workout" className="hero-phone-left" eager />
+          <ProductPhone
+            screen="dashboard"
+            className="hero-phone-center"
+            eager
+          />
+          <ProductPhone screen="meal" className="hero-phone-right" eager />
+        </div>
+        <a href="#features" className="hero-explore">
+          <span className="hero-explore-icon">
+            <MoveUpRight size={20} aria-hidden="true" />
+          </span>
+          <span>
+            Built around you.
+            <br />
+            <strong>And every client.</strong>
+          </span>
+        </a>
+      </div>
+      <div className="hero-bottom marketing-container">
+        <span>YOUR COACHING. CONNECTED.</span>
+        <a href="#features">
+          Explore Wings <ArrowDown size={14} aria-hidden="true" />
+        </a>
+        <span>FLY TO YOUR GOALS</span>
       </div>
     </section>
   );

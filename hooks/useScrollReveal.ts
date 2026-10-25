@@ -8,6 +8,8 @@ export function useScrollReveal() {
   useEffect(() => {
     const elements = ref.current?.querySelectorAll<HTMLElement>(".reveal");
     if (!elements?.length) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motion.matches || !("IntersectionObserver" in window)) return;
 
     // Mark elements as animatable (progressive enhancement)
     elements.forEach((el) => el.classList.add("animating"));
@@ -21,11 +23,21 @@ export function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const stopMotion = () => {
+      if (motion.matches) {
+        observer.disconnect();
+        elements.forEach((el) => el.classList.remove("animating"));
+      }
+    };
+    motion.addEventListener("change", stopMotion);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", stopMotion);
+    };
   }, []);
 
   return ref;

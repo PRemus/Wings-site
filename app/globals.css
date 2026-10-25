@@ -6,8 +6,8 @@
   --color-brand-green: #10B981;
   --color-brand-lime: #84CC16;
   --color-brand-gold: #EAB308;
-  --color-bg-primary: #060B18;
-  --color-bg-card: #0F172A;
+  --color-bg-primary: #0F172A;
+  --color-bg-card: #1E293B;
   --color-bg-card-hover: #111827;
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --animate-float: float 6s ease-in-out infinite;
@@ -69,7 +69,7 @@ html {
 }
 
 body {
-  background-color: #060B18;
+  background-color: #0F172A;
   color: #F8FAFC;
 }
 
@@ -149,7 +149,7 @@ body {
 
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #060B18; }
+::-webkit-scrollbar-track { background: #0F172A; }
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(180deg, #3B82F6, #10B981);
   border-radius: 3px;

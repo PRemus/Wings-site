@@ -1,74 +1,109 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const links = [
+  { title: "The platform", href: "/#features" },
+  { title: "How it works", href: "/#how-it-works" },
+  { title: "Demos", href: "/#demo" },
+  { title: "Pricing", href: "/#pricing" },
+];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
+    if (!open) return;
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    const closeOnDesktop = () => {
+      if (window.innerWidth >= 960) setOpen(false);
+    };
+    document.addEventListener("keydown", escape);
+    window.addEventListener("resize", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      window.removeEventListener("resize", closeOnDesktop);
+    };
+  }, [open]);
   return (
-    <header
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "border-b border-white/10 bg-[#060b18]/90 shadow-xl shadow-black/20 backdrop-blur-xl"
-          : "bg-[#060b18]/60 backdrop-blur-md"
-      }`}
-    >
+    <header className="wings-header">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <nav
+        className="marketing-container nav-inner"
         aria-label="Primary navigation"
-        className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
       >
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Wings home">
-          <Image
-            src="/wings-logo.png"
-            alt=""
-            width={42}
-            height={28}
-            className="h-auto object-contain"
-            priority
-          />
-          <span className="text-lg font-bold text-white">Wings</span>
+        <Link href="/" className="wings-wordmark" aria-label="Wings home">
+          <Image src="/wings-logo.png" alt="" width={46} height={26} preload />
+          <span>
+            Wings<span className="wordmark-dot">.</span>
+          </span>
         </Link>
-
-        <div className="hidden items-center gap-7 text-sm font-medium text-slate-400 md:flex">
-          <a href="#features" className="transition-colors hover:text-white">
-            Features
-          </a>
-          <a href="#how-it-works" className="transition-colors hover:text-white">
-            How it works
-          </a>
-          <a href="#demo" className="transition-colors hover:text-white">
-            Demo
-          </a>
-          <a href="#pricing" className="transition-colors hover:text-white">
-            Pricing
-          </a>
+        <div className="nav-desktop">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.title}
+            </Link>
+          ))}
+        </div>
+        <div className="nav-actions">
+          <Link href="/login?redirect=/trainer/billing" className="nav-login">
+            Trainer login <ArrowUpRight size={14} aria-hidden="true" />
+          </Link>
+          <Link href="/#download" className="marketing-button nav-download">
+            Get Wings <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
+          <button
+            ref={menuButton}
+            type="button"
+            className="menu-toggle"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </nav>
+      {open && (
+        <nav
+          id="mobile-navigation"
+          className="nav-mobile"
+          aria-label="Mobile navigation"
+        >
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+            >
+              {link.title}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          ))}
           <Link
             href="/login?redirect=/trainer/billing"
-            className="transition-colors hover:text-white"
+            onClick={() => setOpen(false)}
           >
             Trainer login
+            <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-        </div>
-
-        <Link
-          href="/pricing"
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-emerald-400 px-4 text-sm font-bold text-slate-950 transition-colors hover:bg-emerald-300"
-        >
-          <span className="hidden sm:inline">Start Free Trial</span>
-          <span className="sm:hidden">Start trial</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </nav>
+          <Link href="/support" onClick={() => setOpen(false)}>
+            Support
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }

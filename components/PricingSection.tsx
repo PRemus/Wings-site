@@ -1,96 +1,88 @@
 import Link from "next/link";
-import { ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Check, Users } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
 import { SectionHeading } from "@/components/marketing/MarketingUI";
-import { trainerPlans } from "@/lib/plans";
+import { trainerPlans, type PlanKey } from "@/lib/plans";
+
+const comparisonPrices: Record<PlanKey, number> = { starter: 20, pro: 35 };
 
 export default function PricingSection() {
   return (
-    <RevealSection
-      id="pricing"
-      className="border-y border-white/5 bg-white/[0.015] px-4 py-24 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Simple trainer pricing"
-          title="Choose the capacity that fits your coaching business"
-          description="Clients never pay. Every new trainer subscription starts with a 14-day free trial and secure Stripe checkout."
-        />
-
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
-          {trainerPlans.map((plan, index) => (
+    <RevealSection id="pricing" className="marketing-section pricing-section">
+      <div className="marketing-container pricing-layout">
+        <div className="pricing-intro">
+          <SectionHeading
+            eyebrow="EARLY BIRD PRICING"
+            title={
+              <>
+                Serious coaching.
+                <br />
+                Simple pricing.
+              </>
+            }
+            description="Early bird prices for trainers getting started with Wings. Choose the client capacity that fits your business."
+          />
+          <p className="pricing-trial">
+            <span />
+            14-day trial for new web subscriptions
+          </p>
+          <p className="pricing-client-note">
+            <Users size={19} aria-hidden="true" />
+            <span>
+              Your clients use Wings free.
+              <br />
+              <small>Coaching packages are purchased separately.</small>
+            </span>
+          </p>
+        </div>
+        <div className="pricing-grid">
+          {trainerPlans.map((plan) => (
             <article
               key={plan.key}
-              className={`reveal flex min-h-[500px] flex-col rounded-lg border p-7 sm:p-9 ${
-                plan.featured
-                  ? "border-emerald-400/35 bg-emerald-400/[0.055]"
-                  : "border-white/10 bg-[#0a1222]"
-              }`}
-              style={{ transitionDelay: `${index * 90}ms` }}
+              className={`price-card reveal ${plan.featured ? "price-card-pro" : ""}`}
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h3 className="text-xl font-bold text-white">{plan.name}</h3>
-                  <p className="mt-3 max-w-md text-sm leading-6 text-slate-400">
-                    {plan.description}
-                  </p>
-                </div>
-                {plan.featured && (
-                  <span className="text-xs font-semibold text-emerald-300">
-                    Best for growth
-                  </span>
-                )}
+              <div className="price-card-top">
+                <h3>{plan.name}</h3>
+                <span>Early bird price</span>
               </div>
-
-              <div className="mt-8 flex items-end gap-2">
-                <span className="text-5xl font-black text-white">
-                  &euro;{plan.price}
-                </span>
-                <span className="mb-1.5 text-sm text-slate-400">/ month</span>
-              </div>
-
-              <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-emerald-300">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                14-day free trial
+              <p className="price-original">
+                <span className="sr-only">Previously </span>
+                <s>€{comparisonPrices[plan.key]}</s>
+                <span className="sr-only"> per month.</span>
               </p>
-
-              <p className="mt-6 border-y border-white/10 py-4 text-sm font-semibold text-slate-200">
-                {plan.limit}
+              <p className="price-amount">
+                <span className="sr-only">Now </span>
+                <strong>€{plan.price}</strong>
+                <span>/ month</span>
               </p>
-
-              <ul className="mt-7 space-y-4">
-                {plan.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3 text-sm text-slate-300"
-                  >
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
-                      aria-hidden="true"
-                    />
+              <p className="price-capacity">{plan.limit}</p>
+              <ul>
+                {[
+                  "Workout & nutrition plans",
+                  "Reusable templates",
+                  "Progress & check-ins",
+                  "Chat & coaching packages",
+                ].map((feature) => (
+                  <li key={feature}>
+                    <Check size={15} aria-hidden="true" />
                     {feature}
                   </li>
                 ))}
               </ul>
-
               <Link
                 href="/pricing"
-                className={`mt-auto inline-flex h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-bold transition-colors ${
-                  plan.featured
-                    ? "bg-emerald-400 text-slate-950 hover:bg-emerald-300"
-                    : "border border-white/15 bg-white/[0.04] text-white hover:bg-white/[0.08]"
-                }`}
+                className={`marketing-button ${plan.featured ? "" : "marketing-button-outline"}`}
               >
-                Start Free Trial
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Explore {plan.key === "pro" ? "Pro" : "Starter"}
+                <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </article>
           ))}
         </div>
-
-        <p className="mt-8 text-center text-xs text-slate-500">
-          Already subscribed? The pricing page recognizes your current plan and
-          protects against duplicate subscriptions.
+        <p className="pricing-disclaimer">
+          Web pricing in EUR. App Store and Google Play pricing and trial
+          eligibility may vary. Manage an existing subscription with the
+          provider you purchased from.
         </p>
       </div>
     </RevealSection>

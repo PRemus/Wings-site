@@ -1,63 +1,45 @@
-import { ClipboardCheck, UserPlus, Users } from "lucide-react";
+import { Download, UserPlus, Sparkles } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
 import { SectionHeading } from "@/components/marketing/MarketingUI";
 
 const steps = [
   {
-    number: "01",
-    icon: ClipboardCheck,
-    title: "Create your trainer account",
+    icon: Download,
+    title: "Make yourself at home.",
     description:
-      "Choose your plan, set up your coaching profile, and bring your workflow into Wings.",
+      "Download Wings on iOS or Android and create your trainer account.",
   },
   {
-    number: "02",
     icon: UserPlus,
-    title: "Invite your clients",
+    title: "Bring your people.",
     description:
-      "Connect each client to your workspace so their plans, messages, and progress stay together.",
+      "Invite your clients and build their workout and nutrition plans. The client app is free.",
   },
   {
-    number: "03",
-    icon: Users,
-    title: "Start coaching",
+    icon: Sparkles,
+    title: "Do your best coaching.",
     description:
-      "Deliver workouts and nutrition, chat, schedule sessions, and review progress from one app.",
+      "Follow their progress, stay in touch and keep refining the plan. Everything stays connected.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <RevealSection
-      id="how-it-works"
-      className="relative px-4 py-24 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto max-w-7xl">
+    <RevealSection id="how-it-works" className="marketing-section how-section">
+      <div className="marketing-container">
         <SectionHeading
-          eyebrow="How it works"
-          title="From account to active coaching in three steps"
-          description="Wings is structured to help trainers get organized quickly without rebuilding the way they coach."
+          eyebrow="GET INTO YOUR FLOW"
+          title="From download to better coaching."
         />
-
-        <ol className="mt-16 grid gap-10 lg:grid-cols-3 lg:gap-0">
-          {steps.map(({ number, icon: Icon, title, description }, index) => (
-            <li
-              key={number}
-              className={`reveal relative px-0 lg:px-8 ${
-                index > 0 ? "lg:border-l lg:border-white/10" : ""
-              }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className="flex items-center justify-between">
-                <Icon className="h-7 w-7 text-cyan-300" aria-hidden="true" />
-                <span className="text-4xl font-black text-white/[0.08]">
-                  {number}
-                </span>
+        <ol className="how-grid">
+          {steps.map(({ icon: Icon, title, description }, i) => (
+            <li key={title} className="reveal">
+              <div className="how-step-top">
+                <Icon size={24} strokeWidth={1.4} aria-hidden="true" />
+                <span>0{i + 1}</span>
               </div>
-              <h3 className="mt-8 text-xl font-bold text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-400">
-                {description}
-              </p>
+              <h3>{title}</h3>
+              <p>{description}</p>
             </li>
           ))}
         </ol>

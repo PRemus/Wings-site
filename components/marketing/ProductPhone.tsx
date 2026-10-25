@@ -1,0 +1,27 @@
+import Image from "next/image";
+import { screenshots, type ScreenshotKey } from "@/lib/marketing";
+
+export default function ProductPhone({
+  screen,
+  className = "",
+  eager = false,
+}: {
+  screen: ScreenshotKey;
+  className?: string;
+  eager?: boolean;
+}) {
+  const screenshot = screenshots[screen];
+  return (
+    <div className={`product-phone ${className}`}>
+      <Image
+        src={screenshot.src}
+        alt={screenshot.alt}
+        width={780}
+        height={1611}
+        sizes="(max-width: 640px) 220px, (max-width: 1024px) 260px, 300px"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
+      />
+    </div>
+  );
+}

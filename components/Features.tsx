@@ -1,175 +1,250 @@
 import {
+  ArrowRight,
   CalendarDays,
-  Camera,
-  Copy,
+  ChartNoAxesCombined,
+  Check,
   Dumbbell,
-  HeartPulse,
-  LineChart,
   MessageCircle,
-  Users,
+  ScanBarcode,
+  SlidersHorizontal,
+  Target,
   Utensils,
-  type LucideIcon,
+  Watch,
 } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
 import { SectionHeading } from "@/components/marketing/MarketingUI";
+import ProductPhone from "@/components/marketing/ProductPhone";
+import TemplateShowcase from "@/components/marketing/TemplateShowcase";
+import PaymentShowcase from "@/components/marketing/PaymentShowcase";
 
-type Feature = {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  accent: "cyan" | "emerald" | "blue" | "amber";
-};
-
-const features: Feature[] = [
-  {
-    title: "Client Management",
-    description:
-      "See every client, their assigned plans, recent activity, and next action from one organized workspace.",
-    icon: Users,
-    accent: "cyan",
-  },
-  {
-    title: "Workout Builder",
-    description:
-      "Build structured programs with exercises, sets, reps, rest, and coaching notes that clients can follow.",
-    icon: Dumbbell,
-    accent: "emerald",
-  },
-  {
-    title: "Nutrition Planning",
-    description:
-      "Create clear nutrition programs and review meal activity without juggling PDFs, photos, and separate apps.",
-    icon: Utensils,
-    accent: "amber",
-  },
-  {
-    title: "Schedule & Calendar",
-    description:
-      "Plan coaching sessions and keep upcoming appointments visible to both trainer and client.",
-    icon: CalendarDays,
-    accent: "blue",
-  },
-  {
-    title: "In-app Chat",
-    description:
-      "Keep coaching conversations beside the client data they relate to, instead of buried in personal messaging.",
-    icon: MessageCircle,
-    accent: "cyan",
-  },
-  {
-    title: "Progress Tracking",
-    description:
-      "Review logged workouts, body measurements, and performance trends so program changes are based on evidence.",
-    icon: LineChart,
-    accent: "emerald",
-  },
-  {
-    title: "Progress Photos",
-    description:
-      "Give clients a private, organized place for visual check-ins that trainers can review over time.",
-    icon: Camera,
-    accent: "blue",
-  },
-  {
-    title: "Templates",
-    description:
-      "Reuse proven workout and nutrition structures to program faster while keeping each client plan personal.",
-    icon: Copy,
-    accent: "amber",
-  },
-  {
-    title: "Apple Health & Wearables",
-    description:
-      "Bring supported health and wearable data into the coaching context for a more complete view of client activity.",
-    icon: HeartPulse,
-    accent: "emerald",
-  },
-];
-
-const accentClasses = {
-  cyan: {
-    icon: "text-cyan-300",
-    line: "bg-cyan-400/35",
-    wash: "bg-cyan-400/[0.06]",
-  },
-  emerald: {
-    icon: "text-emerald-300",
-    line: "bg-emerald-400/35",
-    wash: "bg-emerald-400/[0.06]",
-  },
-  blue: {
-    icon: "text-blue-300",
-    line: "bg-blue-400/35",
-    wash: "bg-blue-400/[0.06]",
-  },
-  amber: {
-    icon: "text-amber-300",
-    line: "bg-amber-400/35",
-    wash: "bg-amber-400/[0.06]",
-  },
-};
+function Benefits({ items }: { items: string[] }) {
+  return (
+    <ul className="feature-benefits">
+      {items.map((item) => (
+        <li key={item}>
+          <Check size={16} aria-hidden="true" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export default function Features() {
   return (
-    <RevealSection
-      id="features"
-      className="border-y border-white/5 bg-white/[0.015] px-4 py-24 sm:px-6 lg:px-8"
-    >
-      <div className="mx-auto max-w-7xl">
-        <SectionHeading
-          eyebrow="Core platform"
-          title="Everything your coaching workflow needs"
-          description="Each feature is connected to the same client record, giving you less admin and a clearer picture of every coaching relationship."
-        />
+    <>
+      <RevealSection
+        id="features"
+        className="marketing-section feature-overview"
+      >
+        <div className="marketing-container">
+          <div className="section-intro-line">
+            <span className="section-eyebrow">BUILT FOR PERSONAL TRAINERS</span>
+            <span className="tiny-label">A BETTER WAY TO COACH</span>
+          </div>
+          <div className="feature-row">
+            <div className="feature-copy">
+              <SectionHeading
+                eyebrow="01 / Dashboard & clients"
+                title={
+                  <>
+                    Your whole business.
+                    <br />
+                    <span className="text-accent">In your hands.</span>
+                  </>
+                }
+                description="Know who needs your attention before the first session. Your clients, their activity and your day ahead, all in one connected workspace."
+              />
+              <Benefits
+                items={[
+                  "Manage online and face-to-face clients",
+                  "Keep individual profiles, plans and activity together",
+                  "See today's sessions and coaching updates",
+                ]}
+              />
+              <a className="text-link" href="#how-it-works">
+                Meet your new workflow{" "}
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="phone-pair overview-phones reveal">
+              <ProductPhone screen="clients" className="phone-secondary" />
+              <ProductPhone screen="dashboard" />
+              <span className="product-caption">
+                <CalendarDays size={15} aria-hidden="true" /> Your clients. Your
+                day. One view.
+              </span>
+            </div>
+          </div>
+        </div>
+      </RevealSection>
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, index) => {
-            const accent = accentClasses[feature.accent];
-            const Icon = feature.icon;
+      <RevealSection
+        id="workouts"
+        className="marketing-section feature-workouts"
+      >
+        <div className="marketing-container feature-row feature-row-reverse">
+          <div className="phone-pair workout-phones reveal">
+            <ProductPhone screen="exercises" className="phone-secondary" />
+            <ProductPhone screen="workout" />
+            <span className="product-caption">
+              <Dumbbell size={15} aria-hidden="true" /> Every set has a purpose.
+            </span>
+          </div>
+          <div className="feature-copy">
+            <SectionHeading
+              eyebrow="02 / Workout programming"
+              title={
+                <>
+                  Your expertise.
+                  <br />
+                  Their next personal best.
+                </>
+              }
+              description="Build the plan you would coach in person. Choose exercises, define the details and give every client a clear next set."
+            />
+            <Benefits
+              items={[
+                "Exercise library with instructions and video",
+                "Custom exercises, set types, reps and rest",
+                "Reusable programs tailored to each client",
+              ]}
+            />
+            <p className="feature-footnote">
+              <Watch size={18} aria-hidden="true" />
+              <span>
+                Apple Watch companion for active workouts.
+                <br />
+                <small>Connected to Wings on iPhone.</small>
+              </span>
+            </p>
+          </div>
+        </div>
+      </RevealSection>
 
-            return (
-              <article
-                key={feature.title}
-                className="reveal overflow-hidden rounded-lg border border-white/10 bg-[#0a1222] transition-colors hover:border-white/20"
-                style={{ transitionDelay: `${(index % 3) * 70}ms` }}
-              >
-                <div
-                  className={`relative flex aspect-[16/7] items-center justify-center border-b border-white/5 ${accent.wash}`}
-                  aria-label={`${feature.title} media placeholder`}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 opacity-50"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)",
-                      backgroundSize: "24px 24px",
-                    }}
-                  />
-                  <Icon
-                    className={`relative h-10 w-10 ${accent.icon}`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  <div className="absolute bottom-4 left-5 right-5 flex gap-2">
-                    <span className={`h-1 flex-1 ${accent.line}`} />
-                    <span className="h-1 w-1/4 bg-white/10" />
-                  </div>
-                </div>
-
-                <div className="p-6">
-                  <h3 className="text-lg font-bold text-white">
-                    {feature.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-400">
-                    {feature.description}
+      <RevealSection
+        id="nutrition"
+        className="marketing-section nutrition-section"
+      >
+        <div className="marketing-container feature-row">
+          <div className="feature-copy">
+            <SectionHeading
+              eyebrow="03 / Nutrition planning"
+              title={
+                <>
+                  Good nutrition.
+                  <br />A plan they can follow.
+                </>
+              }
+              description="Give clients a structured meal plan or the freedom to build their own meals. Either way, you see the full picture of what they eat."
+            />
+            <div className="nutrition-modes">
+              <div className="nutrition-mode">
+                <Utensils size={20} aria-hidden="true" />
+                <div>
+                  <h3>Trainer-led meal plans</h3>
+                  <p>
+                    You create the plan. Clients can adjust portions, with
+                    calories and macros recalculated automatically, and log
+                    extra food outside the plan. You can review every change and
+                    everything they log.
                   </p>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+              <div className="nutrition-mode">
+                <Target size={20} aria-hidden="true" />
+                <div>
+                  <h3>Calorie &amp; macro targets</h3>
+                  <p>
+                    You set daily calorie, protein, carb and fat targets.
+                    Clients build their own meals by searching ingredients or
+                    scanning product barcodes. You see exactly what they eat,
+                    including ingredients, quantities and nutritional totals.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <span className="nutrition-detail">
+              <ScanBarcode size={20} aria-hidden="true" />
+              Search ingredients. Scan product barcodes. Log real meals.
+            </span>
+          </div>
+          <div className="phone-pair nutrition-phones reveal">
+            <ProductPhone screen="nutrition" className="phone-secondary" />
+            <ProductPhone screen="meal" />
+            <span className="product-caption">
+              From daily targets to the details of every meal.
+            </span>
+          </div>
         </div>
-      </div>
-    </RevealSection>
+      </RevealSection>
+
+      <TemplateShowcase />
+
+      <RevealSection
+        id="coaching"
+        className="marketing-section coaching-section"
+      >
+        <div className="marketing-container">
+          <SectionHeading
+            eyebrow="THE COACHING RELATIONSHIP, CONNECTED"
+            title={
+              <>
+                Keep the momentum.
+                <br />
+                Between every session.
+              </>
+            }
+            description="Because the work doesn't stop when the workout ends."
+          />
+          <div className="coaching-grid">
+            <article className="coaching-feature reveal">
+              <div className="coaching-feature-heading">
+                <ChartNoAxesCombined size={23} aria-hidden="true" />
+                <span>05 / Progress</span>
+              </div>
+              <h3>See the bigger picture.</h3>
+              <p>
+                Weight, measurements, progress photos and check-ins. Review the
+                journey and make your next adjustment with context.
+              </p>
+              <div className="coaching-phone-wrap">
+                <ProductPhone screen="progress" />
+              </div>
+              <div className="coaching-bottom-label">
+                PROGRESS OVER GUESSWORK{" "}
+                <ArrowRight size={16} aria-hidden="true" />
+              </div>
+            </article>
+            <article className="coaching-feature reveal">
+              <div className="coaching-feature-heading">
+                <MessageCircle size={23} aria-hidden="true" />
+                <span>06 / Communication</span>
+              </div>
+              <h3>Stay in their corner.</h3>
+              <p>
+                Keep conversations close to the plan. Individual chats, group
+                messages and voice notes, without jumping between apps.
+              </p>
+              <div className="coaching-phone-wrap">
+                <ProductPhone screen="chat" />
+              </div>
+              <div className="coaching-bottom-label">
+                CONVERSATIONS WITH CONTEXT{" "}
+                <ArrowRight size={16} aria-hidden="true" />
+              </div>
+            </article>
+          </div>
+          <div className="coaching-note">
+            <SlidersHorizontal size={16} aria-hidden="true" />
+            <span>
+              Your methods. Your client relationships. One place to bring them
+              together.
+            </span>
+          </div>
+          <PaymentShowcase />
+        </div>
+      </RevealSection>
+    </>
   );
 }
