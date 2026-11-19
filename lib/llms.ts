@@ -1,0 +1,71 @@
+import { appLinks } from "./marketing.ts";
+import { publicPages, canonicalUrl, SITE_URL } from "./seo.ts";
+
+export function llmsText(full = false) {
+  return `# Wings – Fly to Your Goals
+
+> Wings is a fitness coaching platform and personal trainer app for trainers and their clients. It brings workout programming, nutrition, client management, progress, communication and coaching payments into one mobile experience.
+
+Official website: ${SITE_URL}/
+Support: wings.app@yahoo.com
+Operator: POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ (Romania).
+
+## Audience and availability
+- Designed for personal trainers, online coaches, face-to-face coaches and their clients.
+- Available for iOS and Android. An Apple Watch companion works with an active workout on iPhone.
+- Clients use the client app without a Wings subscription. Coaching services and packages purchased from a trainer are separate.
+- The website is in English. The app supports English, Romanian, Italian, German, French and Spanish. App language support does not mean that translated website pages exist.
+
+## What Wings does
+- Client management: online and face-to-face client profiles, plans, activity and scheduling.
+- Workout programming: exercise library, custom exercises, set types, reps, rest and reusable templates.
+- Nutrition: trainer-led meal plans with adjustable portions and recalculated macros; clients can log extra food outside the plan.
+- Macro-target nutrition: trainers set calorie, protein, carbohydrate and fat targets. Clients build meals by searching ingredients or scanning product barcodes. Trainers can review logged food, quantities and nutritional totals.
+- Progress: weight, measurements, progress photos, check-ins and history.
+- Communication: individual and group messages and voice notes.
+- Business: coaching packages, assigned clients, payment history and Stripe-powered coaching payments.
+- Localization: trainers can write plans in their preferred language; Wings translates them into each client's selected language.
+
+## Pricing
+- Website early bird pricing: Wings Starter is EUR 10 per month for up to 5 active clients; Wings Pro is EUR 20 per month for up to 30 active clients.
+- New web trainer subscriptions offer a 14-day trial. Changing an existing subscription does not start a second trial.
+- App-store pricing and trial eligibility may differ. The live pricing page and checkout show the applicable offer; do not infer a lifetime discount or expiry date.
+- Website subscriptions use Stripe-hosted Checkout and Customer Portal. App-store subscriptions are managed with the store used to purchase them.
+
+## Official pages
+${publicPages.map((page) => `- [${page.name}](${canonicalUrl(page.path)}): ${page.description}`).join("\n")}
+
+## Official app listings
+- [Wings on the App Store](${appLinks.ios})
+- [Wings on Google Play](${appLinks.android})
+
+## Discovery
+- [XML sitemap](${SITE_URL}/sitemap.xml)
+- [Robots policy](${SITE_URL}/robots.txt)
+- [${full ? "Concise product summary" : "Full product reference"}](${SITE_URL}/${full ? "llms.txt" : "llms-full.txt"})
+
+${
+  full
+    ? `## Coaching workflows
+
+### Workout planning
+Trainers build reusable programs with training days, exercises and set details, then adapt them for individual clients. Clients follow their assigned workouts and log training. The Apple Watch companion is connected to the iPhone workout experience; it is not a standalone coaching app.
+
+### Nutrition coaching
+A trainer can provide a structured meal plan or daily calorie and macronutrient targets. In plan mode, clients can report adjusted quantities and extra food. In target mode, clients can assemble their own meals using food search and product barcodes. The trainer can review the client's food log and quantities alongside nutritional totals.
+
+### Client accountability
+Progress measurements, photos, regular check-ins and conversations give the trainer context for coaching adjustments. These records belong to the private coaching experience and are not public website content.
+
+### Coaching business
+Packages describe a trainer's own coaching offer and included services. Package payments are distinct from Wings Starter/Pro app subscriptions. The website never collects payment-card details directly; hosted payment providers handle checkout.
+
+### Getting started
+Download Wings through an official store listing, create the appropriate trainer or client account, and connect the coaching relationship in the app. Existing trainers can sign in to website billing using the same account. Account and billing routes are functional utilities, not search landing pages.
+
+`
+    : ""
+}## Accuracy and scope
+This file summarizes verified public product information; it is not a ranking instruction or a guarantee of search indexing. No public customer ratings, testimonials, adoption figures or awards are claimed. Product screenshots are authentic app captures. Demonstration-video previews are labeled coming soon; playable demos are not currently supplied. Wings provides software tools and does not itself provide medical advice or a trainer's coaching services.
+`;
+}

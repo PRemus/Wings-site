@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Footer from "@/components/Footer";
+import { createPageMetadata } from "@/lib/seo";
+import PageStructuredData from "@/components/seo/PageStructuredData";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy | Wings",
-  description:
-    "How wingsapp.fit uses cookies and browser storage based on the website's current implementation.",
-};
+export const metadata: Metadata = createPageMetadata("/cookie-policy");
 
 const SUPABASE_STORAGE_KEY = "sb-btvjimmubdgjxbfxeyxg-auth-token";
 
 export default function CookiePolicyPage() {
   return (
     <div className="min-h-screen">
+      <PageStructuredData path="/cookie-policy" />
       <main className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8">
         <div
           aria-hidden="true"
@@ -54,7 +53,7 @@ export default function CookiePolicyPage() {
                 Cookie Policy
               </h1>
               <p className="mt-2 text-sm text-slate-500">
-                Last updated: 27 June 2026
+                Last updated: 18 November 2026
               </p>
             </div>
           </div>
@@ -64,11 +63,12 @@ export default function CookiePolicyPage() {
               Current website storage summary
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-300">
-              Wings does not set first-party cookies during ordinary browsing.
-              The website uses one localStorage record when a trainer signs in
-              or when a successful password reset establishes a session. No
-              advertising, analytics, or social-media tracking storage is
-              active.
+              Wings does not deliberately set first-party cookies during
+              ordinary browsing without analytics consent. Supabase sign-in and
+              verified deletion requests use browser localStorage. Optional
+              Google Analytics 4 is available only when configured by Wings and
+              accepted by you. Your choice is stored separately. Advertising and
+              social-media tracking scripts are not used.
             </p>
           </div>
 
@@ -83,13 +83,12 @@ export default function CookiePolicyPage() {
                 >
                   wingsapp.fit
                 </a>
-                . It is based on the website implementation reviewed in June
-                2026. It does not describe technologies that merely could be
-                added in the future.
+                . It is based on the website implementation reviewed in November
+                2026, including the conditional analytics integration.
               </p>
               <p>
-                Cookies are small text records sent by a website and returned
-                by the browser with later requests. localStorage is a separate
+                Cookies are small text records sent by a website and returned by
+                the browser with later requests. localStorage is a separate
                 browser feature that lets a website retain data on a device
                 without sending that data automatically with every request.
               </p>
@@ -97,14 +96,82 @@ export default function CookiePolicyPage() {
 
             <Section title="First-Party Cookies">
               <p>
-                Wings does not deliberately set a first-party cookie on
-                wingsapp.fit. The audited production pages return no
-                <code className="mx-1 text-slate-300">Set-Cookie</code> header,
-                and the application contains no cookie-setting code.
+                During ordinary browsing without analytics consent, Wings does
+                not deliberately set first-party cookies. If optional Google
+                Analytics 4 is configured and you accept analytics,
+                Google&apos;s script may set first-party analytics cookies as
+                described below. Rejecting analytics does not prevent you from
+                using the website.
               </p>
               <p>
                 Authentication is not implemented with a Wings session cookie.
                 It uses Supabase Auth and localStorage as described below.
+              </p>
+            </Section>
+
+            <Section title="Optional Google Analytics 4">
+              <p>
+                When Wings configures a website Measurement ID, a choice banner
+                appears on public information pages. Google&apos;s analytics
+                script is not loaded before you accept. This is basic consent
+                mode: no Google analytics requests are sent before consent.
+                Advertising storage, advertising personalization and Google
+                Signals are disabled.
+              </p>
+              <p>
+                Analytics is limited to visits to public information pages.
+                Login, password reset, email confirmation, trainer pages,
+                billing callbacks, the waitlist form and the account-deletion
+                form are excluded. Wings&apos; page-view events omit query
+                values and fragments and do not include form values, email
+                addresses, authentication tokens or trainer/client records.
+                Google receives ordinary connection information when its script
+                loads. Public-page and referring-site information helps Wings
+                understand website use.
+              </p>
+              <StorageRecord
+                name="_ga and _ga_* (only after analytics consent)"
+                technology="First-party browser cookies set by Google Analytics 4"
+                provider="Google"
+                purpose="Distinguishes visits and maintains analytics session information for optional public-page measurement."
+                contents="Analytics identifiers and visit/session information. These are not Wings authentication cookies."
+                retention="Wings requests a 180-day cookie lifetime and disables automatic lifetime extension. Browser restrictions and Google's session mechanisms may shorten retention. Rejecting or withdrawing analytics disables Wings tracking and removes matching accessible analytics cookies."
+              />
+              <p>
+                Google Analytics 4 on this website is separate from Google
+                Analytics for Firebase used in the mobile app. For Google&apos;s
+                processing details, read the{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-400 hover:text-cyan-300"
+                >
+                  Google Privacy Policy
+                </a>
+                .
+              </p>
+            </Section>
+
+            <Section title="Your Analytics Preference Storage">
+              <StorageRecord
+                name="wings-analytics-consent-v1"
+                technology="Browser localStorage, not a cookie"
+                provider="Wings"
+                purpose="Remembers an explicit accept or reject choice so optional analytics follows your preference."
+                contents="Your analytics choice and the time it was saved. It contains no account or form information."
+                retention="The choice is treated as expired after 180 days and a fresh choice is requested. The browser record may remain until replaced or you clear site data. No record is created before you choose."
+              />
+              <p>
+                When analytics is configured, use{" "}
+                <strong className="text-slate-300">
+                  Analytics preferences
+                </strong>{" "}
+                in the footer to change your choice. Withdrawing consent does
+                not erase data Google already received; contact Wings about
+                applicable privacy rights. If browser storage is unavailable,
+                Wings does not enable analytics because it cannot save your
+                consent.
               </p>
             </Section>
 
@@ -129,6 +196,14 @@ export default function CookiePolicyPage() {
                 <code className="text-slate-300">Authorization</code> header.
                 Wings does not convert that token into a cookie.
               </p>
+              <StorageRecord
+                name="wings-deletion-verification and wings-deletion-verification-code-verifier"
+                technology="Browser localStorage, not cookies"
+                provider="Wings and Supabase"
+                purpose="Verifies email ownership for the separate account-deletion request flow without replacing the ordinary trainer session."
+                contents="An isolated verification session and a PKCE code verifier used to exchange a single-use email link."
+                retention="The verifier is removed after a successful code exchange. The session is cleared after a successful request or local sign-out; uncompleted flow records may remain until replaced or cleared. The server accepts only a recent verified proof for a deletion request."
+              />
             </Section>
 
             <Section title="Stripe Hosted Checkout and Billing">
@@ -149,8 +224,8 @@ export default function CookiePolicyPage() {
                 sessions, remember relevant preferences, process payments, and
                 detect or prevent fraud. Stripe&apos;s policy also describes
                 functional and, where permitted and selected through
-                Stripe&apos;s controls, advertising cookies across
-                Stripe&apos;s services.
+                Stripe&apos;s controls, advertising cookies across Stripe&apos;s
+                services.
               </p>
               <p>
                 Stripe controls that storage on its own domains. Wings does not
@@ -218,19 +293,18 @@ export default function CookiePolicyPage() {
               </p>
               <p>
                 Browser controls for blocking all site storage may prevent
-                trainer login and billing features from working. Stripe
-                provides its own cookie controls on Stripe-hosted pages where
-                required.
+                trainer login and billing features from working. Stripe provides
+                its own cookie controls on Stripe-hosted pages where required.
               </p>
             </Section>
 
             <Section title="Changes to This Policy">
               <p>
-                If Wings adds analytics, advertising, embedded payment scripts,
-                or another browser-storage technology, this policy will be
-                updated before or when that technology is enabled. Where the law
-                requires consent for a future non-essential technology, Wings
-                will request that consent before using it.
+                If Wings changes its storage technologies, this policy will be
+                updated to describe the implementation. Optional analytics
+                requires your choice before it is enabled. Future non-essential
+                technologies will be described and appropriate consent will be
+                requested before use.
               </p>
             </Section>
 
@@ -253,8 +327,8 @@ export default function CookiePolicyPage() {
             <p className="mb-1 font-semibold text-slate-300">Legal entity</p>
             <p>POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ</p>
             <p>
-              B-dul Bucureștii Noi, 136, et. Parter, ap. 5, Sector 1,
-              București, România
+              B-dul Bucureștii Noi, 136, et. Parter, ap. 5, Sector 1, București,
+              România
             </p>
             <p className="mt-1">
               <a

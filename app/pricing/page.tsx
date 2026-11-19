@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import PricingPageContent from "@/components/PricingPageContent";
+import { createPageMetadata } from "@/lib/seo";
+import PageStructuredData from "@/components/seo/PageStructuredData";
 
-export const metadata: Metadata = {
-  title: "Pricing | Wings",
-  description:
-    "Simple monthly plans for personal trainers. Start with a 14-day free trial.",
-};
+export const metadata: Metadata = createPageMetadata("/pricing");
 
 export default function PricingPage() {
-  return <PricingPageContent />;
+  return (
+    <>
+      <PageStructuredData path="/pricing" />
+      <PricingPageContent />
+    </>
+  );
 }

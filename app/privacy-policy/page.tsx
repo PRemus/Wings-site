@@ -3,39 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
+import { createPageMetadata } from "@/lib/seo";
+import PageStructuredData from "@/components/seo/PageStructuredData";
 
-const title = "Privacy Policy | Wings";
-const description =
-  "Read the Wings Privacy Policy to learn how Wings collects, uses, shares, stores, and protects personal information.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "https://www.wingsapp.fit/privacy-policy",
-  },
-  openGraph: {
-    type: "website",
-    url: "https://www.wingsapp.fit/privacy-policy",
-    title,
-    description,
-    siteName: "Wings",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Wings Privacy Policy",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+export const metadata: Metadata = createPageMetadata("/privacy-policy");
 
 const contents = [
   "What Information Do We Collect?",
@@ -58,6 +29,7 @@ const contents = [
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen">
+      <PageStructuredData path="/privacy-policy" />
       <main className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8">
         <div
           aria-hidden="true"
@@ -98,7 +70,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy
               </h1>
               <p className="mt-2 text-sm text-slate-500">
-                Last updated: August 11, 2026
+                Last updated: November 18, 2026
               </p>
             </div>
           </header>
@@ -106,12 +78,12 @@ export default function PrivacyPolicyPage() {
           <div className="prose-legal">
             <section className="mb-10 space-y-4 text-sm leading-7 text-slate-400">
               <p>
-                This Privacy Notice for POENAR REMUS PERSOANA FIZICA
-                AUTORIZATA, doing business as Wings (&quot;we,&quot;
-                &quot;us,&quot; or &quot;our&quot;), describes how and why we
-                might access, collect, store, use, and/or share
-                (&quot;process&quot;) your personal information when you use our
-                services (&quot;Services&quot;), including when you:
+                This Privacy Notice for POENAR REMUS PERSOANA FIZICA AUTORIZATA,
+                doing business as Wings (&quot;we,&quot; &quot;us,&quot; or
+                &quot;our&quot;), describes how and why we might access,
+                collect, store, use, and/or share (&quot;process&quot;) your
+                personal information when you use our services
+                (&quot;Services&quot;), including when you:
               </p>
               <BulletList
                 items={[
@@ -132,12 +104,12 @@ export default function PrivacyPolicyPage() {
                 and fitness services.
               </p>
               <p>
-                Questions or concerns? Reading this Privacy Notice will help
-                you understand your privacy rights and choices. We are
-                responsible for making decisions about how your personal
-                information is processed. If you do not agree with our policies
-                and practices, please do not use our Services. If you still have
-                any questions or concerns, please contact us at{" "}
+                Questions or concerns? Reading this Privacy Notice will help you
+                understand your privacy rights and choices. We are responsible
+                for making decisions about how your personal information is
+                processed. If you do not agree with our policies and practices,
+                please do not use our Services. If you still have any questions
+                or concerns, please contact us at{" "}
                 <EmailLink email="wings.app@yahoo.com" />.
               </p>
             </section>
@@ -150,9 +122,9 @@ export default function PrivacyPolicyPage() {
                 features you use.
               </KeyPoint>
               <KeyPoint question="Do we process any sensitive personal information?">
-                Some of the information may be considered &quot;special&quot;
-                or &quot;sensitive&quot; in certain jurisdictions, for example
-                your racial or ethnic origins, sexual orientation, and religious
+                Some of the information may be considered &quot;special&quot; or
+                &quot;sensitive&quot; in certain jurisdictions, for example your
+                racial or ethnic origins, sexual orientation, and religious
                 beliefs. We may process sensitive personal information when
                 necessary with your consent or as otherwise permitted by
                 applicable law.
@@ -228,8 +200,8 @@ export default function PrivacyPolicyPage() {
             >
               <Subheading>Personal information you disclose to us</Subheading>
               <p>
-                <strong className="text-slate-300">In Short:</strong> We
-                collect personal information that you provide to us.
+                <strong className="text-slate-300">In Short:</strong> We collect
+                personal information that you provide to us.
               </p>
               <p>
                 We collect personal information that you voluntarily provide to
@@ -273,11 +245,11 @@ export default function PrivacyPolicyPage() {
 
               <Subheading>Payment data</Subheading>
               <p>
-                iOS In-App Purchase payments for Wings trainer subscriptions
-                are processed by Apple. Wings does not collect or store
-                users&apos; full payment card details for Apple In-App
-                Purchases. Apple may provide subscription or purchase status
-                information necessary for entitlement management.
+                iOS In-App Purchase payments for Wings trainer subscriptions are
+                processed by Apple. Wings does not collect or store users&apos;
+                full payment card details for Apple In-App Purchases. Apple may
+                provide subscription or purchase status information necessary
+                for entitlement management.
               </p>
               <p>
                 RevenueCat is used to manage and verify subscription
@@ -289,9 +261,9 @@ export default function PrivacyPolicyPage() {
                 not the merchant or payment processor.
               </p>
               <p>
-                Stripe and Stripe Connect continue to process applicable
-                Android or web trainer subscription payments and
-                client-to-trainer coaching package payments where used. See{" "}
+                Stripe and Stripe Connect continue to process applicable Android
+                or web trainer subscription payments and client-to-trainer
+                coaching package payments where used. See{" "}
                 <a
                   href="https://stripe.com/privacy"
                   target="_blank"
@@ -300,8 +272,8 @@ export default function PrivacyPolicyPage() {
                 >
                   Stripe&apos;s Privacy Policy
                 </a>
-                . Wings stores only payment or purchase information necessary
-                to provide the Services, such as transaction status, purchased
+                . Wings stores only payment or purchase information necessary to
+                provide the Services, such as transaction status, purchased
                 package, product or subscription identifier, subscription
                 status, and payment identifiers.
               </p>
@@ -393,8 +365,8 @@ export default function PrivacyPolicyPage() {
               title="How Do We Process Your Information?"
             >
               <p>
-                <strong className="text-slate-300">In Short:</strong> We
-                process your information to provide, improve, and administer our
+                <strong className="text-slate-300">In Short:</strong> We process
+                your information to provide, improve, and administer our
                 Services, communicate with you, for security and fraud
                 prevention, and to comply with law. We may also process your
                 information for other purposes with your consent.
@@ -442,8 +414,8 @@ export default function PrivacyPolicyPage() {
                 our legitimate business interests.
               </p>
               <p>
-                If you are located in the EU or UK, this section applies to
-                you. The General Data Protection Regulation (GDPR) and UK GDPR
+                If you are located in the EU or UK, this section applies to you.
+                The General Data Protection Regulation (GDPR) and UK GDPR
                 require us to explain the valid legal bases we rely on. As such,
                 we may rely on:
               </p>
@@ -469,7 +441,10 @@ export default function PrivacyPolicyPage() {
                 section and/or with the following third parties.
               </p>
               <ProviderList />
-              <p>We also may need to share your personal information in these situations:</p>
+              <p>
+                We also may need to share your personal information in these
+                situations:
+              </p>
               <BulletList
                 items={[
                   "Business Transfers, such as mergers, sale of company assets, financing, or acquisition;",
@@ -484,17 +459,20 @@ export default function PrivacyPolicyPage() {
               title="Do We Use Cookies and Other Tracking Technologies?"
             >
               <p>
-                <strong className="text-slate-300">In Short:</strong> We may
-                use cookies and other tracking technologies to collect and store
-                your information.
+                <strong className="text-slate-300">In Short:</strong> Website
+                sign-in uses browser storage. Optional website analytics runs
+                only after your consent.
               </p>
               <p>
-                We may use cookies and similar tracking technologies, like web
-                beacons and pixels. We also permit third parties and service
-                providers to use online tracking technologies for analytics and
-                advertising. To the extent these are deemed a
-                &quot;sale&quot; or &quot;sharing&quot; under applicable US
-                state laws, you can opt out as described in section 12. See our{" "}
+                Wings does not deliberately set first-party cookies during
+                ordinary website browsing without analytics consent. Supabase
+                authentication and verified account-deletion requests use
+                localStorage. If Wings configures Google Analytics 4, its script
+                and analytics cookies are enabled only after you accept. Your
+                preference is stored separately in localStorage and can be
+                changed using Analytics preferences in the footer. No
+                advertising or social-media tracking scripts are used by this
+                website. See our{" "}
                 <Link
                   href="/cookie-policy"
                   className="text-cyan-400 hover:text-cyan-300"
@@ -504,8 +482,22 @@ export default function PrivacyPolicyPage() {
                 .
               </p>
               <p>
-                Google Analytics: We may share your information with Google
-                Analytics. To opt out, visit{" "}
+                Optional Google Analytics 4 measures visits to public website
+                pages. Wings&apos; page-view events exclude account, billing,
+                authentication and signup/deletion-form pages, query values, URL
+                fragments, form data, email addresses and tokens. Google
+                receives ordinary connection information when its script loads.
+                Google Analytics for Firebase is a separate mobile-app service.
+                Read the{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cyan-400 hover:text-cyan-300"
+                >
+                  Google Privacy Policy
+                </a>
+                . You may also use the{" "}
                 <a
                   href="https://tools.google.com/dlpage/gaoptout"
                   target="_blank"
@@ -584,10 +576,10 @@ export default function PrivacyPolicyPage() {
                 of age.
               </p>
               <p>
-                By using the Services, you represent that you are at least 16
-                or are the parent or guardian of such a minor. If we learn
-                personal information from users under 16 has been collected, we
-                will deactivate the account and delete such data. Contact{" "}
+                By using the Services, you represent that you are at least 16 or
+                are the parent or guardian of such a minor. If we learn personal
+                information from users under 16 has been collected, we will
+                deactivate the account and delete such data. Contact{" "}
                 <EmailLink email="wings.app@yahoo.com" />.
               </p>
             </PolicySection>
@@ -669,8 +661,8 @@ export default function PrivacyPolicyPage() {
               title="Do United States Residents Have Specific Privacy Rights?"
             >
               <p>
-                <strong className="text-slate-300">In Short:</strong> If you
-                are a resident of California, Colorado, Connecticut, Delaware,
+                <strong className="text-slate-300">In Short:</strong> If you are
+                a resident of California, Colorado, Connecticut, Delaware,
                 Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana,
                 Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island,
                 Tennessee, Texas, Utah, or Virginia, you may have the right to
@@ -708,8 +700,8 @@ export default function PrivacyPolicyPage() {
               </p>
               <p>
                 To exercise your rights, contact{" "}
-                <EmailLink email="wings.app@yahoo.com" />, use in-app support
-                or bug reporting, or submit a data subject access request.
+                <EmailLink email="wings.app@yahoo.com" />, use in-app support or
+                bug reporting, or submit a data subject access request.
                 Authorized agents may submit requests with proof of
                 authorization. Identity verification will be required. Appeals
                 for denied requests can be sent to{" "}
@@ -763,9 +755,16 @@ export default function PrivacyPolicyPage() {
               title="How Can You Review, Update, or Delete the Data We Collect From You?"
             >
               <p>
-                To request deletion of your Wings account without the installed app,
-                visit our <Link href="/delete-account" className="text-cyan-400 hover:text-cyan-300">account deletion page</Link>.
-                You can also use Settings → Account data → Delete account inside Wings.
+                To request deletion of your Wings account without the installed
+                app, visit our{" "}
+                <Link
+                  href="/delete-account"
+                  className="text-cyan-400 hover:text-cyan-300"
+                >
+                  account deletion page
+                </Link>
+                . You can also use Settings → Account data → Delete account
+                inside Wings.
               </p>
               <p>
                 You may have the right to request access to the personal
@@ -853,10 +852,7 @@ function BulletList({ items }: { items: ReactNode[] }) {
 
 function EmailLink({ email }: { email: string }) {
   return (
-    <a
-      href={`mailto:${email}`}
-      className="text-cyan-400 hover:text-cyan-300"
-    >
+    <a href={`mailto:${email}`} className="text-cyan-400 hover:text-cyan-300">
       {email}
     </a>
   );
@@ -869,6 +865,10 @@ function ProviderList() {
     ["Android and web trainer subscription payment processing", "Stripe"],
     ["Client-to-trainer coaching package payments", "Stripe Connect"],
     ["Mobile analytics", "Google Analytics for Firebase"],
+    [
+      "Optional website analytics, only when configured and consented",
+      "Google Analytics 4",
+    ],
     ["Mobile crash reporting", "Firebase Crashlytics"],
     ["Mobile performance monitoring", "Firebase Performance Monitoring"],
     ["Backend, database, authentication and file storage", "Supabase"],
@@ -901,7 +901,10 @@ function ProviderList() {
 function DataCategoryTable() {
   const categories = [
     ["A. Identifiers", "YES"],
-    ["B. Personal information under California Customer Records statute", "YES"],
+    [
+      "B. Personal information under California Customer Records statute",
+      "YES",
+    ],
     ["C. Protected classification characteristics", "YES"],
     ["D. Commercial information", "YES"],
     ["E. Biometric information", "NO"],

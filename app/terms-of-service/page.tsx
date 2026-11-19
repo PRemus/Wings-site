@@ -3,39 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
+import { createPageMetadata } from "@/lib/seo";
+import PageStructuredData from "@/components/seo/PageStructuredData";
 
-const title = "Terms of Service | Wings";
-const description =
-  "Read the terms that govern access to and use of the Wings fitness coaching app, website, trainer subscriptions, coaching packages, and related services.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "https://www.wingsapp.fit/terms-of-service",
-  },
-  openGraph: {
-    type: "website",
-    url: "https://www.wingsapp.fit/terms-of-service",
-    title,
-    description,
-    siteName: "Wings",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Wings Terms of Service",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+export const metadata: Metadata = createPageMetadata("/terms-of-service");
 
 type LegalBlock =
   | { type: "paragraph"; text: string }
@@ -338,7 +309,10 @@ const sections: LegalSection[] = [
           "use the Services to develop a competing product.",
         ],
       },
-      { type: "paragraph", text: "Any rights not expressly granted remain reserved by Wings." },
+      {
+        type: "paragraph",
+        text: "Any rights not expressly granted remain reserved by Wings.",
+      },
     ],
   },
   {
@@ -365,7 +339,10 @@ const sections: LegalSection[] = [
           "other materials uploaded through the Services.",
         ],
       },
-      { type: "paragraph", text: "You retain ownership of the content you submit." },
+      {
+        type: "paragraph",
+        text: "You retain ownership of the content you submit.",
+      },
       {
         type: "paragraph",
         text: "However, by uploading or submitting content through the Services, you grant Wings a worldwide, non-exclusive, royalty-free license to host, store, process, reproduce, transmit, display, and use such content solely for the purpose of operating, maintaining, improving, securing, and providing the Services.",
@@ -882,7 +859,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Nutritional information, calorie estimates, macronutrient calculations, meal plans, and food databases available through the Services are provided for informational purposes only.",
       },
-      { type: "paragraph", text: "Such information may contain inaccuracies due to:" },
+      {
+        type: "paragraph",
+        text: "Such information may contain inaccuracies due to:",
+      },
       {
         type: "list",
         items: [
@@ -911,7 +891,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Individual fitness results vary significantly between users.",
       },
-      { type: "paragraph", text: "Wings does not guarantee that any user will:" },
+      {
+        type: "paragraph",
+        text: "Wings does not guarantee that any user will:",
+      },
       {
         type: "list",
         items: [
@@ -1302,7 +1285,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Failure by Wings to enforce any provision of these Terms shall not constitute a waiver of that provision or any other provision.",
       },
-      { type: "paragraph", text: "Any waiver must be made expressly and in writing." },
+      {
+        type: "paragraph",
+        text: "Any waiver must be made expressly and in writing.",
+      },
     ],
   },
   {
@@ -1361,6 +1347,7 @@ const sections: LegalSection[] = [
 export default function TermsOfServicePage() {
   return (
     <div className="min-h-screen">
+      <PageStructuredData path="/terms-of-service" />
       <main className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8">
         <div
           aria-hidden="true"
@@ -1530,11 +1517,7 @@ function LinkedText({ text }: { text: string }) {
         }
 
         if (part === "wings.app@yahoo.com") {
-          return (
-            <EmailLink key={`${part}-${index}`}>
-              {part}
-            </EmailLink>
-          );
+          return <EmailLink key={`${part}-${index}`}>{part}</EmailLink>;
         }
 
         return <span key={`${part}-${index}`}>{part}</span>;

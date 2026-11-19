@@ -15,39 +15,10 @@ import {
   Watch,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import { createPageMetadata } from "@/lib/seo";
+import PageStructuredData from "@/components/seo/PageStructuredData";
 
-const title = "Wings Support";
-const description =
-  "Get help with Wings accounts, subscriptions, payments, workouts, nutrition, progress tracking and technical issues.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "https://www.wingsapp.fit/support",
-  },
-  openGraph: {
-    type: "website",
-    url: "https://www.wingsapp.fit/support",
-    title,
-    description,
-    siteName: "Wings",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Wings Support",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/og-image.png"],
-  },
-};
+export const metadata: Metadata = createPageMetadata("/support");
 
 const commonTopics = [
   { label: "Account registration and sign-in", icon: ShieldCheck },
@@ -65,6 +36,7 @@ const commonTopics = [
 export default function SupportPage() {
   return (
     <div className="min-h-screen">
+      <PageStructuredData path="/support" />
       <main className="relative overflow-hidden px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
         <div
           aria-hidden="true"
@@ -181,9 +153,7 @@ export default function SupportPage() {
             </section>
 
             <section className="rounded-lg border border-white/10 bg-white/[0.025] p-6 sm:p-8">
-              <h2 className="text-xl font-bold text-white">
-                Account Deletion
-              </h2>
+              <h2 className="text-xl font-bold text-white">Account Deletion</h2>
               <p className="mt-3 text-sm leading-7 text-slate-400">
                 Users can request account deletion from within the Wings app. If
                 they cannot access their account, they may contact support using

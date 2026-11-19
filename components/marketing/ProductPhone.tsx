@@ -5,10 +5,12 @@ export default function ProductPhone({
   screen,
   className = "",
   eager = false,
+  highPriority = false,
 }: {
   screen: ScreenshotKey;
   className?: string;
   eager?: boolean;
+  highPriority?: boolean;
 }) {
   const screenshot = screenshots[screen];
   return (
@@ -20,7 +22,7 @@ export default function ProductPhone({
         height={1611}
         sizes="(max-width: 640px) 220px, (max-width: 1024px) 260px, 300px"
         loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : undefined}
+        fetchPriority={highPriority ? "high" : undefined}
       />
     </div>
   );

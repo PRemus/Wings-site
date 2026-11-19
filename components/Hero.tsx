@@ -18,7 +18,7 @@ export default function Hero() {
         </h1>
         <p className="hero-description">
           Manage workouts, nutrition, client progress, communication and
-          payments — all in one place.
+          payments in one personal trainer app.
         </p>
         <StoreLinks />
         <p className="hero-availability">
@@ -42,6 +42,7 @@ export default function Hero() {
             screen="dashboard"
             className="hero-phone-center"
             eager
+            highPriority
           />
           <ProductPhone screen="meal" className="hero-phone-right" eager />
         </div>

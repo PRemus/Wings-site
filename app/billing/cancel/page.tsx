@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Checkout canceled | Wings",
-};
+export const metadata: Metadata = createPageMetadata("/billing/cancel");
 
 export default function BillingCancelPage() {
   return (

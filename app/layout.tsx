@@ -1,7 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import { Suspense } from "react";
+import StructuredData from "@/components/seo/StructuredData";
+import AnalyticsConsent from "@/components/analytics/AnalyticsConsent";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics-config";
+import { organization } from "@/lib/structured-data";
+import { NOINDEX, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 import "./marketing.css";
+import "./analytics.css";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -23,11 +30,17 @@ export const metadata: Metadata = {
   authors: [{ name: "Wings" }],
   creator: "Wings",
   publisher: "Wings",
-  metadataBase: new URL("https://wingsapp.fit"),
+  metadataBase: new URL(SITE_URL),
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://wingsapp.fit",
+    url: SITE_URL,
     title: "Wings | Coaching Platform for Personal Trainers",
     description:
       "The all-in-one coaching platform for personal trainers and their clients.",
@@ -48,17 +61,7 @@ export const metadata: Metadata = {
       "Manage clients, workouts, nutrition, scheduling, chat, and progress from one app.",
     images: ["/og-image.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: NOINDEX,
 };
 
 export const viewport: Viewport = {
@@ -74,22 +77,30 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${geist.variable} h-full`}>
-      <head>
-        {/*
-          Analytics placeholders — uncomment and add your IDs before going live:
-
-          Meta Pixel:
-          <script dangerouslySetInnerHTML={{ __html: `
-            !function(f,b,e,v,n,t,s){...}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', 'YOUR_PIXEL_ID');
-            fbq('track', 'PageView');
-          `}} />
-
-          Google Tag Manager:
-          <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-        */}
-      </head>
-      <body className="min-h-full antialiased">{children}</body>
+      <body className="min-h-full antialiased">
+        <StructuredData
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              organization,
+              {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                name: "Wings",
+                url: `${SITE_URL}/`,
+                inLanguage: "en",
+                publisher: { "@id": organization["@id"] },
+              },
+            ],
+          }}
+        />
+        {children}
+        {GA_MEASUREMENT_ID && (
+          <Suspense fallback={null}>
+            <AnalyticsConsent measurementId={GA_MEASUREMENT_ID} />
+          </Suspense>
+        )}
+      </body>
     </html>
   );
 }
