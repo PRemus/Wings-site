@@ -1,5 +1,16 @@
 export type PlanKey = "starter" | "pro";
 
+// The free app tier is informational, not a Stripe checkout plan.
+export const freeTrainerPlan = {
+  key: "free",
+  name: "Wings Free",
+  price: 0,
+  clientLimit: 2,
+  limit: "Up to 2 active clients",
+  description:
+    "Start coaching in the Wings app with up to 2 active clients, completely free. AI features are not included.",
+} as const;
+
 export type TrainerPlan = {
   key: PlanKey;
   name: string;

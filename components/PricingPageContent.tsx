@@ -20,7 +20,12 @@ import {
   NOT_TRAINER_MESSAGE,
   getAuthenticatedTrainer,
 } from "@/lib/trainer-auth";
-import { trainerPlans as plans, type PlanKey } from "@/lib/plans";
+import {
+  freeTrainerPlan,
+  trainerPlans as plans,
+  type PlanKey,
+} from "@/lib/plans";
+import PricingFeatures from "@/components/marketing/PricingFeatures";
 
 type SubscriptionRow = {
   plan_key: PlanKey | null;
@@ -111,7 +116,7 @@ function PlanButton({
 export default function PricingPageContent() {
   const [currentPlan, setCurrentPlan] = useState<PlanKey | null>(null);
   const [subscriptionStatus, setSubscriptionStatus] = useState<string | null>(
-    null
+    null,
   );
   const [loadingPlan, setLoadingPlan] = useState(true);
   const [accountError, setAccountError] = useState("");
@@ -143,14 +148,14 @@ export default function PricingPageContent() {
 
         if (active) {
           setCurrentPlan(plan);
-          setSubscriptionStatus(plan ? subscription?.status ?? null : null);
+          setSubscriptionStatus(plan ? (subscription?.status ?? null) : null);
         }
       } catch (caught) {
         if (!active) return;
         setAccountError(
           caught instanceof Error && caught.message === NOT_TRAINER_MESSAGE
             ? NOT_TRAINER_MESSAGE
-            : "We could not load your current subscription."
+            : "We could not load your current subscription.",
         );
       } finally {
         if (active) setLoadingPlan(false);
@@ -168,28 +173,6 @@ export default function PricingPageContent() {
   return (
     <div className="min-h-screen">
       <main className="relative overflow-hidden px-4 pb-24 pt-10 sm:px-6 lg:px-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <div
-            className="absolute left-1/4 top-20 h-[520px] w-[520px] -translate-x-1/2 rounded-full opacity-15"
-            style={{
-              background:
-                "radial-gradient(circle, #3B82F6 0%, transparent 70%)",
-              filter: "blur(80px)",
-            }}
-          />
-          <div
-            className="absolute bottom-0 right-1/4 h-[480px] w-[480px] translate-x-1/2 rounded-full opacity-10"
-            style={{
-              background:
-                "radial-gradient(circle, #10B981 0%, transparent 70%)",
-              filter: "blur(80px)",
-            }}
-          />
-        </div>
-
         <div className="relative z-10 mx-auto max-w-6xl">
           <div className="flex items-center justify-between gap-4">
             <Link href="/" className="flex items-center gap-3">
@@ -217,7 +200,7 @@ export default function PricingPageContent() {
             <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
               {hasSubscription
                 ? "Compare your current trainer plan and manage your next stage of growth."
-                : "Clients never pay. Choose the trainer plan that fits your business and try every feature free for 14 days."}
+                : "Start free in the Wings app with up to 2 active clients and no AI features. Starter and Pro add more capacity and AI tools, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate."}
             </p>
           </div>
 
@@ -230,11 +213,43 @@ export default function PricingPageContent() {
             </p>
           )}
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-3">
+            <article
+              className="flex flex-col rounded-lg border border-white/10 bg-white/[0.025] p-7 sm:p-9"
+              aria-labelledby="pricing-free-plan"
+            >
+              <h2
+                id="pricing-free-plan"
+                className="text-xl font-bold text-white"
+              >
+                {freeTrainerPlan.name}
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-slate-400">
+                {freeTrainerPlan.description}
+              </p>
+              <div className="mt-8 flex items-end gap-2">
+                <span className="text-5xl font-black text-white">
+                  €{freeTrainerPlan.price}
+                </span>
+                <span className="mb-1.5 text-sm text-slate-400">/ month</span>
+              </div>
+              <p className="mt-5 text-sm font-semibold text-teal-300">
+                Free in the app. No paid subscription needed.
+              </p>
+              <p className="mt-7 border-y border-white/10 py-4 text-sm font-semibold text-slate-200">
+                {freeTrainerPlan.limit}
+              </p>
+              <PricingFeatures plan="free" className="my-7" />
+              <Link
+                href="/#download"
+                className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-center text-sm font-semibold text-white transition hover:border-teal-400/50 hover:bg-white/[0.06]"
+              >
+                Get Wings Free
+              </Link>
+            </article>
             {plans.map((plan) => {
               const isCurrent = currentPlan === plan.key;
-              const isUpgrade =
-                currentPlan === "starter" && plan.key === "pro";
+              const isUpgrade = currentPlan === "starter" && plan.key === "pro";
 
               return (
                 <article
@@ -292,22 +307,7 @@ export default function PricingPageContent() {
                     {plan.limit}
                   </div>
 
-                  <ul className="mt-7 space-y-4">
-                    {plan.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-3 text-sm text-slate-300"
-                      >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/10 text-emerald-300">
-                          <Check
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                        </span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+                  <PricingFeatures plan={plan.key} className="mt-7" />
 
                   <div className="mb-7 mt-7 min-h-16">
                     {isUpgrade && (
@@ -332,6 +332,12 @@ export default function PricingPageContent() {
           </div>
 
           <div className="mt-10 flex flex-col items-center gap-3 text-center">
+            <p className="max-w-2xl text-sm leading-7 text-slate-400">
+              AI allowances are separate and reset monthly. Unused monthly
+              workout imports do not roll over. Check the app for additional
+              workout import packs and current store prices; purchased workout
+              imports do not expire.
+            </p>
             {!hasSubscription && (
               <p className="text-sm text-slate-400">
                 Have a promo code? Enter it securely in Stripe Checkout.

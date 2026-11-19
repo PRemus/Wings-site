@@ -74,7 +74,7 @@ export default function PaymentShowcase() {
         <div>
           <p className="section-eyebrow">
             <Wallet size={20} aria-hidden="true" />
-            07 / Payments
+            PACKAGES &amp; PAYMENTS
           </p>
           <h2 id="payments-title">Coach. And run a business.</h2>
           <p className="payments-description">

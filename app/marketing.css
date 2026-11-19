@@ -1001,69 +1001,33 @@
   font-size: 13px;
   line-height: 1.85;
 }
-.demo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 40px;
-}
-.demo-media {
-  position: relative;
-  aspect-ratio: 8/5;
-  border: 1px solid #ffffff12;
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--mk-surface);
-}
-.demo-media > img {
-  object-fit: cover;
-  transition: transform 0.4s;
-}
-.demo-item:hover .demo-media > img {
-  transform: scale(1.025);
-}
-.demo-media video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.demo-coming {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  background: #0f172aed;
-  color: #c3d0d2;
-  font-size: 9px;
-  padding: 7px 10px;
-  border: 1px solid #ffffff1a;
-  border-radius: 4px;
-}
-.demo-caption {
-  display: flex;
-  gap: 12px;
-  margin-top: 19px;
-}
-.demo-number {
-  color: #627b84;
-  font-size: 10px;
-  margin-top: 3px;
-}
-.demo-caption h3 {
-  font-size: 15px;
-  font-weight: 550;
-}
-.demo-caption p {
-  margin-top: 9px;
-  font-size: 12px;
-  line-height: 1.8;
-  color: #8fa2ac;
-}
 .pricing-section {
   background: var(--mk-bg);
   border-block: 1px solid var(--mk-line);
+}
+.plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.plan-features li > svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+  color: var(--mk-teal);
+}
+.plan-features .plan-feature-unavailable,
+.plan-features .plan-feature-unavailable > svg {
+  color: #94a3b8;
 }
 .pricing-layout {
   display: grid;
@@ -1779,20 +1743,6 @@
   }
   .how-grid p {
     max-width: none;
-  }
-  .demo-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-    margin-top: 30px;
-  }
-  .demo-caption h3 {
-    font-size: 16px;
-  }
-  .demo-caption p {
-    font-size: 13px;
-  }
-  .demo-coming {
-    font-size: 10px;
   }
   .pricing-intro {
     display: block;

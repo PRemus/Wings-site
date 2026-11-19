@@ -15,7 +15,7 @@ export default function LanguageShowcase() {
             aria-hidden="true"
           />
           <SectionHeading
-            eyebrow="08 / Multilingual experience"
+            eyebrow="MULTILINGUAL COACHING"
             title={
               <>
                 Good coaching speaks

@@ -93,7 +93,7 @@ test("software data uses current offers and does not invent ratings or reviews",
   );
   assert.deepEqual(
     application.offers.map((offer) => offer.price),
-    [10, 20],
+    [0, 10, 20],
   );
   assert.equal("aggregateRating" in application, false);
   assert.equal("review" in application, false);

@@ -13,7 +13,7 @@ const steps = [
     icon: UserPlus,
     title: "Bring your people.",
     description:
-      "Invite your clients and build their workout and nutrition plans. The client app is free.",
+      "Choose your trainer plan, invite clients and bring your programs into Wings. The client app is free.",
   },
   {
     icon: Sparkles,

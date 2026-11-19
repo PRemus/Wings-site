@@ -1,5 +1,12 @@
-import { ArrowDown, Check, MoveUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  Check,
+  MoveUpRight,
+  Sparkles,
+} from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import StoreLinks from "@/components/marketing/StoreLinks";
 import ProductPhone from "@/components/marketing/ProductPhone";
 
@@ -12,27 +19,43 @@ export default function Hero() {
           <strong>Wings</strong>
           <span>Fly to your goals.</span>
         </div>
+        <p className="hero-audience">
+          <Sparkles size={13} aria-hidden="true" /> FOR PERSONAL TRAINERS &amp;
+          ONLINE COACHES
+        </p>
         <h1>
-          <span>Coach smarter.</span>
-          <span className="hero-line-accent">Grow faster.</span>
+          <span>Wings. Your coaching.</span>
+          <span className="hero-line-accent">Supercharged by AI.</span>
         </h1>
         <p className="hero-description">
-          Manage workouts, nutrition, client progress, communication and
-          payments in one personal trainer app.
+          Create workout plans, track nutrition and manage your coaching
+          business in one connected platform. Less busywork. More of your best
+          coaching.
         </p>
-        <StoreLinks />
+        <div className="hero-cta-row">
+          <Link href="/pricing" className="marketing-button">
+            Start free trial <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+          <a href="#demo" className="marketing-button marketing-button-outline">
+            See Wings in action <ArrowDown size={16} aria-hidden="true" />
+          </a>
+        </div>
         <p className="hero-availability">
-          <Check size={13} aria-hidden="true" /> Available on iOS &amp; Android{" "}
-          <span>·</span> Free for your clients
+          <span className="hero-trial">
+            <Check size={13} aria-hidden="true" /> 14-day trial for new web
+            subscriptions
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="hero-free">Free client app</span>
         </p>
+        <StoreLinks compact />
       </div>
       <div className="hero-product marketing-container">
         <div className="hero-side-note">
-          <span className="tiny-label">THE WINGS WORKSPACE</span>
+          <span className="tiny-label">YOUR ENTIRE COACHING ECOSYSTEM</span>
           <p>
-            Less admin.
-            <br />
-            More coaching.
+            Your expertise.
+            <br />A smarter workspace.
           </p>
           <span className="note-line" />
         </div>
@@ -46,21 +69,21 @@ export default function Hero() {
           />
           <ProductPhone screen="meal" className="hero-phone-right" eager />
         </div>
-        <a href="#features" className="hero-explore">
+        <a href="#ai" className="hero-explore">
           <span className="hero-explore-icon">
             <MoveUpRight size={20} aria-hidden="true" />
           </span>
           <span>
-            Built around you.
+            Powered by AI.
             <br />
-            <strong>And every client.</strong>
+            <strong>Directed by you.</strong>
           </span>
         </a>
       </div>
       <div className="hero-bottom marketing-container">
-        <span>YOUR COACHING. CONNECTED.</span>
-        <a href="#features">
-          Explore Wings <ArrowDown size={14} aria-hidden="true" />
+        <span>WORKOUTS · NUTRITION · CLIENTS · BUSINESS</span>
+        <a href="#ai">
+          Explore Wings AI <ArrowDown size={14} aria-hidden="true" />
         </a>
         <span>FLY TO YOUR GOALS</span>
       </div>

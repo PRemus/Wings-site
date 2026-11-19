@@ -1,65 +1,93 @@
-import Image from "next/image";
-import { Film } from "lucide-react";
+"use client";
+
+import { useRef, useState, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
 import { SectionHeading } from "@/components/marketing/MarketingUI";
-import { productDemos } from "@/lib/marketing";
+import FeatureMedia from "@/components/marketing/FeatureMedia";
+import { demoMediaKeys, productMedia } from "@/lib/product-media";
 
 export default function DemoSection() {
+  const [active, setActive] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function navigate(event: KeyboardEvent<HTMLButtonElement>) {
+    let next: number;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight")
+      next = (active + 1) % demoMediaKeys.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
+      next = (active - 1 + demoMediaKeys.length) % demoMediaKeys.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = demoMediaKeys.length - 1;
+    else return;
+    event.preventDefault();
+    setActive(next);
+    tabs.current[next]?.focus();
+  }
+
   return (
-    <RevealSection id="demo" className="marketing-section demo-section">
+    <RevealSection id="demo" className="marketing-section product-explorer">
       <div className="marketing-container">
         <SectionHeading
           eyebrow="A CLOSER LOOK"
-          title="See Wings in Action"
-          description="Explore how Wings makes everyday coaching simpler."
+          title="See what your next working day could look like."
+          description="From the first plan to the next check-in. Explore the workflows that bring your coaching together."
         />
-        <div className="demo-grid">
-          {productDemos.map((demo, index) => (
-            <article key={demo.id} className="demo-item reveal">
-              <div className="demo-media">
-                {demo.src ? (
-                  <video
-                    controls
-                    playsInline
-                    preload="none"
-                    poster={demo.poster}
-                    aria-label={demo.title}
-                  >
-                    <source src={demo.src} type="video/mp4" />
-                    {demo.captions && (
-                      <track
-                        kind="captions"
-                        src={demo.captions}
-                        srcLang="en"
-                        label="English"
-                        default
-                      />
-                    )}
-                    Your browser does not support video playback.{" "}
-                    <a href={demo.src}>Download {demo.title}</a>.
-                  </video>
-                ) : (
-                  <>
-                    <Image
-                      src={demo.poster}
-                      alt={`Preview of ${demo.title.toLowerCase()} inside the Wings app`}
-                      fill
-                      sizes="(max-width: 700px) 100vw, 33vw"
-                    />
-                    <span className="demo-coming">
-                      <Film size={12} aria-hidden="true" /> Video coming soon
-                    </span>
-                  </>
-                )}
-              </div>
-              <div className="demo-caption">
-                <span className="demo-number">0{index + 1}</span>
-                <div>
-                  <h3>{demo.title}</h3>
-                  <p>{demo.description}</p>
-                </div>
-              </div>
-            </article>
+        <div className="explorer-layout">
+          <div className="explorer-menu">
+            <div
+              role="tablist"
+              aria-label="Explore Wings workflows"
+              aria-orientation="vertical"
+              className="explorer-tabs"
+            >
+              {demoMediaKeys.map((key, index) => (
+                <button
+                  key={key}
+                  ref={(node) => {
+                    tabs.current[index] = node;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`demo-tab-${key}`}
+                  aria-controls={`demo-panel-${key}`}
+                  aria-selected={active === index}
+                  tabIndex={active === index ? 0 : -1}
+                  onClick={() => setActive(index)}
+                  onKeyDown={navigate}
+                >
+                  <span className="explorer-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{productMedia[key].title}</span>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+            <Link href="/pricing" className="text-link">
+              Find your plan <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {demoMediaKeys.map((key, index) => (
+            <div
+              key={key}
+              className="explorer-panel"
+              role="tabpanel"
+              id={`demo-panel-${key}`}
+              aria-labelledby={`demo-tab-${key}`}
+              hidden={active !== index}
+              tabIndex={0}
+            >
+              {active === index && (
+                <>
+                  <FeatureMedia media={productMedia[key]} />
+                  <p className="explorer-description">
+                    {productMedia[key].description}
+                  </p>
+                </>
+              )}
+            </div>
           ))}
         </div>
       </div>

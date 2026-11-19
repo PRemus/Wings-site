@@ -101,21 +101,12 @@ This uses Sharp already installed with Next.js; no dependency was added.
 
 ## Future demo videos
 
-Configuration lives in `lib/marketing.ts`, in `productDemos`. The reusable
-`components/DemoSection.tsx` renders screenshot posters and a clear coming-soon
-label while each entry's `src` is `null`. There is no pretend play control.
-
-Place future MP4s in `public/videos/` and set the corresponding entry:
-
-```ts
-src: "/videos/build-a-workout.mp4",
-captions: "/videos/build-a-workout.en.vtt", // optional caption file
-```
-
-An HTTPS MP4 URL is also supported. Native accessible browser controls,
-inline mobile playback, the same poster/aspect ratio and optional captions are
-activated automatically. Videos do not autoplay or preload. No footage is
-generated or supplied by this redesign.
+The November 19 Website 2.0 update supersedes the original demo cards.
+Configuration now lives in `lib/product-media.ts`, shared by the AI showcase and
+workflow explorer. Empty `sources` arrays render genuine app captures, without
+coming-soon notices or pretend play controls. MP4/WebM sources enable native
+playback. See [the current handoff](website-2.0.md#adding-the-real-videos) for exact
+paths, caption setup and the full updated file list.
 
 ## Checks
 

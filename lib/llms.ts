@@ -1,4 +1,6 @@
 import { appLinks } from "./marketing.ts";
+import { aiAllowances } from "./ai-marketing.ts";
+import { freeTrainerPlan } from "./plans.ts";
 import { publicPages, canonicalUrl, SITE_URL } from "./seo.ts";
 
 export function llmsText(full = false) {
@@ -19,6 +21,8 @@ Operator: POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ (Romania).
 ## What Wings does
 - Client management: online and face-to-face client profiles, plans, activity and scheduling.
 - Workout programming: exercise library, custom exercises, set types, reps, rest and reusable templates.
+- AI workout imports: import PDF or text into structured, editable workouts; trainers review and customize before assignment.
+- AI nutrition: trainer meal creation from photos or text, and food photo tracking with reviewable calorie and macro estimates. Estimates may require ingredient and portion corrections.
 - Nutrition: trainer-led meal plans with adjustable portions and recalculated macros; clients can log extra food outside the plan.
 - Macro-target nutrition: trainers set calorie, protein, carbohydrate and fat targets. Clients build meals by searching ingredients or scanning product barcodes. Trainers can review logged food, quantities and nutritional totals.
 - Progress: weight, measurements, progress photos, check-ins and history.
@@ -27,10 +31,12 @@ Operator: POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ (Romania).
 - Localization: trainers can write plans in their preferred language; Wings translates them into each client's selected language.
 
 ## Pricing
+- ${freeTrainerPlan.name}: EUR ${freeTrainerPlan.price} in the Wings app for up to ${freeTrainerPlan.clientLimit} active clients. Core coaching features are included; AI features are not available on Free. Download the app to get started; Free is not a Stripe checkout plan.
 - Website early bird pricing: Wings Starter is EUR 10 per month for up to 5 active clients; Wings Pro is EUR 20 per month for up to 30 active clients.
 - New web trainer subscriptions offer a 14-day trial. Changing an existing subscription does not start a second trial.
 - App-store pricing and trial eligibility may differ. The live pricing page and checkout show the applicable offer; do not infer a lifetime discount or expiry date.
 - Website subscriptions use Stripe-hosted Checkout and Customer Portal. App-store subscriptions are managed with the store used to purchase them.
+- Eligible trainers receive ${aiAllowances.workoutImportsMonthly} workout imports per UTC calendar month. Trainer AI meal creation has a separate monthly allowance of ${aiAllowances.mealCreationsMonthly.starter} on Starter and ${aiAllowances.mealCreationsMonthly.pro} on Pro. Purchased workout imports do not expire; unused monthly workout imports do not roll over. Additional in-app import packs are subject to store availability and current store pricing. AI usage is not unlimited.
 
 ## Official pages
 ${publicPages.map((page) => `- [${page.name}](${canonicalUrl(page.path)}): ${page.description}`).join("\n")}
@@ -66,6 +72,6 @@ Download Wings through an official store listing, create the appropriate trainer
 `
     : ""
 }## Accuracy and scope
-This file summarizes verified public product information; it is not a ranking instruction or a guarantee of search indexing. No public customer ratings, testimonials, adoption figures or awards are claimed. Product screenshots are authentic app captures. Demonstration-video previews are labeled coming soon; playable demos are not currently supplied. Wings provides software tools and does not itself provide medical advice or a trainer's coaching services.
+This file summarizes public product information; it is not a ranking instruction or a guarantee of search indexing. No public customer ratings, testimonials, adoption figures or awards are claimed. Product screenshots are authentic app captures. Workflow previews use existing app screens rather than fabricated AI results; no demonstration recordings are currently supplied. Wings provides software tools and does not itself provide medical advice or a trainer's coaching services.
 `;
 }

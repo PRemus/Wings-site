@@ -6,8 +6,8 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const links = [
+  { title: "Wings AI", href: "/#ai" },
   { title: "The platform", href: "/#features" },
-  { title: "How it works", href: "/#how-it-works" },
   { title: "Demos", href: "/#demo" },
   { title: "Pricing", href: "/#pricing" },
 ];
@@ -59,8 +59,8 @@ export default function Navbar() {
           <Link href="/login?redirect=/trainer/billing" className="nav-login">
             Trainer login <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
-          <Link href="/#download" className="marketing-button nav-download">
-            Get Wings <ArrowUpRight size={15} aria-hidden="true" />
+          <Link href="/pricing" className="marketing-button nav-download">
+            Start free trial <ArrowUpRight size={15} aria-hidden="true" />
           </Link>
           <button
             ref={menuButton}

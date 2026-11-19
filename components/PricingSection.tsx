@@ -1,15 +1,17 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Users } from "lucide-react";
+import { ArrowUpRight, Sparkles, Users } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
 import { SectionHeading } from "@/components/marketing/MarketingUI";
-import { trainerPlans, type PlanKey } from "@/lib/plans";
+import { freeTrainerPlan, trainerPlans, type PlanKey } from "@/lib/plans";
+import PricingFeatures from "@/components/marketing/PricingFeatures";
+import { aiAllowances } from "@/lib/ai-marketing";
 
 const comparisonPrices: Record<PlanKey, number> = { starter: 20, pro: 35 };
 
 export default function PricingSection() {
   return (
     <RevealSection id="pricing" className="marketing-section pricing-section">
-      <div className="marketing-container pricing-layout">
+      <div className="marketing-container pricing-layout pricing-layout-three">
         <div className="pricing-intro">
           <SectionHeading
             eyebrow="EARLY BIRD PRICING"
@@ -20,11 +22,11 @@ export default function PricingSection() {
                 Simple pricing.
               </>
             }
-            description="Early bird prices for trainers getting started with Wings. Choose the client capacity that fits your business."
+            description="Start free with up to 2 active clients. Choose Starter or Pro when you need more room and AI-powered tools, at early bird prices."
           />
           <p className="pricing-trial">
             <span />
-            14-day trial for new web subscriptions
+            14-day trial for new paid web subscriptions
           </p>
           <p className="pricing-client-note">
             <Users size={19} aria-hidden="true" />
@@ -36,6 +38,31 @@ export default function PricingSection() {
           </p>
         </div>
         <div className="pricing-grid">
+          <article
+            className="price-card price-card-free reveal"
+            aria-labelledby="homepage-free-plan"
+          >
+            <div className="price-card-top">
+              <h3 id="homepage-free-plan">{freeTrainerPlan.name}</h3>
+              <span>Free in the Wings app</span>
+            </div>
+            <div className="price-reference-space" aria-hidden="true" />
+            <p className="price-amount">
+              <strong>€{freeTrainerPlan.price}</strong>
+              <span>/ month</span>
+            </p>
+            <p className="price-capacity">{freeTrainerPlan.limit}</p>
+            <p className="price-trial-note">
+              No paid subscription needed. AI features are not included.
+            </p>
+            <PricingFeatures plan="free" />
+            <Link
+              href="/#download"
+              className="marketing-button marketing-button-outline"
+            >
+              Get Wings Free <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </article>
           {trainerPlans.map((plan) => (
             <article
               key={plan.key}
@@ -56,34 +83,38 @@ export default function PricingSection() {
                 <span>/ month</span>
               </p>
               <p className="price-capacity">{plan.limit}</p>
-              <ul>
-                {[
-                  "Workout & nutrition plans",
-                  "Reusable templates",
-                  "Progress & check-ins",
-                  "Chat & coaching packages",
-                ].map((feature) => (
-                  <li key={feature}>
-                    <Check size={15} aria-hidden="true" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              <p className="price-trial-note">
+                14-day free trial for eligible new web subscriptions
+              </p>
+              <PricingFeatures plan={plan.key} />
               <Link
                 href="/pricing"
                 className={`marketing-button ${plan.featured ? "" : "marketing-button-outline"}`}
               >
-                Explore {plan.key === "pro" ? "Pro" : "Starter"}
+                Choose {plan.key === "pro" ? "Pro" : "Starter"}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </article>
           ))}
         </div>
-        <p className="pricing-disclaimer">
-          Web pricing in EUR. App Store and Google Play pricing and trial
-          eligibility may vary. Manage an existing subscription with the
-          provider you purchased from.
-        </p>
+        <div className="pricing-notes">
+          <p className="pricing-ai-note">
+            <Sparkles size={17} aria-hidden="true" />
+            <span>
+              Need more workout imports? Check the app for available packs of{" "}
+              {aiAllowances.workoutCreditPacks.join(" / ")} imports and current
+              store prices. Purchased workout imports do not expire; unused
+              monthly imports do not roll over. Meal creation has its own
+              allowance.
+            </span>
+          </p>
+          <p className="pricing-disclaimer">
+            Web pricing in EUR. App Store and Google Play pricing and trial
+            eligibility may vary. Manage an existing subscription with the
+            provider you purchased from. Current AI balances and purchase prices
+            are shown in the app.
+          </p>
+        </div>
       </div>
     </RevealSection>
   );

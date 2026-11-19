@@ -1,5 +1,5 @@
 import { appLinks } from "./marketing.ts";
-import { trainerPlans } from "./plans.ts";
+import { freeTrainerPlan, trainerPlans } from "./plans.ts";
 import {
   canonicalUrl,
   publicPages,
@@ -39,6 +39,9 @@ export const application = {
   featureList: [
     "Personal training client management",
     "Workout plans and reusable templates",
+    "AI workout plan import from PDF or text with trainer review",
+    "AI meal creation from photographs or text descriptions",
+    "AI food photo nutrition estimates with review and adjustment",
     "Nutrition plans and calorie and macro targets",
     "Client progress, measurements and check-ins",
     "Trainer-client and group messaging",
@@ -46,20 +49,30 @@ export const application = {
     "Apple Watch workout companion for iPhone",
   ],
   publisher: { "@id": organization["@id"] },
-  offers: trainerPlans.map((plan) => ({
-    "@type": "Offer",
-    name: plan.name,
-    url: canonicalUrl("/pricing"),
-    price: plan.price,
-    priceCurrency: "EUR",
-    description: `${plan.limit}; monthly website early bird subscription.`,
-    priceSpecification: {
-      "@type": "UnitPriceSpecification",
+  offers: [
+    {
+      "@type": "Offer",
+      name: freeTrainerPlan.name,
+      url: canonicalUrl("/#download"),
+      price: freeTrainerPlan.price,
+      priceCurrency: "EUR",
+      description: `${freeTrainerPlan.limit}; free in the Wings app. AI features are not included.`,
+    },
+    ...trainerPlans.map((plan) => ({
+      "@type": "Offer",
+      name: plan.name,
+      url: canonicalUrl("/pricing"),
       price: plan.price,
       priceCurrency: "EUR",
-      billingDuration: "P1M",
-    },
-  })),
+      description: `${plan.limit}; monthly website early bird subscription.`,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: plan.price,
+        priceCurrency: "EUR",
+        billingDuration: "P1M",
+      },
+    })),
+  ],
 };
 
 export function breadcrumbData(path: PublicPath) {

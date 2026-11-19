@@ -5,6 +5,7 @@ import { GA_MEASUREMENT_ID } from "@/lib/analytics-config";
 import AnalyticsPreferencesButton from "@/components/analytics/AnalyticsPreferencesButton";
 
 const productLinks = [
+  { label: "Wings AI", href: "/#ai" },
   { label: "The platform", href: "/#features" },
   { label: "How it works", href: "/#how-it-works" },
   { label: "Product demos", href: "/#demo" },

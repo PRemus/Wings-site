@@ -201,7 +201,7 @@ export default function Features() {
             <article className="coaching-feature reveal">
               <div className="coaching-feature-heading">
                 <ChartNoAxesCombined size={23} aria-hidden="true" />
-                <span>05 / Progress</span>
+                <span>Progress &amp; check-ins</span>
               </div>
               <h3>See the bigger picture.</h3>
               <p>
@@ -219,7 +219,7 @@ export default function Features() {
             <article className="coaching-feature reveal">
               <div className="coaching-feature-heading">
                 <MessageCircle size={23} aria-hidden="true" />
-                <span>06 / Communication</span>
+                <span>Messaging &amp; communication</span>
               </div>
               <h3>Stay in their corner.</h3>
               <p>

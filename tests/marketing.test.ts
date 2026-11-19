@@ -1,0 +1,123 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import {
+  productMedia,
+  demoMediaKeys,
+  type ProductMedia,
+} from "../lib/product-media.ts";
+import { screenshots } from "../lib/marketing.ts";
+import { aiAllowances } from "../lib/ai-marketing.ts";
+import { freeTrainerPlan, trainerPlans } from "../lib/plans.ts";
+import { pricingFeatures } from "../lib/pricing-presentation.ts";
+import { testimonials } from "../lib/testimonials.ts";
+import { faqs } from "../lib/faqs.ts";
+import { application } from "../lib/structured-data.ts";
+import { llmsText } from "../lib/llms.ts";
+
+test("every workflow has a real, existing screenshot and no pretend video", () => {
+  const media: ProductMedia[] = Object.values(productMedia);
+  assert.equal(new Set(media.map((item) => item.id)).size, media.length);
+  for (const item of media) {
+    assert.ok(item.title && item.description && item.caption);
+    assert.equal(item.steps.length, 3);
+    assert.ok(
+      existsSync(resolve("public", screenshots[item.screen].src.slice(1))),
+    );
+    for (const source of item.sources) {
+      assert.ok(["video/mp4", "video/webm"].includes(source.type));
+      assert.ok(source.src);
+      if (source.src.startsWith("/"))
+        assert.ok(existsSync(resolve("public", source.src.slice(1))));
+      else assert.equal(new URL(source.src).protocol, "https:");
+    }
+    assert.equal(/coming soon/i.test(JSON.stringify(item)), false);
+  }
+});
+
+test("demo choices are unique and cover all three AI workflows", () => {
+  assert.equal(new Set(demoMediaKeys).size, demoMediaKeys.length);
+  for (const key of [
+    "workoutImport",
+    "foodTracking",
+    "mealCreation",
+  ] as const) {
+    assert.ok(demoMediaKeys.includes(key));
+  }
+});
+
+test("marketing retains real prices and separates the verified AI allowances", () => {
+  assert.deepEqual(
+    trainerPlans.map((plan) => [plan.key, plan.price, plan.limit]),
+    [
+      ["starter", 10, "Up to 5 active clients"],
+      ["pro", 20, "Up to 30 active clients"],
+    ],
+  );
+  assert.equal(aiAllowances.workoutImportsMonthly, 10);
+  assert.deepEqual(aiAllowances.mealCreationsMonthly, { starter: 5, pro: 15 });
+  assert.deepEqual(aiAllowances.workoutCreditPacks, [10, 30, 100]);
+  const answer = faqs.find((item) =>
+    item.question.startsWith("What AI usage"),
+  )!.answer;
+  for (const text of [
+    "10 workout",
+    "5 on Starter",
+    "15 on Pro",
+    "do not roll over",
+    "not unlimited",
+  ])
+    assert.ok(answer.includes(text));
+});
+
+test("Free is the zero-price app tier with two clients, no AI and no checkout plan", () => {
+  assert.equal(freeTrainerPlan.price, 0);
+  assert.equal(freeTrainerPlan.clientLimit, 2);
+  assert.equal(
+    trainerPlans.some((plan) => String(plan.key) === "free"),
+    false,
+  );
+  const features = pricingFeatures("free");
+  assert.equal(features.filter((feature) => feature.included).length, 4);
+  assert.ok(
+    features
+      .filter((feature) => feature.key.startsWith("ai"))
+      .every((feature) => !feature.included),
+  );
+  for (const plan of ["starter", "pro"] as const)
+    assert.ok(pricingFeatures(plan).every((feature) => feature.included));
+  assert.ok(llmsText().includes("AI features are not available on Free"));
+});
+
+test("AI nutrition caveats and capabilities are consistent with discovery data", () => {
+  const answer = faqs.find(
+    (item) => item.question === "How does AI food tracking work?",
+  )!.answer;
+  assert.ok(answer.includes("estimates") && answer.includes("adjust"));
+  for (const full of [false, true]) {
+    const text = llmsText(full);
+    assert.ok(
+      text.includes("AI workout imports") && text.includes("estimates"),
+    );
+    assert.equal(text.includes("labeled coming soon"), false);
+  }
+  assert.ok(
+    application.featureList.some((item) => item.startsWith("AI workout")),
+  );
+  assert.equal("aggregateRating" in application, false);
+});
+
+test("publication-approved customer stories must have real attribution", () => {
+  assert.equal(
+    new Set(testimonials.map((item) => item.id)).size,
+    testimonials.length,
+  );
+  for (const item of testimonials.filter(
+    (entry) => entry.approvedForPublication,
+  )) {
+    assert.ok(item.quote.trim() && item.name.trim() && item.role.trim());
+    if (item.sourceUrl)
+      assert.equal(new URL(item.sourceUrl).protocol, "https:");
+  }
+});

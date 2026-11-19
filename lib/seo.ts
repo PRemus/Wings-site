@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://www.wingsapp.fit";
 export const SITE_NAME = "Wings";
 export const SITE_DESCRIPTION =
-  "Wings is a personal trainer app and online coaching platform for managing clients, workout plans, nutrition, progress, communication and coaching payments.";
+  "Personal trainer software with AI workout imports and nutrition tools. Manage clients, workout plans, progress, messages and coaching payments with Wings.";
 
 // This allowlist is shared by metadata, the sitemap and AI-readable discovery files.
 // Adding a new route does not make account or application pages indexable by default.
@@ -11,7 +11,7 @@ export const publicPages = [
   {
     path: "/",
     name: "Wings",
-    title: "Personal Trainer App & Online Coaching Software | Wings",
+    title: "Personal Trainer Software & AI Coaching Platform | Wings",
     description: SITE_DESCRIPTION,
   },
   {
@@ -19,7 +19,7 @@ export const publicPages = [
     name: "Trainer pricing",
     title: "Personal Trainer Software Pricing & Plans | Wings",
     description:
-      "Compare Wings Starter and Pro for personal trainers: workout and nutrition planning, progress tracking and messaging, with capacity for 5 or 30 active clients.",
+      "Compare Wings Free, Starter and Pro: coach 2 clients free without AI, or get AI tools and capacity for 5 or 30 active clients with a paid trainer plan.",
   },
   {
     path: "/support",
