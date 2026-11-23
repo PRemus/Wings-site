@@ -41,26 +41,28 @@
 }
 .store-links-compact .store-link {
   min-width: 0;
-  min-height: 36px;
-  gap: 7px;
-  padding: 5px 10px;
-  background: transparent;
-  color: #cbd5e1;
-  border-color: #ffffff20;
+  min-height: 44px;
+  gap: 9px;
+  padding: 8px 14px;
+  background: var(--mk-surface);
+  color: var(--mk-text);
+  border-color: #64748b;
 }
-.store-links-compact .store-link > svg:first-child {
-  width: 16px;
+.store-links-compact .store-brand-icon {
+  width: 20px;
+  height: 20px;
 }
 .store-links-compact .store-link small {
   display: none;
 }
 .store-links-compact .store-link strong {
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
 }
 .store-links-compact .store-link:hover {
   border-color: var(--mk-teal);
-  color: var(--mk-teal);
+  background: #26364a;
+  color: var(--mk-text);
 }
 .hero-product {
   margin-top: 26px;
@@ -460,11 +462,6 @@
 .final-cta .store-links-compact {
   margin-top: 20px;
 }
-.final-cta .store-links-compact .store-link {
-  background: transparent;
-  color: #cbd5e1;
-  border-color: #ffffff26;
-}
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -701,6 +698,13 @@
   }
 }
 @media (max-width: 380px) {
+  .store-links-compact .store-link {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+  .store-links-compact .store-link strong {
+    font-size: 12px;
+  }
   .hero-copy h1 {
     font-size: 26px;
   }
