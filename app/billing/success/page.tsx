@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check, ExternalLink } from "lucide-react";
 import { ManageSubscriptionButton } from "@/components/BillingActions";
 import { createPageMetadata } from "@/lib/seo";
+import BillingConversion from "@/components/analytics/BillingConversion";
 
 export const metadata: Metadata = createPageMetadata("/billing/success");
 
@@ -18,6 +19,7 @@ export default async function BillingSuccessPage({
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-16 text-center">
+      <BillingConversion />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"

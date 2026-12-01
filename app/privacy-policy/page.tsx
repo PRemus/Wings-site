@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
 import { createPageMetadata } from "@/lib/seo";
 import PageStructuredData from "@/components/seo/PageStructuredData";
+import MetaPrivacyNotice from "@/components/analytics/MetaPrivacyNotice";
 
 export const metadata: Metadata = createPageMetadata("/privacy-policy");
 
@@ -70,7 +71,7 @@ export default function PrivacyPolicyPage() {
                 Privacy Policy
               </h1>
               <p className="mt-2 text-sm text-slate-500">
-                Last updated: November 18, 2026
+                Last updated: December 1, 2026
               </p>
             </div>
           </header>
@@ -461,18 +462,19 @@ export default function PrivacyPolicyPage() {
               <p>
                 <strong className="text-slate-300">In Short:</strong> Website
                 sign-in uses browser storage. Optional website analytics runs
-                only after your consent.
+                only after your consent. Optional Meta advertising measurement
+                requires separate marketing consent.
               </p>
               <p>
                 Wings does not deliberately set first-party cookies during
-                ordinary website browsing without analytics consent. Supabase
+                ordinary website browsing without optional tracking consent. Supabase
                 authentication and verified account-deletion requests use
                 localStorage. If Wings configures Google Analytics 4, its script
                 and analytics cookies are enabled only after you accept. Your
                 preference is stored separately in localStorage and can be
-                changed using Analytics preferences in the footer. No
-                advertising or social-media tracking scripts are used by this
-                website. See our{" "}
+                changed using Cookie settings in the footer. Meta Pixel is
+                loaded only after explicit marketing consent; see the six-language
+                Meta notice below for purposes, data and withdrawal controls. See our{" "}
                 <Link
                   href="/cookie-policy"
                   className="text-cyan-400 hover:text-cyan-300"
@@ -777,6 +779,7 @@ export default function PrivacyPolicyPage() {
             </PolicySection>
           </div>
 
+          <MetaPrivacyNotice />
           <div className="mb-8 border-t border-white/5 pt-8 text-center">
             <Link
               href="/"
@@ -865,6 +868,7 @@ function ProviderList() {
     ["Android and web trainer subscription payment processing", "Stripe"],
     ["Client-to-trainer coaching package payments", "Stripe Connect"],
     ["Mobile analytics", "Google Analytics for Firebase"],
+    ["Optional website advertising measurement, only after marketing consent", "Meta Platforms Ireland Limited (Meta Pixel)"],
     [
       "Optional website analytics, only when configured and consented",
       "Google Analytics 4",

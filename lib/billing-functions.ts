@@ -1,4 +1,5 @@
 import { getWingsSupabase } from "@/lib/supabase-wings";
+import { rememberMetaCheckout } from "@/lib/meta-checkout";
 import {
   SIGN_IN_REQUIRED_MESSAGE,
   getAuthenticatedTrainer,
@@ -14,7 +15,7 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 async function callBillingFunction(
   functionName: FunctionName,
-  body: Record<string, unknown>
+  body: Record<string, unknown>,
 ) {
   const trainer = await getAuthenticatedTrainer();
   if (!trainer) throw new Error(SIGN_IN_REQUIRED_MESSAGE);
@@ -23,21 +24,18 @@ async function callBillingFunction(
     throw new Error("Website billing is not configured.");
   }
 
-  const response = await fetch(
-    `${supabaseUrl}/functions/v1/${functionName}`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${trainer.session.access_token}`,
-        apikey: supabaseAnonKey,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ...body,
-        trainer_id: trainer.user.id,
-      }),
-    }
-  );
+  const response = await fetch(`${supabaseUrl}/functions/v1/${functionName}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${trainer.session.access_token}`,
+      apikey: supabaseAnonKey,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      ...body,
+      trainer_id: trainer.user.id,
+    }),
+  });
 
   const data = (await response.json().catch(() => ({}))) as {
     error?: string;
@@ -48,7 +46,7 @@ async function callBillingFunction(
 
   if (!response.ok) {
     const error = new Error(
-      data.error || data.message || "The billing service is unavailable."
+      data.error || data.message || "The billing service is unavailable.",
     ) as Error & { status?: number };
     error.status = response.status;
     throw error;
@@ -56,6 +54,11 @@ async function callBillingFunction(
 
   const url = data.url ?? data.portalUrl;
   if (!url) throw new Error("The billing service did not return a URL.");
+  if (
+    functionName === "create-checkout-session" &&
+    (body.plan_key === "starter" || body.plan_key === "pro")
+  )
+    await rememberMetaCheckout(url, body.plan_key, trainer.user.id);
   return url;
 }
 

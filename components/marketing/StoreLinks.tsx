@@ -8,6 +8,7 @@ export default function StoreLinks({ compact = false }: { compact?: boolean }) {
       <a
         className="store-link"
         href={appLinks.ios}
+        data-meta-download="ios"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Download Wings on the App Store (opens in a new tab)"
@@ -30,6 +31,7 @@ export default function StoreLinks({ compact = false }: { compact?: boolean }) {
       <a
         className="store-link"
         href={appLinks.android}
+        data-meta-download="android"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get Wings on Google Play (opens in a new tab)"

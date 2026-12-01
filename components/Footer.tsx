@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics-config";
+import { META_PIXEL_ID } from "@/lib/meta-config";
 import AnalyticsPreferencesButton from "@/components/analytics/AnalyticsPreferencesButton";
 
 const productLinks = [
@@ -47,7 +48,9 @@ export default function Footer() {
             <Link href="/support">Support</Link>
             <Link href="/login?redirect=/trainer/billing">Trainer login</Link>
             <Link href="/waitlist">Wings updates</Link>
-            {GA_MEASUREMENT_ID && <AnalyticsPreferencesButton />}
+            {(GA_MEASUREMENT_ID || META_PIXEL_ID) && (
+              <AnalyticsPreferencesButton />
+            )}
           </div>
         </div>
         <div className="footer-bottom">

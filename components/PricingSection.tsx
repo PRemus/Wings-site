@@ -58,6 +58,7 @@ export default function PricingSection() {
             <PricingFeatures plan="free" />
             <Link
               href="/#download"
+              data-meta-download="options"
               className="marketing-button marketing-button-outline"
             >
               Get Wings Free <ArrowUpRight size={16} aria-hidden="true" />

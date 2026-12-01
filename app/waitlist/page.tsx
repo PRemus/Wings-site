@@ -4,6 +4,8 @@ import { useState, useCallback, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import WaitlistProgress from "@/components/WaitlistProgress";
+import { track } from "@/lib/metaPixel";
+import { pageLanguage } from "@/lib/site-language";
 
 const REFERRAL_OPTIONS = [
   { value: "instagram", label: "Instagram" },
@@ -106,6 +108,10 @@ export default function WaitlistPage() {
         return;
       }
       setSubmitted(true);
+      track("CompleteRegistration", {
+        content_name: "Wings waitlist",
+        language: pageLanguage(),
+      });
     } catch {
       setServerError("Something went wrong. Please try again.");
       setSubmitting(false);

@@ -47,12 +47,60 @@
   background: #0f172a;
 }
 .analytics-consent-actions button:last-child {
-  background: #2dd4bf;
-  border-color: #2dd4bf;
-  color: #0f172a;
+  background: #0f172a;
+  border-color: #64748b;
+  color: #f1f5f9;
 }
 .analytics-consent-actions button:last-child:hover {
-  background: #5eead4;
+  background: #0f172a;
+  border-color: #2dd4bf;
+}
+.cookie-consent-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cookie-consent-heading select {
+  max-width: 120px;
+  min-height: 36px;
+  border: 1px solid #64748b;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #f1f5f9;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.cookie-consent-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 14px;
+}
+.cookie-consent-categories label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 13px;
+}
+.cookie-consent-categories input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2dd4bf;
+}
+.cookie-consent-save {
+  margin-top: 12px;
+  min-height: 36px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #f1f5f9;
+  font-size: 13px;
+  cursor: pointer;
+}
+.analytics-consent select:focus-visible,
+.cookie-consent-save:focus-visible {
+  outline: 2px solid #2dd4bf;
+  outline-offset: 3px;
 }
 .analytics-consent :is(a, button):focus-visible,
 .analytics-preferences-button:focus-visible {

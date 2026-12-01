@@ -45,6 +45,8 @@ const utilityPaths = [
     const context = await browser.newContext({ reducedMotion: "reduce" });
     const page = await context.newPage();
     await page.goto(base, { waitUntil: "networkidle" });
+    const trackingConfigured =
+      (await page.locator("footer .analytics-preferences-button").count()) > 0;
     const titles = new Set();
     for (const route of [...publicPaths, ...utilityPaths]) {
       const response = await context.request.get(base + route, {
@@ -201,7 +203,7 @@ const utilityPaths = [
         ),
         false,
       );
-      if (!configured) {
+      if (!configured && !trackingConfigured) {
         assert.equal(await ui.locator(".analytics-consent").count(), 0);
         assert.equal(
           await ui.locator('script[src*="googletagmanager"]').count(),
@@ -287,20 +289,26 @@ const utilityPaths = [
       assert.equal(requests.length, 0);
       assert.equal(
         await consentPage.evaluate(() =>
-          localStorage.getItem("wings-analytics-consent-v1"),
+          localStorage.getItem("wings-cookie-consent-v2"),
         ),
         null,
       );
       await consentPage
-        .getByRole("button", { name: "Reject analytics", exact: true })
+        .getByRole("button", { name: "Reject all", exact: true })
         .click();
       assert.equal(requests.length, 0);
       assert.equal(await consentPage.locator(".analytics-consent").count(), 0);
       await consentPage
-        .getByRole("button", { name: "Analytics preferences", exact: true })
+        .getByRole("button", { name: "Cookie settings", exact: true })
         .click();
       await consentPage
-        .getByRole("button", { name: "Accept analytics", exact: true })
+        .getByRole("checkbox", {
+          name: "Analytics (Google Analytics)",
+          exact: true,
+        })
+        .check();
+      await consentPage
+        .getByRole("button", { name: "Save choices", exact: true })
         .click();
       await consentPage.waitForFunction(() => window.__gaStubLoaded === true);
       assert.equal(requests.length, 1);
@@ -324,10 +332,10 @@ const utilityPaths = [
       await consentPage.goto(base, { waitUntil: "networkidle" });
       await consentPage.waitForFunction(() => window.__gaStubLoaded === true);
       await consentPage
-        .getByRole("button", { name: "Analytics preferences", exact: true })
+        .getByRole("button", { name: "Cookie settings", exact: true })
         .click();
       await consentPage
-        .getByRole("button", { name: "Reject analytics", exact: true })
+        .getByRole("button", { name: "Reject all", exact: true })
         .click();
       assert.equal(
         await consentPage.evaluate(() => window["ga-disable-G-SEOTEST123"]),
@@ -355,8 +363,14 @@ const utilityPaths = [
       );
       await privateContext.addInitScript(() =>
         localStorage.setItem(
-          "wings-analytics-consent-v1",
-          JSON.stringify({ choice: "granted", updatedAt: Date.now() }),
+          "wings-cookie-consent-v2",
+          JSON.stringify({
+            version: 2,
+            analytics: true,
+            marketing: false,
+            language: "en",
+            updatedAt: Date.now(),
+          }),
         ),
       );
       const privatePage = await privateContext.newPage();

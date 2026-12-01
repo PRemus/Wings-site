@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { Suspense } from "react";
 import StructuredData from "@/components/seo/StructuredData";
-import AnalyticsConsent from "@/components/analytics/AnalyticsConsent";
+import CookieConsent from "@/components/analytics/CookieConsent";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics-config";
+import { META_PIXEL_ID } from "@/lib/meta-config";
 import { organization } from "@/lib/structured-data";
 import { NOINDEX, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -95,9 +96,12 @@ export default function RootLayout({
           }}
         />
         {children}
-        {GA_MEASUREMENT_ID && (
+        {(GA_MEASUREMENT_ID || META_PIXEL_ID) && (
           <Suspense fallback={null}>
-            <AnalyticsConsent measurementId={GA_MEASUREMENT_ID} />
+            <CookieConsent
+              measurementId={GA_MEASUREMENT_ID}
+              pixelId={META_PIXEL_ID}
+            />
           </Suspense>
         )}
       </body>

@@ -242,6 +242,7 @@ export default function PricingPageContent() {
               <PricingFeatures plan="free" className="my-7" />
               <Link
                 href="/#download"
+                data-meta-download="options"
                 className="mt-auto flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 px-5 py-3 text-center text-sm font-semibold text-white transition hover:border-teal-400/50 hover:bg-white/[0.06]"
               >
                 Get Wings Free

@@ -53,7 +53,7 @@ export default function CookiePolicyPage() {
                 Cookie Policy
               </h1>
               <p className="mt-2 text-sm text-slate-500">
-                Last updated: 18 November 2026
+                Last updated: 1 December 2026
               </p>
             </div>
           </div>
@@ -64,11 +64,12 @@ export default function CookiePolicyPage() {
             </p>
             <p className="mt-2 text-sm leading-6 text-slate-300">
               Wings does not deliberately set first-party cookies during
-              ordinary browsing without analytics consent. Supabase sign-in and
-              verified deletion requests use browser localStorage. Optional
-              Google Analytics 4 is available only when configured by Wings and
-              accepted by you. Your choice is stored separately. Advertising and
-              social-media tracking scripts are not used.
+              ordinary browsing without optional tracking consent. Supabase
+              sign-in and verified deletion requests use browser localStorage.
+              Optional Google Analytics 4 is available only when configured by
+              Wings and accepted by you. Meta Pixel is available only after
+              separate marketing consent. Your choices are stored separately
+              from your login.
             </p>
           </div>
 
@@ -83,8 +84,9 @@ export default function CookiePolicyPage() {
                 >
                   wingsapp.fit
                 </a>
-                . It is based on the website implementation reviewed in November
-                2026, including the conditional analytics integration.
+                . It reflects the December 2026 implementation, including
+                optional consent-gated analytics and Meta advertising
+                measurement.
               </p>
               <p>
                 Cookies are small text records sent by a website and returned by
@@ -96,12 +98,13 @@ export default function CookiePolicyPage() {
 
             <Section title="First-Party Cookies">
               <p>
-                During ordinary browsing without analytics consent, Wings does
-                not deliberately set first-party cookies. If optional Google
-                Analytics 4 is configured and you accept analytics,
+                During ordinary browsing without optional tracking consent,
+                Wings does not deliberately set first-party cookies. If optional
+                Google Analytics 4 is configured and you accept analytics,
                 Google&apos;s script may set first-party analytics cookies as
-                described below. Rejecting analytics does not prevent you from
-                using the website.
+                described below. Meta Pixel may set marketing cookies only after
+                separate consent. Rejecting optional tracking does not prevent
+                you from using the website.
               </p>
               <p>
                 Authentication is not implemented with a Wings session cookie.
@@ -153,25 +156,84 @@ export default function CookiePolicyPage() {
               </p>
             </Section>
 
-            <Section title="Your Analytics Preference Storage">
+            <Section title="Optional Meta Pixel Marketing Measurement">
+              <p>
+                Meta Pixel is not loaded and no Wings Meta events are sent
+                before explicit marketing consent. It measures public-page
+                visits, app-download intent, successful waitlist submissions and
+                verified new web subscriptions. A click is not proof of
+                installation or mobile registration. Automatic event detection,
+                history tracking and automatic advanced matching are disabled by
+                this implementation.
+              </p>
+              <p>
+                Meta Platforms Ireland Limited receives ordinary technical
+                connection information, permitted public-page/campaign URLs,
+                identifiers and selected events after consent. Event parameters
+                never include names, email addresses, phone numbers, account
+                IDs, form contents or health records. Login, recovery,
+                confirmation, deletion, coaching forms and coach-profile data
+                are not tracked. A billing return is eligible only after
+                matching the pending checkout to an authenticated,
+                backend-confirmed new subscription and removing its session
+                identifier from the URL.
+              </p>
               <StorageRecord
-                name="wings-analytics-consent-v1"
+                name="_fbp and, when applicable, _fbc"
+                technology="First-party cookies set by Meta Pixel after marketing consent"
+                provider="Meta"
+                purpose="Browser and ad-click attribution for consented advertising measurement."
+                contents="Pseudonymous browser/ad-click identifiers; not Wings authentication credentials."
+                retention="Controlled by Meta and browser restrictions; see Meta's current cookie information. Withdrawal stops future Wings Meta events and removes accessible matching cookies on the Wings domain."
+              />
+              <StorageRecord
+                name="wings-meta-checkout-v1; wings-meta-events-v1"
+                technology="Browser sessionStorage, not cookies"
+                provider="Wings"
+                purpose="Matches a recent website checkout return to backend-confirmed subscription state and avoids duplicate conversion events."
+                contents="A random event identifier, selected plan, checkout session reference, timestamp and one-way account fingerprint. These records are not sent as Meta event parameters."
+                retention="The pending checkout is accepted for at most two hours and removed after conversion. Deduplication records are limited to the last 20 event IDs in the tab's session. Browser session restore may retain sessionStorage. Withdrawal removes these markers."
+              />
+              <p>
+                The legal basis is consent under Article 6(1)(a) GDPR and
+                applicable rules on non-essential storage. You can refuse or
+                withdraw it via Cookie settings without losing access to Wings.
+                Withdrawal cannot undo information already processed by Meta.
+                See{" "}
+                <a
+                  className="text-cyan-400 underline"
+                  href="https://www.facebook.com/privacy/policy/"
+                >
+                  Meta Privacy Policy
+                </a>{" "}
+                and{" "}
+                <a
+                  className="text-cyan-400 underline"
+                  href="https://www.facebook.com/policies/cookies/"
+                >
+                  Meta Cookie Policy
+                </a>
+                .
+              </p>
+            </Section>
+
+            <Section title="Your Cookie Preference Storage">
+              <StorageRecord
+                name="wings-cookie-consent-v2"
                 technology="Browser localStorage, not a cookie"
                 provider="Wings"
-                purpose="Remembers an explicit accept or reject choice so optional analytics follows your preference."
-                contents="Your analytics choice and the time it was saved. It contains no account or form information."
+                purpose="Remembers separate explicit analytics and marketing choices. An older analytics-only record never grants marketing permission; the new banner requests a fresh choice."
+                contents="Analytics and marketing choices, language, notice version and time saved. It contains no account or form information. The old wings-analytics-consent-v1 record is removed when a new choice is saved."
                 retention="The choice is treated as expired after 180 days and a fresh choice is requested. The browser record may remain until replaced or you clear site data. No record is created before you choose."
               />
               <p>
-                When analytics is configured, use{" "}
-                <strong className="text-slate-300">
-                  Analytics preferences
-                </strong>{" "}
-                in the footer to change your choice. Withdrawing consent does
-                not erase data Google already received; contact Wings about
+                When optional tracking is configured, use{" "}
+                <strong className="text-slate-300">Cookie settings</strong> in
+                the footer to change your choice. Withdrawing consent does not
+                erase data Google or Meta already received; contact Wings about
                 applicable privacy rights. If browser storage is unavailable,
-                Wings does not enable analytics because it cannot save your
-                consent.
+                Wings does not enable optional tracking because it cannot save
+                your consent.
               </p>
             </Section>
 
