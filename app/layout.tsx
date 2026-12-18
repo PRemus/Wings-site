@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import Script from "next/script";
 import { Suspense } from "react";
 import StructuredData from "@/components/seo/StructuredData";
 import CookieConsent from "@/components/analytics/CookieConsent";
@@ -15,6 +16,7 @@ import "./i18n.css";
 import LocaleProvider from "@/components/i18n/LocaleProvider";
 import UtilityLanguage from "@/components/i18n/UtilityLanguage";
 import { getDictionary, requestLanguage, requestPath } from "@/lib/i18n/server";
+import { DOM_PATCH_SCRIPT } from "@/lib/dom-patch";
 
 const geist = Geist({
   variable: "--font-geist-sans",
@@ -87,6 +89,13 @@ export default async function RootLayout({
   const coachPreview = path.startsWith("/coach/preview");
   return (
     <html lang={locale} className={`${geist.variable} h-full`}>
+      <head>
+        <Script
+          id="wings-dom-patch"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: DOM_PATCH_SCRIPT }}
+        />
+      </head>
       <body className="min-h-full antialiased">
         <LocaleProvider locale={locale} dictionary={dictionary}>
           {!path.startsWith("/coach/") && !path.startsWith("/coaching/apply/") && <UtilityLanguage />}

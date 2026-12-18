@@ -1,8 +1,9 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteLanguage } from "@/lib/site-language";
-import type { Dictionary } from "@/lib/i18n/routing";
+import { splitLocale, type Dictionary } from "@/lib/i18n/routing";
 
 const LocaleContext = createContext<{
   locale: SiteLanguage;
@@ -18,6 +19,11 @@ export default function LocaleProvider({
   dictionary: Dictionary;
   children: ReactNode;
 }) {
+  const pathname = usePathname();
+  useEffect(() => {
+    document.documentElement.lang = splitLocale(pathname ?? "/").locale ?? locale;
+  }, [pathname, locale]);
+
   return (
     <LocaleContext.Provider value={{ locale, dictionary }}>
       {children}
