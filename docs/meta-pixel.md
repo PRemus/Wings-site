@@ -22,8 +22,11 @@ Set `NEXT_PUBLIC_META_PIXEL_ID` locally in `.env.local` and in Vercel, then rebu
 See `.env.example`. The ID is public configuration, not a server secret. An
 absent/malformed ID disables Meta without breaking downloads, auth, or billing.
 
-The single banner has unchecked analytics/marketing options, equally prominent
-Accept all/Reject all, and Save choices. The selection is stored only after an
+The first banner shows equally prominent Accept all/Reject all and explains that
+Accept all includes Meta Pixel advertising measurement. No checkbox is required.
+Customize choices and footer Cookie settings expose separate unchecked optional
+categories and Save choices. Nothing is enabled merely by opening settings.
+The selection is stored only after an
 explicit action, under `wings-cookie-consent-v2` in localStorage for up to 180
 days. Legacy GA consent is not upgraded into marketing consent. Footer Cookie
 settings can reopen it. Storage failure disables optional tracking.

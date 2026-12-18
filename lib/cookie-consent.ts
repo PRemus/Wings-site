@@ -11,6 +11,7 @@ export type CookieChoice = {
   version: 2;
   analytics: boolean;
   marketing: boolean;
+  coachAnalytics?: boolean;
   updatedAt: number;
   language: SiteLanguage;
 };
@@ -35,6 +36,7 @@ export function parseCookieChoice(
       version: 2,
       analytics: value.analytics,
       marketing: value.marketing,
+      coachAnalytics: typeof value.coachAnalytics === "boolean" ? value.coachAnalytics : undefined,
       updatedAt: value.updatedAt,
       language: siteLanguage(value.language),
     };
@@ -60,16 +62,21 @@ export function hasMarketingConsent() {
 export function hasAnalyticsConsent() {
   return parseCookieChoice(consentSnapshot())?.analytics === true;
 }
+export function hasCoachAnalyticsConsent() {
+  return parseCookieChoice(consentSnapshot())?.coachAnalytics === true;
+}
 
 export function saveCookieChoice(
   analytics: boolean,
   marketing: boolean,
   language: SiteLanguage,
+  coachAnalytics?: boolean,
 ) {
   const raw = JSON.stringify({
     version: 2,
     analytics,
     marketing,
+    coachAnalytics,
     language,
     updatedAt: Date.now(),
   } satisfies CookieChoice);

@@ -21,6 +21,7 @@ import {
 } from "@/lib/metaPixel";
 import { pageLanguage } from "@/lib/site-language";
 import { completeSubscriptionEvent } from "@/lib/meta-checkout";
+import { splitLocale } from "@/lib/i18n/routing";
 
 function subscribe(listener: () => void) {
   window.addEventListener(META_READY, listener);
@@ -43,7 +44,7 @@ export default function MetaPixel() {
     metaBillingVerified,
     () => false,
   );
-  const pathname = usePathname();
+  const pathname = splitLocale(usePathname()).pathname;
   const search = useSearchParams().toString();
   const [ready, setReady] = useState(false);
   const lastRoute = useRef<string | null>(null);

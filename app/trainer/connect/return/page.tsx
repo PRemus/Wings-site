@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/i18n/metadata";
+import Localized from "@/components/i18n/Localized";
 import { StripeConnectRedirectCard } from "@/components/StripeConnectRedirectCard";
-import { createPageMetadata } from "@/lib/seo";
-
-export const metadata: Metadata = createPageMetadata("/trainer/connect/return");
-
+export async function generateMetadata() {
+  return localizedPageMetadata("/trainer/connect/return");
+}
 export default function StripeConnectReturnPage() {
-  return <StripeConnectRedirectCard variant="return" />;
+  return (
+    <Localized>
+      <StripeConnectRedirectCard variant="return" />
+    </Localized>
+  );
 }

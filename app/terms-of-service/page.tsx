@@ -1,25 +1,34 @@
-import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/i18n/metadata";
+import Localized from "@/components/i18n/Localized";
+import { getDictionary, requestLanguage } from "@/lib/i18n/server";
+import { translateText } from "@/lib/i18n/routing";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import Footer from "@/components/Footer";
-import { createPageMetadata } from "@/lib/seo";
 import PageStructuredData from "@/components/seo/PageStructuredData";
-
-export const metadata: Metadata = createPageMetadata("/terms-of-service");
-
+export async function generateMetadata() {
+  return localizedPageMetadata("/terms-of-service");
+}
 type LegalBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "list"; items: string[] }
-  | { type: "subheading"; text: string };
-
+  | {
+      type: "paragraph";
+      text: string;
+    }
+  | {
+      type: "list";
+      items: string[];
+    }
+  | {
+      type: "subheading";
+      text: string;
+    };
 type LegalSection = {
   number: number;
   title: string;
   id: string;
   blocks: LegalBlock[];
 };
-
 const sections: LegalSection[] = [
   {
     number: 1,
@@ -63,7 +72,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Wings is a technology platform designed to facilitate communication and collaboration between fitness professionals and their clients.",
       },
-      { type: "paragraph", text: "Through Wings, trainers may:" },
+      {
+        type: "paragraph",
+        text: "Through Wings, trainers may:",
+      },
       {
         type: "list",
         items: [
@@ -76,7 +88,10 @@ const sections: LegalSection[] = [
           "manage their coaching business.",
         ],
       },
-      { type: "paragraph", text: "Clients may:" },
+      {
+        type: "paragraph",
+        text: "Clients may:",
+      },
       {
         type: "list",
         items: [
@@ -139,7 +154,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "To access certain features of the Services, you must create an account.",
       },
-      { type: "paragraph", text: "You agree to:" },
+      {
+        type: "paragraph",
+        text: "You agree to:",
+      },
       {
         type: "list",
         items: [
@@ -154,7 +172,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "You are responsible for maintaining the security of your device and your account credentials.",
       },
-      { type: "paragraph", text: "You may not:" },
+      {
+        type: "paragraph",
+        text: "You may not:",
+      },
       {
         type: "list",
         items: [
@@ -211,7 +232,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Clients may access the Services only after creating an account and, where applicable, receiving an invitation or coaching assignment from a trainer.",
       },
-      { type: "paragraph", text: "Clients acknowledge that:" },
+      {
+        type: "paragraph",
+        text: "Clients acknowledge that:",
+      },
       {
         type: "list",
         items: [
@@ -262,16 +286,46 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "If you have any questions regarding these Terms, you may contact us at:",
       },
-      { type: "paragraph", text: "POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ" },
-      { type: "paragraph", text: "Business Name: Wings" },
-      { type: "paragraph", text: "Address:" },
-      { type: "paragraph", text: "B-dul Bucureștii Noi, 136" },
-      { type: "paragraph", text: "Ground Floor, Apartment 5" },
-      { type: "paragraph", text: "Sector 1" },
-      { type: "paragraph", text: "Bucharest" },
-      { type: "paragraph", text: "Romania" },
-      { type: "paragraph", text: "Email: wings.app@yahoo.com" },
-      { type: "paragraph", text: "Website: https://www.wingsapp.fit" },
+      {
+        type: "paragraph",
+        text: "POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ",
+      },
+      {
+        type: "paragraph",
+        text: "Business Name: Wings",
+      },
+      {
+        type: "paragraph",
+        text: "Address:",
+      },
+      {
+        type: "paragraph",
+        text: "B-dul Bucureștii Noi, 136",
+      },
+      {
+        type: "paragraph",
+        text: "Ground Floor, Apartment 5",
+      },
+      {
+        type: "paragraph",
+        text: "Sector 1",
+      },
+      {
+        type: "paragraph",
+        text: "Bucharest",
+      },
+      {
+        type: "paragraph",
+        text: "Romania",
+      },
+      {
+        type: "paragraph",
+        text: "Email: wings.app@yahoo.com",
+      },
+      {
+        type: "paragraph",
+        text: "Website: https://www.wingsapp.fit",
+      },
     ],
   },
   {
@@ -279,7 +333,10 @@ const sections: LegalSection[] = [
     title: "INTELLECTUAL PROPERTY RIGHTS",
     id: "section-9-intellectual-property-rights",
     blocks: [
-      { type: "subheading", text: "Our Intellectual Property" },
+      {
+        type: "subheading",
+        text: "Our Intellectual Property",
+      },
       {
         type: "paragraph",
         text: 'The Services, including but not limited to the Wings mobile application, website, software, source code, databases, algorithms, user interface, visual design, graphics, icons, logos, trademarks, text, photographs, videos, audio, workout templates, nutrition templates, documentation, and all related content (collectively, the "Content") are owned by or licensed to Wings and are protected by applicable copyright, trademark, trade secret, and other intellectual property laws.',
@@ -292,12 +349,18 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: '"Wings" and all related logos, branding, graphics, and service names are trademarks or trade dress of the Company. Nothing contained in these Terms grants you any right to use our trademarks without our prior written permission.',
       },
-      { type: "subheading", text: "Limited License" },
+      {
+        type: "subheading",
+        text: "Limited License",
+      },
       {
         type: "paragraph",
         text: "Subject to your compliance with these Terms, Wings grants you a limited, personal, non-exclusive, non-transferable, non-sublicensable, revocable license to access and use the Services solely for their intended purpose.",
       },
-      { type: "paragraph", text: "This license does not permit you to:" },
+      {
+        type: "paragraph",
+        text: "This license does not permit you to:",
+      },
       {
         type: "list",
         items: [
@@ -362,7 +425,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "The Services allow trainers and clients to upload progress photographs.",
       },
-      { type: "paragraph", text: "You acknowledge and agree that:" },
+      {
+        type: "paragraph",
+        text: "You acknowledge and agree that:",
+      },
       {
         type: "list",
         items: [
@@ -391,7 +457,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "The Services include communication features that allow trainers and clients to exchange messages.",
       },
-      { type: "paragraph", text: "You acknowledge that:" },
+      {
+        type: "paragraph",
+        text: "You acknowledge that:",
+      },
       {
         type: "list",
         items: [
@@ -440,7 +509,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "You agree to use the Services only for lawful purposes.",
       },
-      { type: "paragraph", text: "You shall not:" },
+      {
+        type: "paragraph",
+        text: "You shall not:",
+      },
       {
         type: "list",
         items: [
@@ -477,7 +549,10 @@ const sections: LegalSection[] = [
     title: "TRAINER CONTENT",
     id: "section-15-trainer-content",
     blocks: [
-      { type: "paragraph", text: "Trainers are solely responsible for:" },
+      {
+        type: "paragraph",
+        text: "Trainers are solely responsible for:",
+      },
       {
         type: "list",
         items: [
@@ -579,7 +654,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "We reserve the right to modify, add, or discontinue subscription features at any time.",
       },
-      { type: "subheading", text: "Free Trial" },
+      {
+        type: "subheading",
+        text: "Free Trial",
+      },
       {
         type: "paragraph",
         text: "Where offered, Wings may provide a free trial period for eligible trainer accounts. On iOS, any introductory free trial is subject to Apple's eligibility rules and may only be available to eligible users.",
@@ -596,7 +674,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "We reserve the right to determine eligibility for free trials and to withdraw or modify trial offers at any time.",
       },
-      { type: "subheading", text: "Automatic Renewal" },
+      {
+        type: "subheading",
+        text: "Automatic Renewal",
+      },
       {
         type: "paragraph",
         text: "Trainer subscriptions are billed on a recurring basis. On iOS, Wings Starter Monthly and Wings Pro Monthly are auto-renewable subscriptions purchased through Apple In-App Purchase, and Apple processes payment for those subscriptions.",
@@ -613,7 +694,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "By purchasing a subscription, you authorize the applicable payment processor, including Apple for iOS purchases or Stripe for Android or web purchases, to charge your selected payment method for each renewal until the subscription is canceled.",
       },
-      { type: "subheading", text: "Subscription Management" },
+      {
+        type: "subheading",
+        text: "Subscription Management",
+      },
       {
         type: "paragraph",
         text: "Trainer subscriptions purchased on iOS can be managed or canceled through your Apple Account or App Store subscription settings. Restore Purchases is available where applicable.",
@@ -664,7 +748,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Wings does not establish pricing or guarantee the quality or availability of any coaching package.",
       },
-      { type: "subheading", text: "One-Time Purchases" },
+      {
+        type: "subheading",
+        text: "One-Time Purchases",
+      },
       {
         type: "paragraph",
         text: "Unless expressly stated otherwise, coaching packages purchased by clients are one-time purchases.",
@@ -704,12 +791,18 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Payment processing is subject to the terms, privacy policies, and requirements of the applicable payment processor.",
       },
-      { type: "subheading", text: "Trainer Payments" },
+      {
+        type: "subheading",
+        text: "Trainer Payments",
+      },
       {
         type: "paragraph",
         text: "Where supported, trainers may connect their Stripe Connect account to receive payments directly from clients.",
       },
-      { type: "paragraph", text: "The trainer is solely responsible for:" },
+      {
+        type: "paragraph",
+        text: "The trainer is solely responsible for:",
+      },
       {
         type: "list",
         items: [
@@ -724,7 +817,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Wings acts solely as the technology platform facilitating payment processing and does not become a party to any coaching agreement between trainers and clients.",
       },
-      { type: "subheading", text: "Failed Payments" },
+      {
+        type: "subheading",
+        text: "Failed Payments",
+      },
       {
         type: "paragraph",
         text: "If a payment cannot be completed due to insufficient funds, expired payment methods, banking issues, fraud prevention measures, or other payment failures, Wings or the applicable payment processor may suspend or reject the transaction.",
@@ -744,7 +840,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Except where required by applicable law, all purchases made through the Services are final.",
       },
-      { type: "paragraph", text: "This includes, without limitation:" },
+      {
+        type: "paragraph",
+        text: "This includes, without limitation:",
+      },
       {
         type: "list",
         items: [
@@ -753,7 +852,10 @@ const sections: LegalSection[] = [
           "premium features.",
         ],
       },
-      { type: "paragraph", text: "Refunds are generally not provided for:" },
+      {
+        type: "paragraph",
+        text: "Refunds are generally not provided for:",
+      },
       {
         type: "list",
         items: [
@@ -779,7 +881,10 @@ const sections: LegalSection[] = [
     title: "TRAINER RESPONSIBILITY",
     id: "section-22-trainer-responsibility",
     blocks: [
-      { type: "paragraph", text: "Wings is solely a technology platform." },
+      {
+        type: "paragraph",
+        text: "Wings is solely a technology platform.",
+      },
       {
         type: "paragraph",
         text: "Each trainer operates independently and is solely responsible for:",
@@ -820,7 +925,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "The Services are intended solely for general fitness, wellness, and educational purposes.",
       },
-      { type: "paragraph", text: "Wings does not provide:" },
+      {
+        type: "paragraph",
+        text: "Wings does not provide:",
+      },
       {
         type: "list",
         items: [
@@ -942,7 +1050,10 @@ const sections: LegalSection[] = [
           "completeness.",
         ],
       },
-      { type: "paragraph", text: "We do not warrant that:" },
+      {
+        type: "paragraph",
+        text: "We do not warrant that:",
+      },
       {
         type: "list",
         items: [
@@ -1050,7 +1161,10 @@ const sections: LegalSection[] = [
           "used the Services in a manner that may expose Wings or other users to legal or security risks.",
         ],
       },
-      { type: "paragraph", text: "Upon termination:" },
+      {
+        type: "paragraph",
+        text: "Upon termination:",
+      },
       {
         type: "list",
         items: [
@@ -1134,7 +1248,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "Your use of third-party services is governed by their respective terms and privacy policies.",
       },
-      { type: "paragraph", text: "Wings is not responsible for:" },
+      {
+        type: "paragraph",
+        text: "Wings is not responsible for:",
+      },
       {
         type: "list",
         items: [
@@ -1212,7 +1329,10 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "By using the Services, you consent to receive communications electronically.",
       },
-      { type: "paragraph", text: "These communications may include:" },
+      {
+        type: "paragraph",
+        text: "These communications may include:",
+      },
       {
         type: "list",
         items: [
@@ -1330,202 +1450,241 @@ const sections: LegalSection[] = [
         type: "paragraph",
         text: "If you have any questions regarding these Terms, you may contact us at:",
       },
-      { type: "paragraph", text: "POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ" },
-      { type: "paragraph", text: "Trading Name: Wings" },
-      { type: "paragraph", text: "Address:" },
-      { type: "paragraph", text: "B-dul Bucureștii Noi, 136" },
-      { type: "paragraph", text: "Ground Floor, Apartment 5" },
-      { type: "paragraph", text: "Sector 1" },
-      { type: "paragraph", text: "Bucharest" },
-      { type: "paragraph", text: "Romania" },
-      { type: "paragraph", text: "Email: wings.app@yahoo.com" },
-      { type: "paragraph", text: "Website: https://www.wingsapp.fit" },
+      {
+        type: "paragraph",
+        text: "POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ",
+      },
+      {
+        type: "paragraph",
+        text: "Trading Name: Wings",
+      },
+      {
+        type: "paragraph",
+        text: "Address:",
+      },
+      {
+        type: "paragraph",
+        text: "B-dul Bucureștii Noi, 136",
+      },
+      {
+        type: "paragraph",
+        text: "Ground Floor, Apartment 5",
+      },
+      {
+        type: "paragraph",
+        text: "Sector 1",
+      },
+      {
+        type: "paragraph",
+        text: "Bucharest",
+      },
+      {
+        type: "paragraph",
+        text: "Romania",
+      },
+      {
+        type: "paragraph",
+        text: "Email: wings.app@yahoo.com",
+      },
+      {
+        type: "paragraph",
+        text: "Website: https://www.wingsapp.fit",
+      },
     ],
   },
 ];
-
 export default function TermsOfServicePage() {
   return (
-    <div className="min-h-screen">
-      <PageStructuredData path="/terms-of-service" />
-      <main className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 overflow-hidden"
-        >
+    <Localized>
+      <div className="min-h-screen">
+        <PageStructuredData path="/terms-of-service" />
+        <main className="relative overflow-hidden px-4 py-24 sm:px-6 lg:px-8">
           <div
-            className="absolute right-1/3 top-1/4 h-[600px] w-[600px] rounded-full opacity-10"
-            style={{
-              background:
-                "radial-gradient(circle, #10B981 0%, transparent 70%)",
-              filter: "blur(80px)",
-            }}
-          />
-          <div
-            className="absolute bottom-1/4 left-1/4 h-[460px] w-[460px] rounded-full opacity-[0.07]"
-            style={{
-              background:
-                "radial-gradient(circle, #3B82F6 0%, transparent 70%)",
-              filter: "blur(80px)",
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <header className="mb-10 flex flex-col items-center gap-4 text-center">
-            <Link href="/" aria-label="Wings home">
-              <Image
-                src="/wings-logo.png"
-                alt="Wings"
-                width={64}
-                height={43}
-                className="object-contain drop-shadow-[0_0_24px_rgba(59,130,246,0.4)]"
-                priority
-              />
-            </Link>
-            <div>
-              <h1 className="text-4xl font-extrabold text-white">
-                Terms of Service
-              </h1>
-              <p className="mt-2 text-sm text-slate-500">
-                Last updated: August 11, 2026
-              </p>
-            </div>
-          </header>
-
-          <nav
-            id="table-of-contents"
-            aria-label="Terms of Service table of contents"
-            className="mb-12 scroll-mt-24 rounded-lg border border-white/10 bg-white/[0.035] px-5 py-6 sm:px-6"
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 overflow-hidden"
           >
-            <h2 className="text-base font-semibold text-white">
-              Table of Contents
-            </h2>
-            <ol className="mt-5 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
-              {sections.map((section) => (
-                <li key={section.id}>
-                  <a
-                    href={`#${section.id}`}
-                    className="flex gap-2 text-slate-400 transition-colors hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
-                  >
-                    <span className="w-7 shrink-0 text-slate-600">
-                      {section.number}.
-                    </span>
-                    <span>{toTitleCase(section.title)}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          <article className="prose-legal">
-            {sections.map((section) => (
-              <LegalSectionView key={section.id} section={section} />
-            ))}
-          </article>
-
-          <div className="mt-8 border-t border-white/5 pt-8 text-center">
-            <Link
-              href="/"
-              className="text-sm text-slate-500 transition-colors hover:text-slate-300"
-            >
-              &larr; Back to wingsapp.fit
-            </Link>
+            <div
+              className="absolute right-1/3 top-1/4 h-[600px] w-[600px] rounded-full opacity-10"
+              style={{
+                background:
+                  "radial-gradient(circle, #10B981 0%, transparent 70%)",
+                filter: "blur(80px)",
+              }}
+            />
+            <div
+              className="absolute bottom-1/4 left-1/4 h-[460px] w-[460px] rounded-full opacity-[0.07]"
+              style={{
+                background:
+                  "radial-gradient(circle, #3B82F6 0%, transparent 70%)",
+                filter: "blur(80px)",
+              }}
+            />
           </div>
-        </div>
-      </main>
 
-      <Footer />
-    </div>
+          <div className="relative z-10 mx-auto max-w-3xl">
+            <header className="mb-10 flex flex-col items-center gap-4 text-center">
+              <Link href="/" aria-label="Wings home">
+                <Image
+                  src="/wings-logo.png"
+                  alt="Wings"
+                  width={64}
+                  height={43}
+                  className="object-contain drop-shadow-[0_0_24px_rgba(59,130,246,0.4)]"
+                  priority
+                />
+              </Link>
+              <div>
+                <h1 className="text-4xl font-extrabold text-white">
+                  Terms of Service
+                </h1>
+                <p className="mt-2 text-sm text-slate-500">
+                  Last updated: August 11, 2026
+                </p>
+              </div>
+            </header>
+
+            <nav
+              id="table-of-contents"
+              aria-label="Terms of Service table of contents"
+              className="mb-12 scroll-mt-24 rounded-lg border border-white/10 bg-white/[0.035] px-5 py-6 sm:px-6"
+            >
+              <h2 className="text-base font-semibold text-white">
+                Table of Contents
+              </h2>
+              <ol className="mt-5 grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+                {sections.map((section) => (
+                  <li key={section.id}>
+                    <a
+                      href={`#${section.id}`}
+                      className="flex gap-2 text-slate-400 transition-colors hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+                    >
+                      <span className="w-7 shrink-0 text-slate-600">
+                        {section.number}.
+                      </span>
+                      <span>{toTitleCase(section.title)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+
+            <article className="prose-legal">
+              {sections.map((section) => (
+                <LegalSectionView key={section.id} section={section} />
+              ))}
+            </article>
+
+            <div className="mt-8 border-t border-white/5 pt-8 text-center">
+              <Link
+                href="/"
+                className="text-sm text-slate-500 transition-colors hover:text-slate-300"
+              >
+                &larr; Back to wingsapp.fit
+              </Link>
+            </div>
+          </div>
+        </main>
+
+        <Footer />
+      </div>
+    </Localized>
   );
 }
-
 function LegalSectionView({ section }: { section: LegalSection }) {
   return (
-    <section id={section.id} className="mb-12 scroll-mt-24">
-      <h2 className="mb-4 border-l-2 border-cyan-500 pl-4 text-lg font-bold text-white">
-        {section.number}. {section.title}
-      </h2>
-      <div className="space-y-3 pl-4 text-sm leading-relaxed text-slate-400">
-        {section.blocks.map((block, index) => (
-          <LegalBlockView key={index} block={block} />
-        ))}
-        <p className="pt-2">
-          <a
-            href="#table-of-contents"
-            className="text-xs font-medium uppercase tracking-[0.16em] text-cyan-400 transition-colors hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
-          >
-            Back to Table of Contents
-          </a>
-        </p>
-      </div>
-    </section>
+    <Localized>
+      <section id={section.id} className="mb-12 scroll-mt-24">
+        <h2 className="mb-4 border-l-2 border-cyan-500 pl-4 text-lg font-bold text-white">
+          {section.number}. {section.title}
+        </h2>
+        <div className="space-y-3 pl-4 text-sm leading-relaxed text-slate-400">
+          {section.blocks.map((block, index) => (
+            <LegalBlockView key={index} block={block} />
+          ))}
+          <p className="pt-2">
+            <a
+              href="#table-of-contents"
+              className="text-xs font-medium uppercase tracking-[0.16em] text-cyan-400 transition-colors hover:text-cyan-300 focus:outline-none focus:ring-2 focus:ring-cyan-400/30"
+            >
+              Back to Table of Contents
+            </a>
+          </p>
+        </div>
+      </section>
+    </Localized>
   );
 }
-
 function LegalBlockView({ block }: { block: LegalBlock }) {
   if (block.type === "subheading") {
     return (
-      <h3 className="pt-4 text-sm font-semibold uppercase tracking-[0.12em] text-slate-300">
-        {block.text}
-      </h3>
+      <Localized>
+        <h3 className="pt-4 text-sm font-semibold uppercase tracking-[0.12em] text-slate-300">
+          {block.text}
+        </h3>
+      </Localized>
     );
   }
-
   if (block.type === "list") {
-    return <List items={block.items} />;
+    return (
+      <Localized>
+        <List items={block.items} />
+      </Localized>
+    );
   }
-
   return (
-    <p>
-      <LinkedText text={block.text} />
-    </p>
+    <Localized>
+      <p>
+        <LinkedText text={block.text} />
+      </p>
+    </Localized>
   );
 }
-
 function List({ items }: { items: string[] }) {
   return (
-    <ul className="space-y-2">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3">
-          <span
-            aria-hidden="true"
-            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500"
-          />
-          <span>
-            <LinkedText text={item} />
-          </span>
-        </li>
-      ))}
-    </ul>
+    <Localized>
+      <ul className="space-y-2">
+        {items.map((item) => (
+          <li key={item} className="flex gap-3">
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500"
+            />
+            <span>
+              <LinkedText text={item} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Localized>
   );
 }
-
-function LinkedText({ text }: { text: string }) {
+async function LinkedText({ text }: { text: string }) {
   const pattern = /(https:\/\/www\.wingsapp\.fit|wings\.app@yahoo\.com)/g;
-  const parts = text.split(pattern);
-
+  const dictionary = await getDictionary(
+    await requestLanguage(),
+    "/terms-of-service",
+  );
+  const parts = translateText(text, dictionary).split(pattern);
   return (
-    <>
-      {parts.map((part, index) => {
-        if (part === "https://www.wingsapp.fit") {
-          return (
-            <ExternalLink key={`${part}-${index}`} href={part}>
-              {part}
-            </ExternalLink>
-          );
-        }
-
-        if (part === "wings.app@yahoo.com") {
-          return <EmailLink key={`${part}-${index}`}>{part}</EmailLink>;
-        }
-
-        return <span key={`${part}-${index}`}>{part}</span>;
-      })}
-    </>
+    <Localized>
+      <>
+        {parts.map((part, index) => {
+          if (part === "https://www.wingsapp.fit") {
+            return (
+              <ExternalLink key={`${part}-${index}`} href={part}>
+                {part}
+              </ExternalLink>
+            );
+          }
+          if (part === "wings.app@yahoo.com") {
+            return <EmailLink key={`${part}-${index}`}>{part}</EmailLink>;
+          }
+          return <span key={`${part}-${index}`}>{part}</span>;
+        })}
+      </>
+    </Localized>
   );
 }
-
 function ExternalLink({
   href,
   children,
@@ -1534,26 +1693,28 @@ function ExternalLink({
   children: ReactNode;
 }) {
   return (
-    <a
-      href={href}
-      className="break-words text-cyan-400 transition-colors hover:text-cyan-300"
-    >
-      {children}
-    </a>
+    <Localized>
+      <a
+        href={href}
+        className="break-words text-cyan-400 transition-colors hover:text-cyan-300"
+      >
+        {children}
+      </a>
+    </Localized>
   );
 }
-
 function EmailLink({ children }: { children: ReactNode }) {
   return (
-    <a
-      href="mailto:wings.app@yahoo.com"
-      className="break-words text-cyan-400 transition-colors hover:text-cyan-300"
-    >
-      {children}
-    </a>
+    <Localized>
+      <a
+        href="mailto:wings.app@yahoo.com"
+        className="break-words text-cyan-400 transition-colors hover:text-cyan-300"
+      >
+        {children}
+      </a>
+    </Localized>
   );
 }
-
 function toTitleCase(value: string) {
   return value
     .toLowerCase()

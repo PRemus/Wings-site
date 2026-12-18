@@ -1,4 +1,5 @@
 import { siteLanguages } from "./site-language.ts";
+import { splitLocale } from "./i18n/routing.ts";
 
 export function validPixelId(value?: string) {
   return value && /^\d{10,20}$/.test(value) ? value : null;
@@ -19,7 +20,7 @@ const publicPaths = new Set([
 export function metaLandingUrl(value: string, origin: string) {
   try {
     const url = new URL(value, origin);
-    if (url.origin !== origin || !publicPaths.has(url.pathname)) return null;
+    if (url.origin !== origin || !publicPaths.has(splitLocale(url.pathname).pathname)) return null;
     for (const key of url.searchParams.keys())
       if (
         key !== "fbclid" &&
@@ -46,8 +47,8 @@ export function safeMetaUrl(
       url.origin !== origin ||
       url.username ||
       url.password ||
-      (!publicPaths.has(url.pathname) &&
-        !(billingVerified && url.pathname === "/billing/success"))
+      (!publicPaths.has(splitLocale(url.pathname).pathname) &&
+        !(billingVerified && splitLocale(url.pathname).pathname === "/billing/success"))
     )
       return false;
     if (url.hash && !/^#[a-z0-9-]+$/i.test(url.hash)) return false;
@@ -83,7 +84,7 @@ export function safeMetaReferrer(value: string) {
       !url.search &&
       !url.hash &&
       !/\/(login|trainer|billing|api|reset-password|confirm|coaching|coach|delete-account)(\/|$)/.test(
-        url.pathname,
+        splitLocale(url.pathname).pathname,
       )
     );
   } catch {

@@ -160,7 +160,7 @@ try {
   );
   assert.equal(leads[1].params.language, "it");
   assert.equal(new Set(leads.map((event) => event.options.eventID)).size, 3);
-  await main.page.locator('.hero-cta-row a[href="/pricing"]').click();
+  await main.page.locator('footer a[href$="/pricing"]').click();
   await main.page.waitForURL("**/pricing");
   await main.page.waitForFunction(
     () =>
@@ -180,7 +180,7 @@ try {
     main.requests.filter((url) => url.includes("fbevents.js")).length,
     1,
   );
-  await main.page.locator('footer a[href="/support"]').click();
+  await main.page.locator('footer a[href$="/support"]').click();
   await main.page.waitForURL("**/support");
   await main.page.waitForFunction(
     () =>
@@ -336,6 +336,9 @@ try {
 
   const analytics = await setup();
   await analytics.page.goto(base, { waitUntil: "networkidle" });
+  await analytics.page
+    .getByRole("button", { name: "Customize choices", exact: true })
+    .click();
   const analyticsToggle = analytics.page.getByRole("checkbox", {
     name: "Analytics (Google Analytics)",
     exact: true,
@@ -398,6 +401,14 @@ try {
     });
     const banner = fixture.page.locator(".analytics-consent");
     assert.equal(await banner.getAttribute("lang"), locale);
+    assert.equal(await banner.getByRole("checkbox").count(), 0);
+    await fixture.page
+      .getByText(cookieCopy[locale].metaConsent, { exact: true })
+      .waitFor();
+    await banner
+      .getByRole("button", { name: cookieCopy[locale].customize, exact: true })
+      .click();
+    assert.equal(await banner.locator("input:checked").count(), 0);
     await fixture.page
       .getByRole("button", { name: cookieCopy[locale].reject, exact: true })
       .waitFor();

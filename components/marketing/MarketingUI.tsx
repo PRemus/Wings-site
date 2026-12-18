@@ -1,5 +1,5 @@
+import Localized from "@/components/i18n/Localized";
 import type { ReactNode } from "react";
-
 export function SectionHeading({
   eyebrow,
   title,
@@ -12,12 +12,14 @@ export function SectionHeading({
   align?: "center" | "left";
 }) {
   return (
-    <div
-      className={`section-heading reveal ${align === "center" ? "section-heading-center" : ""}`}
-    >
-      <p className="section-eyebrow">{eyebrow}</p>
-      <h2>{title}</h2>
-      {description && <p className="section-description">{description}</p>}
-    </div>
+    <Localized>
+      <div
+        className={`section-heading reveal ${align === "center" ? "section-heading-center" : ""}`}
+      >
+        <p className="section-eyebrow">{eyebrow}</p>
+        <h2>{title}</h2>
+        {description && <p className="section-description">{description}</p>}
+      </div>
+    </Localized>
   );
 }

@@ -1,8 +1,8 @@
+import { localizedPageMetadata } from "@/lib/i18n/metadata";
 import type { ReactNode } from "react";
-import { createPageMetadata } from "@/lib/seo";
-
-export const metadata = createPageMetadata("/confirm");
-
+export async function generateMetadata() {
+  return localizedPageMetadata("/confirm");
+}
 export default function ConfirmLayout({ children }: { children: ReactNode }) {
   return children;
 }

@@ -1,0 +1,4353 @@
+{
+  "Wings": [
+    "app/billing/cancel/page.tsx",
+    "app/billing/success/page.tsx",
+    "app/confirm/page.tsx",
+    "app/cookie-policy/page.tsx",
+    "app/delete-account/page.tsx",
+    "app/login/page.tsx",
+    "app/not-found.tsx",
+    "app/privacy-policy/page.tsx",
+    "app/reset-password/page.tsx",
+    "app/support/page.tsx",
+    "app/terms-of-service/page.tsx",
+    "app/trainer/billing/page.tsx",
+    "app/waitlist/page.tsx",
+    "components/FinalCTA.tsx",
+    "components/Footer.tsx",
+    "components/Hero.tsx",
+    "components/Navbar.tsx",
+    "components/PricingPageContent.tsx",
+    "components/StripeConnectRedirectCard.tsx",
+    "lib/seo.ts"
+  ],
+  "Checkout canceled": [
+    "app/billing/cancel/page.tsx"
+  ],
+  "Nothing was charged. Your plan is still available whenever you are ready.": [
+    "app/billing/cancel/page.tsx"
+  ],
+  "Return to pricing": [
+    "app/billing/cancel/page.tsx"
+  ],
+  "Upgrade complete": [
+    "app/billing/success/page.tsx"
+  ],
+  "Your free trial has started": [
+    "app/billing/success/page.tsx"
+  ],
+  "Wings Pro is active with no charge today. Your trial continues until its original end date, then renews at €20/month.": [
+    "app/billing/success/page.tsx"
+  ],
+  "Wings Pro is active. Stripe charged only the prorated difference for the rest of this billing cycle.": [
+    "app/billing/success/page.tsx"
+  ],
+  "Your trainer subscription is ready. Open Wings to start managing your clients.": [
+    "app/billing/success/page.tsx"
+  ],
+  "Open Wings app": [
+    "app/billing/success/page.tsx",
+    "app/confirm/page.tsx",
+    "app/reset-password/page.tsx",
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "This confirmation link is invalid. Please register again in the Wings app.": [
+    "app/confirm/page.tsx"
+  ],
+  "This confirmation link has expired or is invalid. Please register again in the Wings app.": [
+    "app/confirm/page.tsx"
+  ],
+  "Confirming your email": [
+    "app/confirm/page.tsx"
+  ],
+  "Just a moment.": [
+    "app/confirm/page.tsx"
+  ],
+  "Email confirmed!": [
+    "app/confirm/page.tsx"
+  ],
+  "Your Wings account is ready. Open the app to get started.": [
+    "app/confirm/page.tsx"
+  ],
+  "If the app doesn't open automatically, make sure Wings is installed on your device.": [
+    "app/confirm/page.tsx"
+  ],
+  "Confirmation failed": [
+    "app/confirm/page.tsx"
+  ],
+  "Cookie Policy": [
+    "app/cookie-policy/page.tsx",
+    "components/Footer.tsx"
+  ],
+  "Last updated: 1 December 2026": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Current website storage summary": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Wings does not deliberately set first-party tracking cookies during ordinary browsing without optional tracking consent. Supabase sign-in and verified deletion requests use browser localStorage. Optional Google Analytics 4 is available only when configured by Wings and accepted by you. Meta Pixel is available only after separate marketing consent. Your choices are stored separately from your login.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "About This Policy": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "This policy describes the cookies and similar browser-storage technologies actually used by": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "wingsapp.fit": [
+    "app/cookie-policy/page.tsx",
+    "components/Footer.tsx"
+  ],
+  ". It reflects the December 2026 implementation, including optional consent-gated analytics and Meta advertising measurement.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Cookies are small text records sent by a website and returned by the browser with later requests. localStorage is a separate browser feature that lets a website retain data on a device without sending that data automatically with every request.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "First-Party Cookies": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "During ordinary browsing without optional tracking consent, Wings does not deliberately set first-party tracking cookies. If optional Google Analytics 4 is configured and you accept analytics, Google's script may set first-party analytics cookies as described below. Meta Pixel may set marketing cookies only after separate consent. Rejecting optional tracking does not prevent you from using the website.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Authentication is not implemented with a Wings session cookie. It uses Supabase Auth and localStorage as described below.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Website Language Preference": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "wings-language": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Strictly necessary first-party preference cookie": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Remembers the website language you explicitly select. It is not used for analytics, advertising or identification.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Only a supported language code: en, ro, it, de, fr or es.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Up to one year, or until you clear it or choose another language. It is set only when you use the language selector, independently of optional tracking consent.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "On a first visit, Wings can use the approximate country supplied by its hosting provider and the browser language to choose a language. Wings does not request GPS permission or store precise location for this feature. An explicit language URL and your manual choice take priority.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Optional Google Analytics 4": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "When Wings configures a website Measurement ID, a choice banner appears on public information pages. Google's analytics script is not loaded before you accept. This is basic consent mode: no Google analytics requests are sent before consent. Advertising storage, advertising personalization and Google Signals are disabled.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Analytics is limited to visits to public information pages. Login, password reset, email confirmation, trainer pages, billing callbacks, the waitlist form and the account-deletion form are excluded. Wings' page-view events omit query values and fragments and do not include form values, email addresses, authentication tokens or trainer/client records. Google receives ordinary connection information when its script loads. Public-page and referring-site information helps Wings understand website use.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "wings-coach-visitor-v1 and wings-coach-session-v1": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "First-party browser localStorage and sessionStorage": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Counts visits and repeat visits, deduplicates marketplace card impressions and relates eligible visits to coaching applications after separate Coach analytics consent.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Random identifiers and timing information. Coaches receive aggregate statistics.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "The browser identifier is valid for up to 90 days. The tab session expires after 30 minutes without tracked activity. Turning off Coach analytics removes these browser identifiers and stops future collection.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "_ga and _ga_* (only after analytics consent)": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "First-party browser cookies set by Google Analytics 4": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Google": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Distinguishes visits and maintains analytics session information for optional public-page measurement.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Analytics identifiers and visit/session information. These are not Wings authentication cookies.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Wings requests a 180-day cookie lifetime and disables automatic lifetime extension. Browser restrictions and Google's session mechanisms may shorten retention. Rejecting or withdrawing analytics disables Wings tracking and removes matching accessible analytics cookies.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Google Analytics 4 on this website is separate from Google Analytics for Firebase used in the mobile app. For Google's processing details, read the": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Google Privacy Policy": [
+    "app/cookie-policy/page.tsx",
+    "app/privacy-policy/page.tsx"
+  ],
+  "Optional Meta Pixel Marketing Measurement": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Meta Pixel is not loaded and no Wings Meta events are sent before explicit marketing consent. It measures public-page visits, app-download intent, successful waitlist submissions and verified new web subscriptions. A click is not proof of installation or mobile registration. Automatic event detection, history tracking and automatic advanced matching are disabled by this implementation.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Meta Platforms Ireland Limited receives ordinary technical connection information, permitted public-page/campaign URLs, identifiers and selected events after consent. Event parameters never include names, email addresses, phone numbers, account IDs, form contents or health records. Login, recovery, confirmation, deletion, coaching forms and coach-profile data are not tracked. A billing return is eligible only after matching the pending checkout to an authenticated, backend-confirmed new subscription and removing its session identifier from the URL.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "_fbp and, when applicable, _fbc": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "First-party cookies set by Meta Pixel after marketing consent": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Meta": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Browser and ad-click attribution for consented advertising measurement.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Pseudonymous browser/ad-click identifiers; not Wings authentication credentials.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Controlled by Meta and browser restrictions; see Meta's current cookie information. Withdrawal stops future Wings Meta events and removes accessible matching cookies on the Wings domain.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "wings-meta-checkout-v1; wings-meta-events-v1": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Browser sessionStorage, not cookies": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Matches a recent website checkout return to backend-confirmed subscription state and avoids duplicate conversion events.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "A random event identifier, selected plan, checkout session reference, timestamp and one-way account fingerprint. These records are not sent as Meta event parameters.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "The pending checkout is accepted for at most two hours and removed after conversion. Deduplication records are limited to the last 20 event IDs in the tab's session. Browser session restore may retain sessionStorage. Withdrawal removes these markers.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "The legal basis is consent under Article 6(1)(a) GDPR and applicable rules on non-essential storage. You can refuse or withdraw it via Cookie settings without losing access to Wings. Withdrawal cannot undo information already processed by Meta. See": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Meta Privacy Policy": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "and": [
+    "app/cookie-policy/page.tsx",
+    "app/support/page.tsx"
+  ],
+  "Meta Cookie Policy": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Your Cookie Preference Storage": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "wings-cookie-consent-v2": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Browser localStorage, not a cookie": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Remembers separate explicit analytics and marketing choices. An older analytics-only record never grants marketing permission; the new banner requests a fresh choice.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Analytics and marketing choices, language, notice version and time saved. It contains no account or form information. The old wings-analytics-consent-v1 record is removed when a new choice is saved.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "The choice is treated as expired after 180 days and a fresh choice is requested. The browser record may remain until replaced or you clear site data. No record is created before you choose.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "When optional tracking is configured, use": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Cookie settings": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "in the footer to change your choice. Withdrawing consent does not erase data Google or Meta already received; contact Wings about applicable privacy rights. If browser storage is unavailable, Wings does not enable optional tracking because it cannot save your consent.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Supabase Authentication Storage": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Browser localStorage": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Wings and Supabase": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Keeps a trainer signed in on the website and authorises access to trainer pricing, billing information, Stripe Checkout creation, and the Stripe Customer Portal. The same record can be created after a successful password reset when the reset flow establishes a Supabase session.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Supabase session information, including an access token, refresh token, token expiry information, and associated user/session metadata.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "The localStorage record has no independent browser expiry date. Supabase refreshes it while the session remains valid. It is removed when the user signs out, and it can stop working when Supabase invalidates the session, after a password or security change, or when the user clears site data.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "This storage is required only for authenticated trainer features. Public pages and the waitlist can be viewed and used without signing in. Blocking or deleting this record signs the browser out and prevents authenticated billing features from working until the trainer signs in again.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Supabase API requests use the stored access token in an": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Authorization": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "header. Wings does not convert that token into a cookie.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "wings-deletion-verification and wings-deletion-verification-code-verifier": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Browser localStorage, not cookies": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Verifies email ownership for the separate account-deletion request flow without replacing the ordinary trainer session.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "An isolated verification session and a PKCE code verifier used to exchange a single-use email link.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "The verifier is removed after a successful code exchange. The session is cleared after a successful request or local sign-out; uncompleted flow records may remain until replaced or cleared. The server accepts only a recent verified proof for a deletion request.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Stripe Hosted Checkout and Billing": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Wings does not embed Stripe.js, Stripe Elements, or a card form on wingsapp.fit. When a trainer starts a new subscription, the website redirects the browser to Stripe-hosted Checkout. When a trainer manages an existing subscription, the website redirects to Stripe's hosted Customer Portal.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "On Stripe's domains, such as": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "checkout.stripe.com": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "billing.stripe.com": [
+    "app/cookie-policy/page.tsx"
+  ],
+  ", Stripe may use temporary and longer-lived cookies, local storage, device characteristics, and activity signals. Stripe uses these technologies to operate its pages, maintain secure sessions, remember relevant preferences, process payments, and detect or prevent fraud. Stripe's policy also describes functional and, where permitted and selected through Stripe's controls, advertising cookies across Stripe's services.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Stripe controls that storage on its own domains. Wings does not set, read, or choose the names and expiry periods of Stripe cookies. Current details and controls are available in the": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Stripe Cookies Policy": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Vercel Hosting": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Vercel hosts and delivers wingsapp.fit. The current website does not include the Vercel Web Analytics package, Vercel Speed Insights, or a Vercel tracking script. Normal audited production responses did not set a Vercel cookie in the visitor's browser.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Vercel still processes ordinary server and network information needed to deliver and protect the website, such as request addresses, timestamps, user-agent information, and operational logs. That server-side processing is not a cookie or browser storage technology controlled by the Wings page.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Forms and Temporary Page State": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Waitlist form entries, password fields, validation messages, loading states, and waitlist progress values are held only in page memory while the relevant page is open. Wings does not save those values to cookies, localStorage, sessionStorage, or IndexedDB.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "When a waitlist form is submitted, its contents are sent to the Wings server and stored in Supabase. That database storage is covered by the": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Privacy Policy": [
+    "app/cookie-policy/page.tsx",
+    "app/delete-account/page.tsx",
+    "app/privacy-policy/page.tsx",
+    "app/support/page.tsx",
+    "components/Footer.tsx"
+  ],
+  "; it is not browser storage.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Your Choices": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "You can remove the Wings Supabase session by using": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Sign out": [
+    "app/cookie-policy/page.tsx",
+    "app/trainer/billing/page.tsx"
+  ],
+  "on the trainer billing page. You can also clear cookies and site data for wingsapp.fit in your browser settings. Clearing localStorage signs you out of the website but does not delete your Wings account.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Browser controls for blocking all site storage may prevent trainer login and billing features from working. Stripe provides its own cookie controls on Stripe-hosted pages where required.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Changes to This Policy": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "If Wings changes its storage technologies, this policy will be updated to describe the implementation. Optional analytics requires your choice before it is enabled. Future non-essential technologies will be described and appropriate consent will be requested before use.": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Contact": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "For questions about this policy or the use of browser storage, contact": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "wings.app@yahoo.com": [
+    "app/cookie-policy/page.tsx",
+    "app/delete-account/page.tsx",
+    "app/support/page.tsx",
+    "components/Footer.tsx"
+  ],
+  "Legal entity": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ": [
+    "app/cookie-policy/page.tsx",
+    "app/terms-of-service/page.tsx",
+    "lib/structured-data.ts"
+  ],
+  "B-dul Bucureștii Noi, 136, et. Parter, ap. 5, Sector 1, București, România": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Back to wingsapp.fit": [
+    "app/cookie-policy/page.tsx",
+    "app/privacy-policy/page.tsx"
+  ],
+  "Technology": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Provider": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Purpose": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Contents": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Retention": [
+    "app/cookie-policy/page.tsx"
+  ],
+  "Wings home": [
+    "app/delete-account/page.tsx",
+    "app/not-found.tsx",
+    "app/privacy-policy/page.tsx",
+    "app/support/page.tsx",
+    "app/terms-of-service/page.tsx",
+    "components/Footer.tsx",
+    "components/Navbar.tsx",
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "Your account, your choice": [
+    "app/delete-account/page.tsx"
+  ],
+  "Delete your Wings account": [
+    "app/delete-account/page.tsx"
+  ],
+  "Wings – Fly To Your Goals is provided by POENAR REMUS PERSOANA FIZICA AUTORIZATA. You can request deletion here without installing or signing into the Wings app.": [
+    "app/delete-account/page.tsx"
+  ],
+  "What happens next": [
+    "app/delete-account/page.tsx"
+  ],
+  "We verify email ownership before accepting a confirmed request. Wings support then processes the request and contacts you about completion. Opening a verification link does not delete an account. Sending this form does not immediately delete an account.": [
+    "app/delete-account/page.tsx"
+  ],
+  "What deletion removes": [
+    "app/delete-account/page.tsx"
+  ],
+  "Permanent account deletion removes your Wings sign-in account, profile, associated coaching records and uploaded media covered by our account-deletion process. This includes your progress and meal photos, measurements, workout and nutrition records, and user-owned chat media. You will lose access to the account.": [
+    "app/delete-account/page.tsx"
+  ],
+  "If you are a trainer, your clients keep their own accounts and are disconnected from you. Trainer-owned plans and records are removed. Other users may retain copies of content they previously received or downloaded.": [
+    "app/delete-account/page.tsx"
+  ],
+  "Retention and subscriptions": [
+    "app/delete-account/page.tsx"
+  ],
+  "Deleting Wings does not automatically cancel subscriptions managed by Apple or another payment provider. Manage those subscriptions with the relevant provider.": [
+    "app/delete-account/page.tsx"
+  ],
+  "Some information may remain with payment, email, analytics or infrastructure providers, in backups, or where retention is required for security or legal purposes. The automated deletion process does not erase these providers’ records. Support will explain any applicable retention when processing your request. See our": [
+    "app/delete-account/page.tsx"
+  ],
+  "Delete directly inside Wings": [
+    "app/delete-account/page.tsx"
+  ],
+  "Open": [
+    "app/delete-account/page.tsx"
+  ],
+  "Settings → Account data → Delete account": [
+    "app/delete-account/page.tsx"
+  ],
+  ", enter your password, and confirm. This uses the existing in-app permanent deletion process.": [
+    "app/delete-account/page.tsx"
+  ],
+  "Need help?": [
+    "app/delete-account/page.tsx"
+  ],
+  "If you cannot access your email or the form is unavailable, contact": [
+    "app/delete-account/page.tsx"
+  ],
+  ". We must verify your identity before processing deletion; an email address alone is not sufficient.": [
+    "app/delete-account/page.tsx"
+  ],
+  "Unable to establish a website session.": [
+    "app/login/page.tsx"
+  ],
+  "Unable to sign in.": [
+    "app/login/page.tsx"
+  ],
+  "Trainer sign in": [
+    "app/login/page.tsx"
+  ],
+  "Use the same email and password as your Wings mobile app account.": [
+    "app/login/page.tsx"
+  ],
+  "Email address": [
+    "app/login/page.tsx",
+    "app/waitlist/page.tsx"
+  ],
+  "trainer@example.com": [
+    "app/login/page.tsx"
+  ],
+  "Password": [
+    "app/login/page.tsx"
+  ],
+  "Your Wings password": [
+    "app/login/page.tsx"
+  ],
+  "Checking session...": [
+    "app/login/page.tsx"
+  ],
+  "Signing in...": [
+    "app/login/page.tsx"
+  ],
+  "Sign in": [
+    "app/login/page.tsx"
+  ],
+  "No separate website account is created. This signs you into your existing Wings account.": [
+    "app/login/page.tsx"
+  ],
+  "Page Not Found | Wings": [
+    "app/not-found.tsx"
+  ],
+  "This Wings page could not be found. Explore the coaching platform or contact Wings support.": [
+    "app/not-found.tsx"
+  ],
+  "Page not found": [
+    "app/not-found.tsx"
+  ],
+  "This page may have moved, or the link may be incorrect.": [
+    "app/not-found.tsx"
+  ],
+  "Explore Wings": [
+    "app/not-found.tsx"
+  ],
+  "Contact support": [
+    "app/not-found.tsx"
+  ],
+  "What Information Do We Collect?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How Do We Process Your Information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "What Legal Bases Do We Rely On to Process Your Personal Information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "When and With Whom Do We Share Your Personal Information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Do We Use Cookies and Other Tracking Technologies?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Is Your Information Transferred Internationally?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How Long Do We Keep Your Information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How Do We Keep Your Information Safe?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Do We Collect Information From Minors?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "What Are Your Privacy Rights?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Controls for Do-Not-Track Features": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Do United States Residents Have Specific Privacy Rights?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Do We Make Updates to This Notice?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How Can You Contact Us About This Notice?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How Can You Review, Update, or Delete the Data We Collect From You?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Last updated: December 1, 2026": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Coaching applications": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Wings uses the contact details and preferences you provide to process your application and share it with the coach you select after email verification. The coach may contact you about the application. Applying for a package expresses interest and does not start a payment.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Wings stores your consent and keeps the application and its activity for a limited period. You can withdraw the application in Wings or through your secure status link. That link also lets you request deletion of the application data. Please keep medical and other sensitive information out of the form.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "This Privacy Notice for POENAR REMUS PERSOANA FIZICA AUTORIZATA, doing business as Wings (\"we,\" \"us,\" or \"our\"), describes how and why we might access, collect, store, use, and/or share (\"process\") your personal information when you use our services (\"Services\"), including when you:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "download and use our mobile application, Wings - Fly To Your Goals, or any other application of ours that links to this Privacy Notice;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "use Wings, a fitness coaching platform that connects personal trainers with their clients; or": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "engage with us in other related ways, including any marketing or events.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Wings allows trainers to create and manage personalized workout programs, nutrition plans, schedules, client progress, and paid coaching packages. Clients can follow their plans, log meals and workouts, communicate with their coach through in-app messaging, upload progress photos, track their fitness journey, and securely purchase coaching packages through the app. Wings also offers subscription-based premium features for trainers, secure in-app payment processing, and optional integrations with health and fitness services.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Questions or concerns? Reading this Privacy Notice will help you understand your privacy rights and choices. We are responsible for making decisions about how your personal information is processed. If you do not agree with our policies and practices, please do not use our Services. If you still have any questions or concerns, please contact us at": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Summary of Key Points": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "What personal information do we process?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "When you visit, use, or navigate our Services, we may process personal information depending on how you interact with us and the Services, the choices you make, and the products and features you use.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Do we process any sensitive personal information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Some of the information may be considered \"special\" or \"sensitive\" in certain jurisdictions, for example your racial or ethnic origins, sexual orientation, and religious beliefs. We may process sensitive personal information when necessary with your consent or as otherwise permitted by applicable law.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Do we collect any information from third parties?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We collect personal information directly from users when they create an account or use our Services. We may also receive purchase or subscription status information from payment and entitlement providers such as Apple, RevenueCat, and Stripe where necessary to provide subscription or payment-related features.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How do we process your information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent. We process your information only when we have a valid legal reason to do so.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "In what situations and with which parties do we share personal information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We may share information in specific situations and with specific third parties.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How do we keep your information safe?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We have adequate organizational and technical processes and procedures in place to protect your personal information. However, no electronic transmission over the internet or information storage technology can be guaranteed to be 100% secure.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "What are your rights?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Depending on where you are located geographically, the applicable privacy law may mean you have certain rights regarding your personal information.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "How do you exercise your rights?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "The easiest way to exercise your rights is by submitting a data subject access request, or by contacting us. We will consider and act upon any request in accordance with applicable data protection laws.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Privacy Policy contents": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Table of contents": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Personal information you disclose to us": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "In Short:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We collect personal information that you provide to us.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We collect personal information that you voluntarily provide to us when you register on the Services, express an interest in obtaining information about us or our products and Services, when you participate in activities on the Services, or otherwise when you contact us.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "The personal information that we collect depends on the context of your interactions with us and the Services, the choices you make, and the products and features you use. The personal information we collect may include:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "names": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "phone numbers": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "email addresses": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "usernames": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "passwords": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "contact or authentication data": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "profile photos": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "progress photos": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "body measurements, including height, weight, and body measurements": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "workout and nutrition data": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "messages and files shared through in-app chat": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "health and fitness information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "age": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "payment transaction information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "purchase, subscription, and package history": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "product or subscription identifiers": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Sensitive information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "When necessary, with your consent or as otherwise permitted by applicable law, we process health data.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Payment data": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "iOS In-App Purchase payments for Wings trainer subscriptions are processed by Apple. Wings does not collect or store users' full payment card details for Apple In-App Purchases. Apple may provide subscription or purchase status information necessary for entitlement management.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "RevenueCat is used to manage and verify subscription entitlements and subscription status. RevenueCat may process subscription or purchase-related information necessary to determine access, including the Wings user identifier used to associate a subscription with the authenticated account. RevenueCat does not process users' full card details and is not the merchant or payment processor.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Stripe and Stripe Connect continue to process applicable Android or web trainer subscription payments and client-to-trainer coaching package payments where used. See": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Stripe's Privacy Policy": [
+    "app/privacy-policy/page.tsx"
+  ],
+  ". Wings stores only payment or purchase information necessary to provide the Services, such as transaction status, purchased package, product or subscription identifier, subscription status, and payment identifiers.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Application data": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "If you use our application, we also may collect the following information if you choose to provide us with access or permission:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Mobile Device Access. We may request access or permission to certain features from your mobile device, including your mobile device's camera, storage, and other features. If you wish to change our access or permissions, you may do so in your device's settings.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Mobile Device Data. We automatically collect device information such as your mobile device ID, model, manufacturer, operating system, version information, system configuration information, device and application identification numbers, browser type and version, hardware model, internet service provider and/or mobile carrier, and IP address or proxy server.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Push Notifications. We may request to send you push notifications regarding your account or certain features of the application. If you wish to opt out from receiving these types of communications, you may turn them off in your device's settings.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "This information is primarily needed to maintain the security and operation of our applications, for troubleshooting, and for our internal analytics and reporting purposes. All personal information that you provide to us must be true, complete, and accurate, and you must notify us of any changes to such personal information.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Information automatically collected": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Some information, such as your Internet Protocol (IP) address and/or browser and device characteristics, is collected automatically when you visit our Services.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We automatically collect certain information when you visit, use, or navigate the Services. This information does not reveal your specific identity, like your name or contact information, but may include device and usage information, such as your IP address, browser and device characteristics, operating system, language preferences, referring URLs, device name, country, location, information about how and when you use our Services, and other technical information. This information is primarily needed to maintain the security and operation of our Services, and for our internal analytics and reporting purposes.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Like many businesses, we also collect information through cookies and similar technologies. You can find out more in our": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Cookie Notice": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "The information we collect includes:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Log and Usage Data. Log and usage data is service-related, diagnostic, usage, and performance information our servers automatically collect when you access or use our Services and which we record in log files.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Device Data. We collect device data such as information about your computer, phone, tablet, or other device you use to access the Services.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Location Data. We collect location data such as information about your device's location, which can be either precise or imprecise. How much information we collect depends on the type and settings of the device you use to access the Services.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Information collected from other sources": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We may collect limited data from public databases, marketing partners, and other outside sources.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "In order to enhance our ability to provide relevant marketing, offers, and services to you and update our records, we may obtain information about you from other sources, such as public databases, joint marketing partners, affiliate programs, data providers, and other third parties. This information includes mailing addresses, job titles, email addresses, phone numbers, intent data or user behavior data, Internet Protocol (IP) addresses, social media profiles, social media URLs, and custom profiles, for purposes of targeted advertising and event promotion.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We process your information to provide, improve, and administer our Services, communicate with you, for security and fraud prevention, and to comply with law. We may also process your information for other purposes with your consent.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We process your personal information for a variety of reasons, depending on how you interact with our Services, including:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to facilitate account creation and authentication and otherwise manage user accounts;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to deliver and facilitate delivery of services to the user;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to respond to user inquiries and offer support to users;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to send administrative information to you;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to fulfill and manage your orders, payments, returns, and exchanges made through the Services;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to enable user-to-user communications;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to request feedback;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to protect our Services, including fraud monitoring and prevention;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to identify usage trends;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to save or protect an individual's vital interest;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to create and manage personalized workout plans;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to create and manage personalized nutrition plans;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to track fitness progress, including body measurements, workout history, progress photos, and achievements;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to sync health data from Apple Health when the user has granted permission;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to manage trainer-client relationships;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to process applicable payments and manage coaching package purchases;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to manage and verify trainer subscription entitlements and subscription status;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "to manage connected payment accounts, including Stripe accounts, payouts, and payment-related features.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "What Legal Bases Do We Rely On to Process Your Information?": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We only process your personal information when we believe it is necessary and we have a valid legal reason to do so under applicable law, like with your consent, to comply with laws, to provide you with services to enter into or fulfill our contractual obligations, to protect your rights, or to fulfill our legitimate business interests.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "If you are located in the EU or UK, this section applies to you. The General Data Protection Regulation (GDPR) and UK GDPR require us to explain the valid legal bases we rely on. As such, we may rely on:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Consent": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Performance of a Contract": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Legitimate Interests, such as analyzing usage, diagnosing problems, preventing fraud, and understanding user experience": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Legal Obligations": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Vital Interests": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We may share information in specific situations described in this section and/or with the following third parties.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We also may need to share your personal information in these situations:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Business Transfers, such as mergers, sale of company assets, financing, or acquisition;": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Other Users, including public areas of the Services.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Website sign-in uses browser storage. Optional website analytics runs only after your consent. Optional Meta advertising measurement requires separate marketing consent.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Wings does not deliberately set first-party tracking cookies during ordinary website browsing without optional tracking consent. Supabase authentication and verified account-deletion requests use localStorage. If Wings configures Google Analytics 4, its script and analytics cookies are enabled only after you accept. Your preference is stored separately in localStorage and can be changed using Cookie settings in the footer. Meta Pixel is loaded only after explicit marketing consent; see the six-language Meta notice below for purposes, data and withdrawal controls. See our": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Optional Google Analytics 4 measures visits to public website pages. Wings' page-view events exclude account, billing, authentication and signup/deletion-form pages, query values, URL fragments, form data, email addresses and tokens. Google receives ordinary connection information when its script loads. Google Analytics for Firebase is a separate mobile-app service. Read the": [
+    "app/privacy-policy/page.tsx"
+  ],
+  ". You may also use the": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Google Analytics Opt-out Browser Add-on": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Wings offers separate, optional first-party measurement on public coach websites, coaching application forms and the coach directory. When you enable Coach analytics in Cookie settings, Wings uses a random browser identifier to count repeat visits and relate activity to an application where a match is available. The mobile directory has its own optional analytics switch. Coaches receive totals for their own sites, including the performance of referral sources and campaigns. Wings uses categories for devices, languages and referral sources. Analytics excludes form contents, contact details, full referrer URLs, precise location, browser fingerprints and session recordings. Wings uses a short-lived keyed value for abuse prevention. The default server retention is two days for duplicate-event keys, 90 days for pseudonymous measurement records and up to 730 days for aggregate counts. Submitted applications follow the processing and retention rules for the coaching service.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We may transfer, store, and process your information in countries other than your own.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Our servers are located in Germany. Your information may be transferred to and processed in facilities of third parties, including facilities in the United States and other countries. We have implemented measures such as the European Commission's Standard Contractual Clauses to protect your personal information for international transfers.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We keep your information for as long as necessary to fulfill the purposes outlined in this Privacy Notice unless otherwise required by law.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "When we have no ongoing legitimate business need to process your personal information, we will delete or anonymize it, or securely store and isolate it until deletion is possible.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We aim to protect your personal information through a system of organizational and technical security measures.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Despite our safeguards, no electronic transmission or storage technology can be guaranteed 100% secure. Transmission of personal information is at your own risk.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We do not knowingly collect data from or market to children under 16 years of age.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "By using the Services, you represent that you are at least 16 or are the parent or guardian of such a minor. If we learn personal information from users under 16 has been collected, we will deactivate the account and delete such data. Contact": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Depending on your state of residence in the US or region, including the EEA, UK, and Switzerland, you have rights over your personal information. You may review, change, or terminate your account at any time.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Rights in the EEA, UK, and Switzerland may include access or copy, rectification or erasure, restriction of processing, data portability, and objection to automated decision-making. Contact": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Complaints in the UK are acknowledged within 30 days, investigated without delay, and you will be kept informed of progress. If you are unhappy with our final response, you may refer the matter to the Information Commissioner's Office at": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "ico.org.uk/make-a-complaint": [
+    "app/privacy-policy/page.tsx"
+  ],
+  ", Helpline 0303 123 1113, Wycliffe House, Water Lane, Wilmslow, Cheshire, SK9 5AF.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "You can withdraw consent at any time by contacting us. This does not affect prior lawful processing.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "You can log in to account settings to update information, or contact us. Upon termination request, we deactivate or delete your account, but may retain some information for fraud prevention, troubleshooting, investigations, or legal compliance.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Most browsers accept cookies by default. You can set your browser to remove or reject cookies, which may affect certain features. See our": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We do not currently respond to DNT browser signals, as there is no uniform technology standard for recognizing them yet.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "If you are a resident of California, Colorado, Connecticut, Delaware, Florida, Indiana, Iowa, Kentucky, Maryland, Minnesota, Montana, Nebraska, New Hampshire, New Jersey, Oregon, Rhode Island, Tennessee, Texas, Utah, or Virginia, you may have the right to request access to and receive details about the personal information we maintain about you and how we have processed it, correct inaccuracies, get a copy of, or delete your personal information.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Categories of Personal Information Collected in the Past 12 Months": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Categories A, B, C, D, F, G, H, and L are retained as long as the user has an account with us.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "We may disclose personal information to service providers under written contract. We have not sold or shared personal information for a business or commercial purpose in the preceding 12 months, but have disclosed categories A, B, C, D, F, G, H, and L to third parties for business or commercial purposes.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Your rights under US state laws may include the right to know, access, correct, delete, obtain a copy, non-discrimination, opt out of targeted advertising, sale, or profiling, and depending on your state, access categories of data processed, obtain lists of third-party categories or specific third parties data was disclosed or sold to, review or correct profiling, limit use of sensitive data, and opt out of biometric or facial recognition data collection.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "To exercise your rights, contact": [
+    "app/privacy-policy/page.tsx"
+  ],
+  ", use in-app support or bug reporting, or submit a data subject access request. Authorized agents may submit requests with proof of authorization. Identity verification will be required. Appeals for denied requests can be sent to": [
+    "app/privacy-policy/page.tsx"
+  ],
+  ". If denied, you may complain to your state attorney general.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "California residents may request, once a year and free of charge, information about categories of personal information disclosed to third parties for direct marketing purposes.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Yes, we will update this notice as necessary to stay compliant with relevant laws. The updated version will be indicated by the revised date. Material changes will be notified via prominent notice or direct notification.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Email:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Post:": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "POENAR REMUS PERSOANA FIZICA AUTORIZATA": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "B-dul Bucurestii Noi, 136, et. Parter, ap. 5, Sector 1": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Bucuresti, Bucuresti 012366": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Romania": [
+    "app/privacy-policy/page.tsx",
+    "app/terms-of-service/page.tsx",
+    "app/waitlist/page.tsx"
+  ],
+  "To request deletion of your Wings account without the installed app, visit our": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "account deletion page": [
+    "app/privacy-policy/page.tsx"
+  ],
+  ". You can also use Settings → Account data → Delete account inside Wings.": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "You may have the right to request access to the personal information we collect, details on processing, correct inaccuracies, or delete personal information, and withdraw consent. To request review, update, or deletion, please fill out and submit a data subject access request or contact": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "iOS In-App Purchase payment processing": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Apple App Store": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Subscription entitlement and status management": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Android and web trainer subscription payment processing": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Stripe": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Client-to-trainer coaching package payments": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Stripe Connect": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Mobile analytics": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Google Analytics for Firebase": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Optional website advertising measurement, only after marketing consent": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Meta Platforms Ireland Limited (Meta Pixel)": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Optional website analytics, only when configured and consented": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Google Analytics 4": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Mobile crash reporting": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Firebase Crashlytics": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Mobile performance monitoring": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Firebase Performance Monitoring": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Backend, database, authentication and file storage": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Supabase": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Push notifications": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Expo Push Notifications": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Push notification delivery": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Firebase Cloud Messaging": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Apple Push Notification service (APNs)": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Food database": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "USDA FoodData Central": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Open Food Facts": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Support email delivery": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Resend": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Website hosting and content delivery": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Vercel": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Translation services": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Health data synchronization": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "Apple HealthKit": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "A. Identifiers": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "B. Personal information under California Customer Records statute": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "C. Protected classification characteristics": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "D. Commercial information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "E. Biometric information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "F. Internet or similar network activity": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "G. Geolocation data": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "H. Audio, electronic, sensory, or similar information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "I. Professional or employment-related information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "J. Education Information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "K. Inferences drawn from collected personal information": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "L. Sensitive personal Information, including account login, message contents, and health data": [
+    "app/privacy-policy/page.tsx"
+  ],
+  "This password reset link is invalid or has expired. Request a new one.": [
+    "app/reset-password/page.tsx"
+  ],
+  "We could not update your password. Check the requirements and try again.": [
+    "app/reset-password/page.tsx"
+  ],
+  "Passwords do not match.": [
+    "app/reset-password/page.tsx"
+  ],
+  "Set new password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Choose a strong password for your Wings account.": [
+    "app/reset-password/page.tsx"
+  ],
+  "New password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Create a secure password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Hide new password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Show new password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Confirm password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Repeat your password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Hide confirmation password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Show confirmation password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Updating...": [
+    "app/reset-password/page.tsx"
+  ],
+  "Update password": [
+    "app/reset-password/page.tsx"
+  ],
+  "Link expired": [
+    "app/reset-password/page.tsx"
+  ],
+  "Password updated!": [
+    "app/reset-password/page.tsx"
+  ],
+  "You can now sign in with your new password.": [
+    "app/reset-password/page.tsx"
+  ],
+  "Make sure the Wings app is installed on your device.": [
+    "app/reset-password/page.tsx"
+  ],
+  "Account registration and sign-in": [
+    "app/support/page.tsx"
+  ],
+  "Trainer and client accounts": [
+    "app/support/page.tsx"
+  ],
+  "Workout plans and exercise tracking": [
+    "app/support/page.tsx"
+  ],
+  "Nutrition and meal plans": [
+    "app/support/page.tsx"
+  ],
+  "Progress photos, measurements and check-ins": [
+    "app/support/page.tsx"
+  ],
+  "Trainer subscriptions": [
+    "app/support/page.tsx"
+  ],
+  "Client packages and payments": [
+    "app/support/page.tsx"
+  ],
+  "Stripe Connect setup": [
+    "app/support/page.tsx"
+  ],
+  "Apple Watch support": [
+    "app/support/page.tsx"
+  ],
+  "Technical issues and bug reports": [
+    "app/support/page.tsx"
+  ],
+  "Wings Support": [
+    "app/support/page.tsx",
+    "lib/seo.ts"
+  ],
+  "Need help with Wings? We're here to help personal trainers and clients with account access, subscriptions, payments, workouts, nutrition plans, progress tracking and other app-related questions.": [
+    "app/support/page.tsx"
+  ],
+  "Contact Support": [
+    "app/support/page.tsx"
+  ],
+  "For support requests, contact us by email and include the email address associated with your Wings account, a short description of the issue and screenshots when relevant.": [
+    "app/support/page.tsx"
+  ],
+  "Common Topics": [
+    "app/support/page.tsx"
+  ],
+  "Response Time": [
+    "app/support/page.tsx"
+  ],
+  "We aim to respond to support requests within 2 business days.": [
+    "app/support/page.tsx"
+  ],
+  "Privacy and Legal": [
+    "app/support/page.tsx"
+  ],
+  "Read the": [
+    "app/support/page.tsx"
+  ],
+  "Terms of Service": [
+    "app/support/page.tsx",
+    "app/terms-of-service/page.tsx",
+    "components/Footer.tsx"
+  ],
+  "Account Deletion": [
+    "app/support/page.tsx"
+  ],
+  "Users can request account deletion from within the Wings app. If they cannot access their account, they may contact support using the email address above.": [
+    "app/support/page.tsx"
+  ],
+  "Wings is operated by Poenar Remus PFA.": [
+    "app/support/page.tsx"
+  ],
+  "AGREEMENT TO THESE TERMS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Agreement To These Terms": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "These Terms of Service (\"Terms\") constitute a legally binding agreement between POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ, doing business as Wings (\"Wings\", \"Company\", \"we\", \"us\", or \"our\"), and you (\"you\" or \"User\"), governing your access to and use of the Wings mobile application, the website located at https://www.wingsapp.fit, and any related products, services, software, content, or features (collectively, the \"Services\").": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "By creating an account, accessing, downloading, installing, or using any part of the Services, you acknowledge that you have read, understood, and agree to be bound by these Terms and our Privacy Policy.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If you do not agree with these Terms, you must not access or use the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "These Terms apply to all users of the Services, including but not limited to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Personal trainers;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Fitness coaches;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Nutrition coaches;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Visitors of our website.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "ABOUT WINGS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "About Wings": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings is a technology platform designed to facilitate communication and collaboration between fitness professionals and their clients.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Through Wings, trainers may:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "create workout programs;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "create nutrition plans;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "monitor client progress;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "communicate with clients;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "assign coaching packages;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "receive payments through integrated third-party payment providers;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "manage their coaching business.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients may:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "access workout plans;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "access nutrition plans;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "log workouts;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "track body measurements and progress;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "upload progress photos;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "communicate with their trainer;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "purchase coaching packages when offered by their trainer.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings acts solely as the technology provider and is not a fitness provider, healthcare provider, medical organization, nutrition clinic, employment agency, or marketplace connecting the public with trainers.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Any coaching relationship exists exclusively between the trainer and the client.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Eligibility": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "To create an account and use the Services, you must:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "be at least 16 years of age;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "have the legal capacity to enter into a binding agreement;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "comply with all applicable laws in your jurisdiction.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "By creating an account, you represent and warrant that you satisfy these requirements.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If you are under the age required by the laws of your jurisdiction to independently enter into legal agreements, you may use the Services only where permitted by applicable law and under any required supervision or consent.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We reserve the right to suspend or terminate any account if we reasonably believe that the user does not satisfy these eligibility requirements.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "ACCOUNT REGISTRATION": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Account Registration": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "To access certain features of the Services, you must create an account.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You agree to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "provide accurate, current, and complete information;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "keep your information updated;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "maintain the confidentiality of your login credentials;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "immediately notify us of any unauthorized use of your account;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "accept responsibility for all activities occurring under your account.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You are responsible for maintaining the security of your device and your account credentials.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You may not:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "create an account using false information;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "impersonate another individual or organization;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "share your account with another person;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "sell, transfer, or assign your account without our written consent.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Each user may maintain only one personal account unless expressly authorized by Wings.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "TRAINER ACCOUNTS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer Accounts": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer accounts are intended exclusively for legitimate fitness coaching activities.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "By registering as a trainer, you represent and warrant that:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "you are authorized to provide the services you offer;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "you will provide accurate information regarding your services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "you will comply with all applicable laws and regulations governing your business;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "you are solely responsible for your coaching services, communications, pricing, and relationships with your clients.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not verify professional certifications, qualifications, licenses, insurance, or experience of trainers unless explicitly stated.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients are solely responsible for evaluating whether a trainer is appropriate for their needs.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "CLIENT ACCOUNTS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Client Accounts": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients may access the Services only after creating an account and, where applicable, receiving an invitation or coaching assignment from a trainer.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients acknowledge that:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "workouts and nutrition plans are provided by their trainer;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not independently verify the suitability of any coaching program;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "progress tracking information is provided for informational purposes only.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients remain solely responsible for determining whether participation in any exercise or nutrition program is appropriate for their individual circumstances.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "MODIFICATIONS TO THESE TERMS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Modifications To These Terms": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We may revise these Terms from time to time to reflect changes in our Services, legal obligations, security requirements, or business practices.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "When material changes are made, we may notify users through the Services, by email, or through other reasonable means.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The updated version will become effective on the date indicated by the \"Last updated\" notice at the beginning of these Terms.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Your continued use of the Services after the effective date of any revised Terms constitutes your acceptance of the updated Terms.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If you do not agree with the revised Terms, you must discontinue your use of the Services and close your account.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "CONTACT INFORMATION": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Contact Information": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If you have any questions regarding these Terms, you may contact us at:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Business Name: Wings": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "B-dul Bucureștii Noi, 136": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Ground Floor, Apartment 5": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Sector 1": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Bucharest": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Email: wings.app@yahoo.com": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Website: https://www.wingsapp.fit": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "INTELLECTUAL PROPERTY RIGHTS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Intellectual Property Rights": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Our Intellectual Property": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The Services, including but not limited to the Wings mobile application, website, software, source code, databases, algorithms, user interface, visual design, graphics, icons, logos, trademarks, text, photographs, videos, audio, workout templates, nutrition templates, documentation, and all related content (collectively, the \"Content\") are owned by or licensed to Wings and are protected by applicable copyright, trademark, trade secret, and other intellectual property laws.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Except as expressly permitted under these Terms, no part of the Services or Content may be copied, reproduced, modified, translated, distributed, sold, licensed, reverse engineered, decompiled, publicly displayed, or otherwise exploited without our prior written consent.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "\"Wings\" and all related logos, branding, graphics, and service names are trademarks or trade dress of the Company. Nothing contained in these Terms grants you any right to use our trademarks without our prior written permission.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Limited License": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Subject to your compliance with these Terms, Wings grants you a limited, personal, non-exclusive, non-transferable, non-sublicensable, revocable license to access and use the Services solely for their intended purpose.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "This license does not permit you to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "copy the application;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "redistribute the application;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "modify or create derivative works;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "extract source code;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "sell access to the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "use the Services to develop a competing product.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Any rights not expressly granted remain reserved by Wings.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "USER CONTENT": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "User Content": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Certain features of the Services allow users to create, upload, transmit, or store content, including but not limited to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "workout logs;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "nutrition plans;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "progress photos;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "body measurements;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "profile information;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "exercise notes;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "other materials uploaded through the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You retain ownership of the content you submit.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "However, by uploading or submitting content through the Services, you grant Wings a worldwide, non-exclusive, royalty-free license to host, store, process, reproduce, transmit, display, and use such content solely for the purpose of operating, maintaining, improving, securing, and providing the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "This license automatically terminates when your content is permanently deleted from our systems, except where retention is required by law or reasonably necessary for backup, fraud prevention, dispute resolution, or legal compliance.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "PROGRESS PHOTOS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Progress Photos": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The Services allow trainers and clients to upload progress photographs.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You acknowledge and agree that:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "progress photographs may contain sensitive personal information;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "photographs are uploaded voluntarily;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "photographs are visible only to users authorized within the coaching relationship, unless you choose to share them otherwise;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings processes such photographs solely to provide progress tracking features.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You are responsible for ensuring that you have the necessary rights and permissions to upload any photograph.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You must not upload photographs belonging to another individual without their authorization.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "CHAT MESSAGES": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Chat Messages": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The Services include communication features that allow trainers and clients to exchange messages.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You acknowledge that:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "messages are stored to provide the communication functionality;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings may process message content when necessary to maintain, secure, investigate abuse, comply with legal obligations, or improve the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "private conversations remain private between participants except where disclosure is required by law or necessary to protect the security or integrity of the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You are solely responsible for the content you send through the messaging system.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "USER REPRESENTATIONS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "User Representations": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "By submitting any content through the Services, you represent and warrant that:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "you own the content or possess all necessary rights to upload it;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your content does not infringe the rights of any third party;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your content is accurate to the best of your knowledge;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your content complies with applicable laws;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your content does not violate these Terms.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You agree that Wings may remove any content that reasonably appears to violate these Terms or applicable law.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "ACCEPTABLE USE": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Acceptable Use": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You agree to use the Services only for lawful purposes.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You shall not:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "violate any applicable law or regulation;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "infringe intellectual property rights;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "impersonate another person;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "use false identity information;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "share your account credentials;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "attempt unauthorized access to another account;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "interfere with the operation or security of the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "upload malicious software or code;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "distribute spam or unsolicited communications;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "scrape or systematically collect data from the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "reverse engineer the Services except where permitted by applicable law;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "bypass subscription, payment, or security mechanisms;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "use automated bots or scripts to access the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "interfere with other users' enjoyment of the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "upload unlawful, abusive, defamatory, threatening, discriminatory, or hateful content;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "upload sexually explicit material unrelated to legitimate fitness coaching;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "upload viruses, malware, ransomware, or similar harmful software;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "use the Services to conduct fraudulent activity;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "advertise or promote products or services unrelated to legitimate coaching activities through the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "sell, transfer, rent, or otherwise assign your account to another person.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Violation of this section may result in immediate suspension or termination of your account.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "TRAINER CONTENT": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer Content": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainers are solely responsible for:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "workout programs they create;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "nutrition plans they provide;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "educational materials;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "exercise demonstrations;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "coaching advice;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "package descriptions;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "communications with clients.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not review, verify, endorse, approve, or guarantee the accuracy, legality, effectiveness, or safety of trainer-created content.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients acknowledge that all coaching content originates from their trainer and not from Wings.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Feedback": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If you provide suggestions, feature requests, ideas, comments, bug reports, or other feedback regarding the Services, you grant Wings a perpetual, worldwide, irrevocable, royalty-free license to use, modify, publish, implement, and incorporate such feedback into the Services without compensation or acknowledgment.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Providing feedback does not create any obligation for Wings to implement your suggestions.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "SERVICE MANAGEMENT": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Service Management": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "To protect the integrity and security of the Services, Wings reserves the right, but not the obligation, to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "monitor compliance with these Terms;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "investigate suspected violations;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "remove unlawful or prohibited content;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "restrict or suspend accounts;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "refuse access to the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "preserve evidence relating to suspected abuse;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "cooperate with law enforcement authorities where required by law;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "take any reasonable action necessary to protect users, trainers, clients, the Services, or the Company.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Nothing in these Terms obligates Wings to actively monitor all user content, communications, or activities.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Subscriptions": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Certain features of the Services are available only through a paid trainer subscription.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer subscriptions provide access to premium features, which may include, without limitation:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "client management;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "workout programming;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "nutrition planning;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "progress tracking;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "payment tools;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "business management features;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "additional premium functionality made available by Wings.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Subscription features may change over time as the Services evolve.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We reserve the right to modify, add, or discontinue subscription features at any time.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Free Trial": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Where offered, Wings may provide a free trial period for eligible trainer accounts. On iOS, any introductory free trial is subject to Apple's eligibility rules and may only be available to eligible users.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Unless otherwise stated, the current free trial period is 14 days.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "At the end of the trial period, continued access to premium features requires an active paid subscription. Where an introductory trial applies, the subscription converts to the normal paid renewal price after the trial unless canceled before the trial ends.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We reserve the right to determine eligibility for free trials and to withdraw or modify trial offers at any time.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Automatic Renewal": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer subscriptions are billed on a recurring basis. On iOS, Wings Starter Monthly and Wings Pro Monthly are auto-renewable subscriptions purchased through Apple In-App Purchase, and Apple processes payment for those subscriptions.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer subscriptions purchased on Android or through the web may be processed through Stripe, where available.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Unless canceled before the next billing date, subscriptions automatically renew at the end of each billing period. iOS subscriptions renew automatically unless canceled in accordance with Apple's subscription rules.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "By purchasing a subscription, you authorize the applicable payment processor, including Apple for iOS purchases or Stripe for Android or web purchases, to charge your selected payment method for each renewal until the subscription is canceled.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Subscription Management": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer subscriptions purchased on iOS can be managed or canceled through your Apple Account or App Store subscription settings. Restore Purchases is available where applicable.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer subscriptions purchased on Android or through the web may be managed through the Stripe Billing Portal or any subscription management interface made available within the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Cancellation prevents future renewals but does not entitle the subscriber to a refund for the current billing period unless required by applicable law.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Subscription fees already paid remain non-refundable except where applicable law provides otherwise.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "COACHING PACKAGES": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Coaching Packages": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainers may create coaching packages that can be assigned to clients.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Packages may include, among other things:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "workout coaching;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "nutrition coaching;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "progress monitoring;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "other services determined by the trainer.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Package descriptions, prices, validity periods, and included services are determined exclusively by the trainer.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not establish pricing or guarantee the quality or availability of any coaching package.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "One-Time Purchases": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Unless expressly stated otherwise, coaching packages purchased by clients are one-time purchases.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Purchasing a coaching package does not create a recurring subscription.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients will never be charged automatically for future coaching packages solely because they previously purchased one.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If a client wishes to purchase another package after the current package expires or is consumed, the client must complete a new purchase.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Payments": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Payments within the Services are processed by independent third-party payment providers. Apple processes iOS In-App Purchase payments for Wings trainer subscriptions. Stripe may process Android or web trainer subscription payments where available, and Stripe Connect processes supported client-to-trainer coaching package payments.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not store complete payment card information.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "By making a purchase, you authorize the applicable payment processor to charge your selected payment method for the amount displayed at checkout.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Payment processing is subject to the terms, privacy policies, and requirements of the applicable payment processor.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer Payments": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Where supported, trainers may connect their Stripe Connect account to receive payments directly from clients.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The trainer is solely responsible for:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "complying with tax obligations;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "maintaining accurate payout information;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "complying with applicable financial regulations;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "reporting income;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "resolving disputes relating to coaching services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings acts solely as the technology platform facilitating payment processing and does not become a party to any coaching agreement between trainers and clients.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Failed Payments": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If a payment cannot be completed due to insufficient funds, expired payment methods, banking issues, fraud prevention measures, or other payment failures, Wings or the applicable payment processor may suspend or reject the transaction.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Certain premium features may become unavailable until payment is successfully completed.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Refunds": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Except where required by applicable law, all purchases made through the Services are final.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "This includes, without limitation:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "trainer subscriptions;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "coaching packages;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "premium features.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Refunds are generally not provided for:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "unused subscription periods;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "partially used coaching packages;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "unused coaching sessions;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "accidental purchases where the purchased service has already become available;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "dissatisfaction with coaching services provided by an independent trainer.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Nothing in these Terms limits any mandatory consumer rights available under applicable law.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Purchases made through Apple In-App Purchase are subject to Apple's billing and refund policies. Refund requests for Apple purchases must be handled through Apple's applicable process.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "TRAINER RESPONSIBILITY": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trainer Responsibility": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings is solely a technology platform.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Each trainer operates independently and is solely responsible for:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "coaching services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "exercise recommendations;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "nutrition advice;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "communication with clients;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "refunds voluntarily offered by the trainer;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "legal compliance relating to their business.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not supervise, employ, certify, endorse, or control trainers.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "No partnership, employment relationship, agency, franchise, or joint venture is created between Wings and any trainer through use of the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Clients acknowledge that any agreement regarding coaching services exists exclusively between the client and the trainer.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "HEALTH AND MEDICAL DISCLAIMER": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Health And Medical Disclaimer": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The Services are intended solely for general fitness, wellness, and educational purposes.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not provide:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "medical advice;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "rehabilitation services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "physical therapy;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "emergency medical services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Information provided through the Services should never be interpreted as medical advice.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Before beginning any exercise program, nutrition program, or lifestyle change, users should consult an appropriately qualified healthcare professional.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Users participate in workouts and nutrition programs entirely at their own risk.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If you experience pain, dizziness, injury, difficulty breathing, chest pain, or any other concerning symptoms, you should discontinue the activity immediately and seek appropriate medical attention.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "NUTRITION DISCLAIMER": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Nutrition Disclaimer": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Nutritional information, calorie estimates, macronutrient calculations, meal plans, and food databases available through the Services are provided for informational purposes only.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Such information may contain inaccuracies due to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "manufacturer changes;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "regional product differences;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "database limitations;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "user modifications.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Users remain responsible for verifying nutritional information where accuracy is important for medical, dietary, or allergy-related reasons.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings makes no warranty regarding the accuracy or completeness of nutritional information provided through the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "FITNESS RESULTS DISCLAIMER": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Fitness Results Disclaimer": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Individual fitness results vary significantly between users.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings does not guarantee that any user will:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "lose weight;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "gain muscle;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "improve athletic performance;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "achieve specific body composition goals;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "recover from injury;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "achieve any particular health outcome.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Results depend upon numerous factors including genetics, consistency, nutrition, sleep, lifestyle, medical conditions, adherence to coaching, and other variables beyond the control of Wings.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Any testimonials, success stories, photographs, or examples displayed through the Services are illustrative only and should not be interpreted as guarantees of future results.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "DISCLAIMER OF WARRANTIES": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Disclaimer Of Warranties": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "THE SERVICES ARE PROVIDED ON AN \"AS IS\" AND \"AS AVAILABLE\" BASIS.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, WINGS DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE, INCLUDING BUT NOT LIMITED TO WARRANTIES OF:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "fitness for a particular purpose;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "uninterrupted availability;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We do not warrant that:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "the Services will always be available;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "the Services will be free from bugs or errors;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "defects will always be corrected;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "the Services will be compatible with every device;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "information available through the Services will always be accurate or up to date.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You acknowledge that use of the Services is entirely at your own risk.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "LIMITATION OF LIABILITY": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Limitation Of Liability": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "To the fullest extent permitted by applicable law, Wings, its owner, employees, contractors, affiliates, licensors, service providers, and partners shall not be liable for any indirect, incidental, special, exemplary, punitive, or consequential damages arising out of or relating to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your use of the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "inability to use the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "loss of profits;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "loss of revenue;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "business interruption;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "loss of data;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "device damage;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "unauthorized access;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "security incidents;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "trainer-client disputes;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "coaching outcomes;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "injuries resulting from workouts or nutrition plans.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "This limitation applies regardless of the legal theory under which liability is asserted.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "To the maximum extent permitted by law, the total aggregate liability of Wings for all claims arising out of or relating to the Services shall not exceed the total amount actually paid by you to Wings during the twelve (12) months immediately preceding the event giving rise to the claim.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Nothing in these Terms excludes or limits liability that cannot legally be excluded under applicable law.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Indemnification": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You agree to defend, indemnify, and hold harmless Wings, its owner, affiliates, contractors, employees, licensors, partners, and service providers from and against any claims, damages, liabilities, losses, judgments, penalties, costs, expenses, and reasonable legal fees arising out of or relating to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your breach of these Terms;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your violation of applicable law;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your violation of any third-party rights;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "content uploaded by you;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "coaching services you provide as a trainer;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "disputes between trainers and clients;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "negligent or intentional misconduct.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We reserve the right to assume exclusive control of any matter otherwise subject to indemnification, and you agree to cooperate fully with our defense.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "ACCOUNT SUSPENSION AND TERMINATION": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Account Suspension And Termination": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We reserve the right, at our sole discretion and without prior notice where permitted by law, to suspend, restrict, or permanently terminate your account if we reasonably determine that you have:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "violated these Terms;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "violated applicable law;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "engaged in fraudulent activity;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "abused other users;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "attempted unauthorized access;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "uploaded unlawful content;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "interfered with the operation or security of the Services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "failed to pay applicable subscription fees;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "used the Services in a manner that may expose Wings or other users to legal or security risks.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Upon termination:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "your right to access the Services immediately ends;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "subscription access may be revoked;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "coaching packages may become inaccessible where necessary to enforce these Terms;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "we may retain certain information as required by law or for legitimate business purposes.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Termination does not affect any rights or obligations accrued before termination.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "SERVICE AVAILABILITY": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Service Availability": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "While we strive to provide reliable access to the Services, we do not guarantee uninterrupted availability.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The Services may occasionally become unavailable due to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "scheduled maintenance;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "software updates;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "infrastructure failures;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "internet outages;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "force majeure events;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "third-party service interruptions.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings shall not be liable for any damages arising from temporary interruptions or unavailability of the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We reserve the right to modify, suspend, discontinue, or remove any feature of the Services at any time.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "THIRD-PARTY SERVICES": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Third-Party Services": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "The Services integrate with third-party providers, including but not limited to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Stripe Connect;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Apple App Store and In-App Purchase;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Apple Health (where enabled);": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Apple Watch;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Google Fit or Health Connect (where supported);": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Expo services;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "other third-party infrastructure providers.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "These services are operated independently of Wings.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Your use of third-party services is governed by their respective terms and privacy policies.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings is not responsible for:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "third-party outages;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "payment processing failures;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "hardware failures;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "wearable device malfunctions;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "actions taken by third-party providers.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "SOFTWARE UPDATES": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Software Updates": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "From time to time, Wings may release updates, bug fixes, security patches, or new versions of the application.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Certain updates may be mandatory to continue using the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Failure to install required updates may result in reduced functionality or inability to access certain features.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "We may also remotely modify server-side functionality without prior notice.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "FORCE MAJEURE": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Force Majeure": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings shall not be liable for any delay or failure to perform resulting from causes beyond our reasonable control, including but not limited to:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "natural disasters;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "civil unrest;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "governmental actions;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "labor disputes;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "internet failures;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "widespread power outages;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "failures of cloud infrastructure providers.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Performance shall be suspended for the duration of the force majeure event.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "ELECTRONIC COMMUNICATIONS": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Electronic Communications": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "By using the Services, you consent to receive communications electronically.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "These communications may include:": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "account notifications;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "payment confirmations;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "subscription notices;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "security alerts;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "product updates;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "legal notices;": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "customer support communications.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You agree that electronic communications satisfy any legal requirement that such communications be in writing.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "GOVERNING LAW": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Governing Law": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "These Terms shall be governed by and interpreted in accordance with the laws of Romania, without regard to conflict of law principles.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Where mandatory consumer protection laws provide additional rights under the laws of your country of residence, those rights remain unaffected.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "DISPUTE RESOLUTION": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Dispute Resolution": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If a dispute arises between you and Wings, both parties agree to first attempt to resolve the matter through good-faith negotiations.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If the dispute cannot be resolved informally within thirty (30) days, either party may submit the dispute to the competent courts of Bucharest, Romania, unless mandatory law requires jurisdiction elsewhere.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Nothing in these Terms prevents either party from seeking urgent injunctive or equitable relief where appropriate.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Severability": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If any provision of these Terms is determined by a court of competent jurisdiction to be unlawful, invalid, or unenforceable, that provision shall be enforced to the maximum extent permitted by law, and the remaining provisions shall remain in full force and effect.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "NO WAIVER": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "No Waiver": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Failure by Wings to enforce any provision of these Terms shall not constitute a waiver of that provision or any other provision.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Any waiver must be made expressly and in writing.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Assignment": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "You may not assign or transfer your rights or obligations under these Terms without our prior written consent.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Wings may assign or transfer these Terms, in whole or in part, in connection with a merger, acquisition, sale of assets, corporate restructuring, or operation of the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "ENTIRE AGREEMENT": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Entire Agreement": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "These Terms, together with our Privacy Policy and any additional legal notices expressly incorporated by reference, constitute the entire agreement between you and Wings regarding your use of the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "They supersede all prior agreements, communications, representations, and understandings relating to the Services.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Trading Name: Wings": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Last updated: August 11, 2026": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Terms of Service table of contents": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Table of Contents": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "← Back to wingsapp.fit": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Back to Table of Contents": [
+    "app/terms-of-service/page.tsx",
+    "ui-generated"
+  ],
+  "Not available": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "No subscription": [
+    "app/trainer/billing/page.tsx",
+    "ui-generated"
+  ],
+  "No plan": [
+    "app/trainer/billing/page.tsx",
+    "ui-generated"
+  ],
+  "Wings Starter": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Wings Pro": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Unable to load billing.": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Trainer account": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Billing and subscription": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Review your Wings plan, trial and billing period, then manage the subscription securely through Stripe.": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Loading billing details...": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Billing details unavailable": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Try again": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Current plan": [
+    "app/trainer/billing/page.tsx",
+    "components/PricingPageContent.tsx",
+    "ui-generated"
+  ],
+  "This subscription is set to cancel at the end of the current billing period.": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Trial ends": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Current period ends": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Active clients": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Plan limit": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "No subscription yet. Choose a plan to start your 14-day free trial.": [
+    "app/trainer/billing/page.tsx",
+    "components/BillingActions.tsx"
+  ],
+  "Change plan": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "View pricing": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Instagram": [
+    "app/waitlist/page.tsx"
+  ],
+  "Google Search": [
+    "app/waitlist/page.tsx"
+  ],
+  "Friend or colleague": [
+    "app/waitlist/page.tsx"
+  ],
+  "Facebook": [
+    "app/waitlist/page.tsx"
+  ],
+  "Reddit": [
+    "app/waitlist/page.tsx"
+  ],
+  "Other": [
+    "app/waitlist/page.tsx"
+  ],
+  "Full name is required.": [
+    "app/waitlist/page.tsx",
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "A valid email address is required.": [
+    "app/waitlist/page.tsx",
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "Please select your role.": [
+    "app/waitlist/page.tsx",
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "Country is required.": [
+    "app/waitlist/page.tsx",
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "Please select an option.": [
+    "app/waitlist/page.tsx"
+  ],
+  "You must agree to continue.": [
+    "app/waitlist/page.tsx"
+  ],
+  "Something went wrong. Please try again.": [
+    "app/waitlist/page.tsx",
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "Wings waitlist": [
+    "app/waitlist/page.tsx"
+  ],
+  "Join the": [
+    "app/waitlist/page.tsx"
+  ],
+  "waitlist": [
+    "app/waitlist/page.tsx"
+  ],
+  "Be among the first to experience Wings. Takes less than a minute.": [
+    "app/waitlist/page.tsx"
+  ],
+  "You're on the list!": [
+    "app/waitlist/page.tsx",
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "We'll be in touch soon with updates and early access news.": [
+    "app/waitlist/page.tsx"
+  ],
+  "Waitlist progress": [
+    "app/waitlist/page.tsx"
+  ],
+  "← Back to homepage": [
+    "app/waitlist/page.tsx"
+  ],
+  "Full name": [
+    "app/waitlist/page.tsx"
+  ],
+  "Jane Smith": [
+    "app/waitlist/page.tsx"
+  ],
+  "jane@example.com": [
+    "app/waitlist/page.tsx"
+  ],
+  "I am a…": [
+    "app/waitlist/page.tsx"
+  ],
+  "Personal Trainer": [
+    "app/waitlist/page.tsx"
+  ],
+  "Client / Athlete": [
+    "app/waitlist/page.tsx"
+  ],
+  "Country": [
+    "app/waitlist/page.tsx"
+  ],
+  "City": [
+    "app/waitlist/page.tsx"
+  ],
+  "Bucharest (optional)": [
+    "app/waitlist/page.tsx"
+  ],
+  "How did you hear about Wings?": [
+    "app/waitlist/page.tsx"
+  ],
+  "Select an option…": [
+    "app/waitlist/page.tsx"
+  ],
+  "Please specify": [
+    "app/waitlist/page.tsx"
+  ],
+  "Tell us where you found us": [
+    "app/waitlist/page.tsx"
+  ],
+  "Anything you'd like to tell us?": [
+    "app/waitlist/page.tsx"
+  ],
+  "Share your expectations, questions, or just say hi… (optional)": [
+    "app/waitlist/page.tsx"
+  ],
+  "I agree to receive launch updates and news from Wings. You can unsubscribe at any time.": [
+    "app/waitlist/page.tsx"
+  ],
+  "Privacy policy": [
+    "app/waitlist/page.tsx"
+  ],
+  "I'm interested in being an early beta tester and giving feedback": [
+    "app/waitlist/page.tsx"
+  ],
+  "Joining…": [
+    "app/waitlist/page.tsx"
+  ],
+  "Join the waitlist": [
+    "app/waitlist/page.tsx"
+  ],
+  "Free early access · No credit card required": [
+    "app/waitlist/page.tsx"
+  ],
+  "This verification link is invalid or expired. Request a new link.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Open the link in the same browser used to request it, or request a new link.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Unable to send a verification link right now. Wait a minute and try again.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "If this email belongs to a Wings account, a verification link has been sent. Open it in this browser. No account is deleted by opening the link.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Unable to send the link.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Verify your email again.": [
+    "components/AccountDeletionForm.tsx",
+    "lib/deletion-request.ts"
+  ],
+  "Request failed.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Request account deletion": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Email verified:": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "I request permanent deletion of my Wings account and associated data as described on this page. I understand that support processes this request manually and that deleting Wings does not cancel an Apple or other external subscription.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Confirm deletion request": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Use another email or request a fresh link": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Verify the email associated with your Wings account. You do not need the installed app or your password. After verification, return here and confirm your request within 15 minutes.": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Wings account email": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Please wait…": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Send verification link": [
+    "components/AccountDeletionForm.tsx"
+  ],
+  "Start free trial": [
+    "components/BillingActions.tsx",
+    "components/FinalCTA.tsx",
+    "components/Hero.tsx",
+    "components/Navbar.tsx",
+    "components/PricingPageContent.tsx"
+  ],
+  "Opening checkout...": [
+    "components/BillingActions.tsx"
+  ],
+  "Unable to start checkout.": [
+    "components/BillingActions.tsx"
+  ],
+  "Unable to open subscription management.": [
+    "components/BillingActions.tsx"
+  ],
+  "Opening portal...": [
+    "components/BillingActions.tsx"
+  ],
+  "Manage subscription": [
+    "components/BillingActions.tsx"
+  ],
+  "Home": [
+    "components/DemoSection.tsx",
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "End": [
+    "components/DemoSection.tsx",
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "A CLOSER LOOK": [
+    "components/DemoSection.tsx"
+  ],
+  "See what your next working day could look like.": [
+    "components/DemoSection.tsx"
+  ],
+  "From the first plan to the next check-in. Explore the workflows that bring your coaching together.": [
+    "components/DemoSection.tsx"
+  ],
+  "Explore Wings workflows": [
+    "components/DemoSection.tsx"
+  ],
+  "Find your plan": [
+    "components/DemoSection.tsx"
+  ],
+  "A LITTLE MORE CLARITY": [
+    "components/FAQ.tsx"
+  ],
+  "Good questions.": [
+    "components/FAQ.tsx"
+  ],
+  "Straight answers.": [
+    "components/FAQ.tsx"
+  ],
+  "Something else on your mind?": [
+    "components/FAQ.tsx"
+  ],
+  "Talk to Wings support": [
+    "components/FAQ.tsx"
+  ],
+  "BUILT FOR PERSONAL TRAINERS": [
+    "components/Features.tsx"
+  ],
+  "A BETTER WAY TO COACH": [
+    "components/Features.tsx"
+  ],
+  "01 / Dashboard & clients": [
+    "components/Features.tsx"
+  ],
+  "Your whole business.": [
+    "components/Features.tsx"
+  ],
+  "In your hands.": [
+    "components/Features.tsx"
+  ],
+  "Know who needs your attention before the first session. Your clients, their activity and your day ahead, all in one connected workspace.": [
+    "components/Features.tsx"
+  ],
+  "Manage online and face-to-face clients": [
+    "components/Features.tsx"
+  ],
+  "Keep individual profiles, plans and activity together": [
+    "components/Features.tsx"
+  ],
+  "See today's sessions and coaching updates": [
+    "components/Features.tsx"
+  ],
+  "Meet your new workflow": [
+    "components/Features.tsx"
+  ],
+  "Your clients. Your day. One view.": [
+    "components/Features.tsx"
+  ],
+  "Every set has a purpose.": [
+    "components/Features.tsx"
+  ],
+  "02 / Workout programming": [
+    "components/Features.tsx"
+  ],
+  "Your expertise.": [
+    "components/Features.tsx",
+    "components/Hero.tsx"
+  ],
+  "Their next personal best.": [
+    "components/Features.tsx"
+  ],
+  "Build the plan you would coach in person. Choose exercises, define the details and give every client a clear next set.": [
+    "components/Features.tsx"
+  ],
+  "Exercise library with instructions and video": [
+    "components/Features.tsx"
+  ],
+  "Custom exercises, set types, reps and rest": [
+    "components/Features.tsx"
+  ],
+  "Reusable programs tailored to each client": [
+    "components/Features.tsx"
+  ],
+  "Apple Watch companion for active workouts.": [
+    "components/Features.tsx"
+  ],
+  "Connected to Wings on iPhone.": [
+    "components/Features.tsx"
+  ],
+  "03 / Nutrition planning": [
+    "components/Features.tsx"
+  ],
+  "Good nutrition.": [
+    "components/Features.tsx"
+  ],
+  "A plan they can follow.": [
+    "components/Features.tsx"
+  ],
+  "Give clients a structured meal plan or the freedom to build their own meals. Either way, you see the full picture of what they eat.": [
+    "components/Features.tsx"
+  ],
+  "Trainer-led meal plans": [
+    "components/Features.tsx"
+  ],
+  "You create the plan. Clients can adjust portions, with calories and macros recalculated automatically, and log extra food outside the plan. You can review every change and everything they log.": [
+    "components/Features.tsx"
+  ],
+  "Calorie & macro targets": [
+    "components/Features.tsx"
+  ],
+  "You set daily calorie, protein, carb and fat targets. Clients build their own meals by searching ingredients or scanning product barcodes. You see exactly what they eat, including ingredients, quantities and nutritional totals.": [
+    "components/Features.tsx"
+  ],
+  "Search ingredients. Scan product barcodes. Log real meals.": [
+    "components/Features.tsx"
+  ],
+  "From daily targets to the details of every meal.": [
+    "components/Features.tsx"
+  ],
+  "THE COACHING RELATIONSHIP, CONNECTED": [
+    "components/Features.tsx"
+  ],
+  "Keep the momentum.": [
+    "components/Features.tsx"
+  ],
+  "Between every session.": [
+    "components/Features.tsx"
+  ],
+  "Because the work doesn't stop when the workout ends.": [
+    "components/Features.tsx"
+  ],
+  "Progress & check-ins": [
+    "components/Features.tsx",
+    "lib/pricing-presentation.ts"
+  ],
+  "See the bigger picture.": [
+    "components/Features.tsx"
+  ],
+  "Weight, measurements, progress photos and check-ins. Review the journey and make your next adjustment with context.": [
+    "components/Features.tsx"
+  ],
+  "PROGRESS OVER GUESSWORK": [
+    "components/Features.tsx"
+  ],
+  "Messaging & communication": [
+    "components/Features.tsx"
+  ],
+  "Stay in their corner.": [
+    "components/Features.tsx"
+  ],
+  "Keep conversations close to the plan. Individual chats, group messages and voice notes, without jumping between apps.": [
+    "components/Features.tsx"
+  ],
+  "CONVERSATIONS WITH CONTEXT": [
+    "components/Features.tsx"
+  ],
+  "Your methods. Your client relationships. One place to bring them together.": [
+    "components/Features.tsx"
+  ],
+  "FLY TO YOUR GOALS": [
+    "components/FinalCTA.tsx",
+    "components/Hero.tsx"
+  ],
+  "Bring your expertise.": [
+    "components/FinalCTA.tsx"
+  ],
+  "Give it Wings.": [
+    "components/FinalCTA.tsx"
+  ],
+  "Your clients. Your methods. A smarter way to bring it all together.": [
+    "components/FinalCTA.tsx"
+  ],
+  "Start your 14-day web trial and find your flow.": [
+    "components/FinalCTA.tsx"
+  ],
+  "iOS · Android · Apple Watch companion": [
+    "components/FinalCTA.tsx"
+  ],
+  "Wings AI": [
+    "components/Footer.tsx",
+    "components/Navbar.tsx"
+  ],
+  "The platform": [
+    "components/Footer.tsx",
+    "components/Navbar.tsx"
+  ],
+  "How it works": [
+    "components/Footer.tsx"
+  ],
+  "Product demos": [
+    "components/Footer.tsx"
+  ],
+  "Pricing": [
+    "components/Footer.tsx",
+    "components/Navbar.tsx"
+  ],
+  "Trainer billing": [
+    "components/Footer.tsx"
+  ],
+  "Delete account": [
+    "components/Footer.tsx"
+  ],
+  "More than a plan.": [
+    "components/Footer.tsx"
+  ],
+  "A better way to coach.": [
+    "components/Footer.tsx"
+  ],
+  "Fly to your goals.": [
+    "components/Footer.tsx",
+    "components/Hero.tsx"
+  ],
+  "Explore": [
+    "components/Footer.tsx"
+  ],
+  "Legal": [
+    "components/Footer.tsx"
+  ],
+  "Let's talk": [
+    "components/Footer.tsx"
+  ],
+  "Support": [
+    "components/Footer.tsx",
+    "components/Navbar.tsx"
+  ],
+  "Trainer login": [
+    "components/Footer.tsx",
+    "components/Navbar.tsx"
+  ],
+  "Wings updates": [
+    "components/Footer.tsx"
+  ],
+  "© 2026 POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ": [
+    "components/Footer.tsx"
+  ],
+  "FOR PERSONAL TRAINERS & ONLINE COACHES": [
+    "components/Hero.tsx"
+  ],
+  "Wings. Your coaching.": [
+    "components/Hero.tsx"
+  ],
+  "Supercharged by AI.": [
+    "components/Hero.tsx"
+  ],
+  "Create workout plans, track nutrition and manage your coaching business in one connected platform. Less busywork. More of your best coaching.": [
+    "components/Hero.tsx"
+  ],
+  "See Wings in action": [
+    "components/Hero.tsx"
+  ],
+  "14-day trial for new web subscriptions": [
+    "components/Hero.tsx"
+  ],
+  "Free client app": [
+    "components/Hero.tsx"
+  ],
+  "YOUR ENTIRE COACHING ECOSYSTEM": [
+    "components/Hero.tsx"
+  ],
+  "A smarter workspace.": [
+    "components/Hero.tsx"
+  ],
+  "Inside the Wings coaching app": [
+    "components/Hero.tsx"
+  ],
+  "Powered by AI.": [
+    "components/Hero.tsx",
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Directed by you.": [
+    "components/Hero.tsx"
+  ],
+  "WORKOUTS · NUTRITION · CLIENTS · BUSINESS": [
+    "components/Hero.tsx"
+  ],
+  "Explore Wings AI": [
+    "components/Hero.tsx"
+  ],
+  "Make yourself at home.": [
+    "components/HowItWorks.tsx"
+  ],
+  "Download Wings on iOS or Android and create your trainer account.": [
+    "components/HowItWorks.tsx"
+  ],
+  "Bring your people.": [
+    "components/HowItWorks.tsx"
+  ],
+  "Choose your trainer plan, invite clients and bring your programs into Wings. The client app is free.": [
+    "components/HowItWorks.tsx"
+  ],
+  "Do your best coaching.": [
+    "components/HowItWorks.tsx"
+  ],
+  "Follow their progress, stay in touch and keep refining the plan. Everything stays connected.": [
+    "components/HowItWorks.tsx"
+  ],
+  "GET INTO YOUR FLOW": [
+    "components/HowItWorks.tsx"
+  ],
+  "From download to better coaching.": [
+    "components/HowItWorks.tsx"
+  ],
+  "Demos": [
+    "components/Navbar.tsx"
+  ],
+  "Find a Coach": [
+    "components/Navbar.tsx",
+    "ui-generated"
+  ],
+  "Escape": [
+    "components/Navbar.tsx"
+  ],
+  "Skip to content": [
+    "components/Navbar.tsx"
+  ],
+  "Primary navigation": [
+    "components/Navbar.tsx"
+  ],
+  "Close navigation": [
+    "components/Navbar.tsx"
+  ],
+  "Open navigation": [
+    "components/Navbar.tsx"
+  ],
+  "Mobile navigation": [
+    "components/Navbar.tsx"
+  ],
+  "Password must include:": [
+    "components/PasswordRequirements.tsx"
+  ],
+  "Met": [
+    "components/PasswordRequirements.tsx"
+  ],
+  "Missing": [
+    "components/PasswordRequirements.tsx"
+  ],
+  "Required": [
+    "components/PasswordRequirements.tsx"
+  ],
+  "Checking your plan...": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Trainer account required": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Available through billing portal": [
+    "components/PricingPageContent.tsx"
+  ],
+  "starter": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Upgrade to Pro": [
+    "components/PricingPageContent.tsx"
+  ],
+  "We could not load your current subscription.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Built for personal trainers": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Coaching software that grows with you": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Compare your current trainer plan and manage your next stage of growth.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Start free in the Wings app with up to 2 active clients and no AI features. Starter and Pro add more capacity and AI tools, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "/ month": [
+    "components/PricingPageContent.tsx",
+    "components/PricingSection.tsx"
+  ],
+  "Free in the app. No paid subscription needed.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Get Wings Free": [
+    "components/PricingPageContent.tsx",
+    "components/PricingSection.tsx"
+  ],
+  "Best for growth": [
+    "components/PricingPageContent.tsx"
+  ],
+  "14-day free trial": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Your current subscription": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Immediate plan upgrade": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Managed through Stripe": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Upgrade immediately with no charge today. Your current trial end date stays the same, then Wings Pro renews at €20/month.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Upgrade immediately. Stripe will charge only the prorated difference for the remainder of your billing cycle.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "AI allowances are separate and reset monthly. Unused monthly workout imports do not roll over. Check the app for additional workout import packs and current store prices; purchased workout imports do not expire.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Have a promo code? Enter it securely in Stripe Checkout.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Secure billing is handled by Stripe. Wings never receives your card details.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "EARLY BIRD PRICING": [
+    "components/PricingSection.tsx"
+  ],
+  "Serious coaching.": [
+    "components/PricingSection.tsx"
+  ],
+  "Simple pricing.": [
+    "components/PricingSection.tsx"
+  ],
+  "Start free with up to 2 active clients. Choose Starter or Pro when you need more room and AI-powered tools, at early bird prices.": [
+    "components/PricingSection.tsx"
+  ],
+  "14-day trial for new paid web subscriptions": [
+    "components/PricingSection.tsx"
+  ],
+  "Your clients use Wings free.": [
+    "components/PricingSection.tsx"
+  ],
+  "Coaching packages are purchased separately.": [
+    "components/PricingSection.tsx"
+  ],
+  "Free in the Wings app": [
+    "components/PricingSection.tsx"
+  ],
+  "No paid subscription needed. AI features are not included.": [
+    "components/PricingSection.tsx"
+  ],
+  "Early bird price": [
+    "components/PricingSection.tsx"
+  ],
+  "Previously": [
+    "components/PricingSection.tsx"
+  ],
+  "per month.": [
+    "components/PricingSection.tsx"
+  ],
+  "Now": [
+    "components/PricingSection.tsx"
+  ],
+  "14-day free trial for eligible new web subscriptions": [
+    "components/PricingSection.tsx"
+  ],
+  "Choose": [
+    "components/PricingSection.tsx"
+  ],
+  "Pro": [
+    "components/PricingSection.tsx",
+    "ui-generated"
+  ],
+  "Starter": [
+    "components/PricingSection.tsx",
+    "ui-generated"
+  ],
+  "Need more workout imports? Check the app for available packs of": [
+    "components/PricingSection.tsx"
+  ],
+  "imports and current store prices. Purchased workout imports do not expire; unused monthly imports do not roll over. Meal creation has its own allowance.": [
+    "components/PricingSection.tsx"
+  ],
+  "Web pricing in EUR. App Store and Google Play pricing and trial eligibility may vary. Manage an existing subscription with the provider you purchased from. Current AI balances and purchase prices are shown in the app.": [
+    "components/PricingSection.tsx"
+  ],
+  "ONE APP. YOUR ENTIRE WORKFLOW.": [
+    "components/ProblemSolution.tsx"
+  ],
+  "Great coaching.": [
+    "components/ProblemSolution.tsx"
+  ],
+  "Without the juggling.": [
+    "components/ProblemSolution.tsx"
+  ],
+  "One connected": [
+    "components/ProblemSolution.tsx"
+  ],
+  "Wings workspace.": [
+    "components/ProblemSolution.tsx"
+  ],
+  "Stripe onboarding finished": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "You can now return to Wings. The app will check your Stripe account status and finish setting up payments.": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "If the app does not open automatically, return to the Wings app manually.": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "radial-gradient(circle at 50% 38%, rgba(16,185,129,0.14), transparent 38%)": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "Stripe link expired": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "This onboarding link must be restarted. Open Wings and press Connect Stripe again to generate a new secure Stripe link.": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "No payment settings were changed on this page.": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "radial-gradient(circle at 50% 38%, rgba(234,179,8,0.13), transparent 38%)": [
+    "components/StripeConnectRedirectCard.tsx"
+  ],
+  "people on the waitlist": [
+    "components/WaitlistProgress.tsx"
+  ],
+  "goal:": [
+    "components/WaitlistProgress.tsx"
+  ],
+  "WINGS INTELLIGENCE": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Less manual work.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "More intelligent coaching.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Let AI handle repetitive tasks so you can focus on what matters most: your clients. Your expertise stays in charge.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Meet your new head start": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "AI WORKOUT PLAN IMPORT": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "From PDF to workout plan.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Already have programs in PDF files? Bring them into Wings. Turn existing plans into editable digital workouts without rebuilding everything manually.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Import a PDF or paste your program as text": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Extract exercises and workout structure": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Review, customize and assign to your clients": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Less retyping. More time for the details only you can coach.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "FOR YOUR CLIENTS": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Snap your meal.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Start with AI.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "A photo, a helpful estimate, a clearer food diary. Wings AI identifies foods and estimates calories and macros so clients can review, adjust and log their meal.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Nutrition values are estimates. Ingredients, portions and macros may need adjusting before saving.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "FOR YOU, THE TRAINER": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Create meals with AI.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Coach the whole plan.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Start with a photograph or a text description. Review the ingredients, refine quantities and save the meal into your nutrition workflow. Your knowledge turns a first draft into their plan.": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "Explore nutrition coaching": [
+    "components/marketing/AIShowcase.tsx"
+  ],
+  "THE OTHER SIDE OF GREAT COACHING": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "A clear next step.": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "For every client.": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "You build the plan. Wings keeps it close: workouts to follow, meals to log and a direct line back to you. A connected experience on iOS and Android, without a client subscription.": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "Follow assigned workouts and track every set": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "Log nutrition and stay close to daily targets": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "Share check-ins, progress photos and messages": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "Keep the workout moving.": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "Apple Watch companion for active workouts, connected to Wings on iPhone.": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "A more organized day.": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "Keep sessions and your coaching schedule in view from the trainer dashboard.": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "See your workspace": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "iOS & Android": [
+    "components/marketing/ClientExperience.tsx"
+  ],
+  "English": [
+    "components/marketing/FeatureMedia.tsx",
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "Your browser does not support this video.": [
+    "components/marketing/FeatureMedia.tsx"
+  ],
+  "Download": [
+    "components/marketing/FeatureMedia.tsx"
+  ],
+  "Workflow": [
+    "components/marketing/FeatureMedia.tsx"
+  ],
+  "MULTILINGUAL COACHING": [
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "Good coaching speaks": [
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "their language.": [
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "Create plans in any language you prefer. Wings automatically translates them into each client's selected language, so you can coach naturally and they can follow with confidence.": [
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "Supported languages": [
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "Italiano": [
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "Deutsch": [
+    "components/marketing/LanguageShowcase.tsx"
+  ],
+  "Your coaching packages": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Prices, included features and assigned clients.": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Your business at a glance": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Revenue, paying clients and active packages.": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Every client's payment history": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Active packages, past purchases and payment status.": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "(prefers-reduced-motion: reduce)": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "PACKAGES & PAYMENTS": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Coach. And run a business.": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Create coaching packages and keep an eye on payments. Your packages, business overview and each client's payment history, organized alongside your coaching.": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Payment screenshots navigation": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Previous payment screenshot": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Next payment screenshot": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Wings coaching packages and payment screenshots": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Stripe-powered coaching payments": [
+    "components/marketing/PaymentShowcase.tsx"
+  ],
+  "Not included:": [
+    "components/marketing/PricingFeatures.tsx"
+  ],
+  "Download Wings on the App Store (opens in a new tab)": [
+    "components/marketing/StoreLinks.tsx"
+  ],
+  "Download on the": [
+    "components/marketing/StoreLinks.tsx"
+  ],
+  "App Store": [
+    "components/marketing/StoreLinks.tsx"
+  ],
+  "Get Wings on Google Play (opens in a new tab)": [
+    "components/marketing/StoreLinks.tsx"
+  ],
+  "Get it on": [
+    "components/marketing/StoreLinks.tsx"
+  ],
+  "Google Play": [
+    "components/marketing/StoreLinks.tsx"
+  ],
+  "Workout templates": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Save your coaching structure. Adapt the exercises, training days and set types for the person in front of you.": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Reusable workout programs": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Custom set types and rest periods": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "A personal plan for every client": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Nutrition templates": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Start with a meal template. Adjust portions, ingredient quantities and client-facing names without rebuilding every plan.": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Reusable meals and daily targets": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Individual ingredient quantities": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Meal plans or macro targets": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "04 / Templates & personalization": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Create once.": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Personalize for every client.": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Your best work deserves to be more than a one-off. Build a library that grows with your coaching business.": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Explore Wings templates": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "A head start for you.": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "A tailored experience for them.": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "Real Wings": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "templates": [
+    "components/marketing/TemplateShowcase.tsx"
+  ],
+  "IN THEIR OWN WORDS": [
+    "components/marketing/Testimonials.tsx"
+  ],
+  "Real coaches. Their Wings experience.": [
+    "components/marketing/Testimonials.tsx"
+  ],
+  "Read their story": [
+    "components/marketing/Testimonials.tsx"
+  ],
+  "(opens in a new tab)": [
+    "components/marketing/Testimonials.tsx"
+  ],
+  "Wings trainer dashboard with client activity, workouts and today's schedule": [
+    "lib/marketing.ts"
+  ],
+  "Wings client list organized by face-to-face and online coaching": [
+    "lib/marketing.ts"
+  ],
+  "An individual client's coaching profile in Wings": [
+    "lib/marketing.ts"
+  ],
+  "A Wings workout template with training days, exercises, set types, reps and rest periods": [
+    "lib/marketing.ts"
+  ],
+  "Wings exercise library with body part, equipment and category filters": [
+    "lib/marketing.ts"
+  ],
+  "Custom exercise set types in the Wings workout builder": [
+    "lib/marketing.ts"
+  ],
+  "Reusable workout templates saved in Wings": [
+    "lib/marketing.ts"
+  ],
+  "Wings nutrition template with meal slots, dishes and macronutrient totals": [
+    "lib/marketing.ts"
+  ],
+  "A real Wings meal detail with a food photo, ingredients and macronutrients": [
+    "lib/marketing.ts"
+  ],
+  "Personalizing ingredient quantities and client-facing meal names in Wings": [
+    "lib/marketing.ts"
+  ],
+  "Choosing a meal plan or macro targets for a Wings client": [
+    "lib/marketing.ts"
+  ],
+  "Wings progress dashboard with check-ins, weight history and a weight evolution chart": [
+    "lib/marketing.ts"
+  ],
+  "A client's arm and leg measurement history in Wings": [
+    "lib/marketing.ts"
+  ],
+  "Progress photo tracking with separate front, side and back photo slots": [
+    "lib/marketing.ts"
+  ],
+  "A real trainer-client conversation with voice messages in Wings": [
+    "lib/marketing.ts"
+  ],
+  "Individual and group conversations organized in the Wings inbox": [
+    "lib/marketing.ts"
+  ],
+  "Wings workout and online coaching packages showing prices, included features and assigned client counts": [
+    "lib/marketing.ts"
+  ],
+  "Wings coaching package management with active packages and payment overview": [
+    "lib/marketing.ts"
+  ],
+  "An individual client's active package and payment history in Wings": [
+    "lib/marketing.ts"
+  ],
+  "Wings client language settings with Italiano selected, matching the translated Italian meal details": [
+    "lib/marketing.ts"
+  ],
+  "The same Wings meal and ingredient details displayed in Italian": [
+    "lib/marketing.ts"
+  ],
+  "Up to 2 active clients": [
+    "lib/plans.ts"
+  ],
+  "Start coaching in the Wings app with up to 2 active clients, completely free. AI features are not included.": [
+    "lib/plans.ts"
+  ],
+  "Up to 5 active clients": [
+    "lib/plans.ts"
+  ],
+  "A focused workspace for independent trainers building their client base.": [
+    "lib/plans.ts"
+  ],
+  "Workout and nutrition planning": [
+    "lib/plans.ts"
+  ],
+  "Progress tracking and check-ins": [
+    "lib/plans.ts"
+  ],
+  "Trainer-client messaging": [
+    "lib/plans.ts"
+  ],
+  "Client photos and measurements": [
+    "lib/plans.ts"
+  ],
+  "Up to 30 active clients": [
+    "lib/plans.ts"
+  ],
+  "More capacity for established trainers running a growing coaching business.": [
+    "lib/plans.ts"
+  ],
+  "Everything in Starter": [
+    "lib/plans.ts"
+  ],
+  "Manage up to 30 active clients": [
+    "lib/plans.ts"
+  ],
+  "Organized coaching workflow": [
+    "lib/plans.ts"
+  ],
+  "Built for higher client volume": [
+    "lib/plans.ts"
+  ],
+  "Workout & nutrition plans": [
+    "lib/pricing-presentation.ts"
+  ],
+  "Reusable templates": [
+    "lib/pricing-presentation.ts"
+  ],
+  "Chat & coaching packages": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI workout imports not included": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI meal creation not included": [
+    "lib/pricing-presentation.ts"
+  ],
+  "Who is Wings built for?": [
+    "lib/faqs.ts"
+  ],
+  "Wings is a fitness coaching platform for personal trainers, online coaches and their clients. Whether your sessions happen in the gym or online, it keeps your coaching workflow together.": [
+    "lib/faqs.ts"
+  ],
+  "Do my clients need a subscription?": [
+    "lib/faqs.ts"
+  ],
+  "No. Trainer subscriptions are based on your active-client capacity. Your clients can use the Wings client app without buying a Wings subscription. Any coaching packages you offer are separate.": [
+    "lib/faqs.ts"
+  ],
+  "Can I use Wings on iPhone and Android?": [
+    "lib/faqs.ts"
+  ],
+  "Yes. Wings is available on the App Store and Google Play. An Apple Watch companion works with the iPhone app during active workouts.": [
+    "lib/faqs.ts"
+  ],
+  "Can trainers use Wings for free?": [
+    "lib/faqs.ts"
+  ],
+  "Yes. Wings Free lets trainers coach up to 2 active clients in the Wings app for EUR 0. Core coaching features are included, but AI features are not. Choose Starter or Pro when you need more active clients and access to AI tools.": [
+    "lib/faqs.ts"
+  ],
+  "What's the difference between Starter and Pro?": [
+    "lib/faqs.ts"
+  ],
+  "Both plans include workout and nutrition planning, templates, progress tracking and communication. Starter supports up to 5 active clients; Pro supports up to 30.": [
+    "lib/faqs.ts"
+  ],
+  "Can I import my existing workout programs with AI?": [
+    "lib/faqs.ts"
+  ],
+  "Yes. Import a PDF or paste a program as text. Wings AI extracts exercises and workout structure into an editable plan. Review and customize the result before assigning it to a client.": [
+    "lib/faqs.ts"
+  ],
+  "How does AI food tracking work?": [
+    "lib/faqs.ts"
+  ],
+  "Clients can photograph a meal to get AI-assisted food identification and calorie and macro estimates, then review, adjust and save it to their diary. These are estimates, not exact measurements or medical advice; ingredients and portions may need correcting.": [
+    "lib/faqs.ts"
+  ],
+  "Can trainers create meals with AI?": [
+    "lib/faqs.ts"
+  ],
+  "Yes. Start with a meal photograph or text description, review ingredients and quantities in the meal editor, then save it into your nutrition workflow. You remain in control of the final plan.": [
+    "lib/faqs.ts"
+  ],
+  "What AI usage is included? Can I get more?": [
+    "lib/faqs.ts"
+  ],
+  "Can I reuse my workout and nutrition plans?": [
+    "lib/faqs.ts"
+  ],
+  "Yes. Build reusable workout and meal templates, then personalize exercises, set types, portions and targets for each client.": [
+    "lib/faqs.ts"
+  ],
+  "How do subscriptions and payments work?": [
+    "lib/faqs.ts"
+  ],
+  "Trainer plans are available through the website and supported app stores. Website checkout is hosted by Stripe. Coaching package payments use Stripe, with trainers connecting their own account. Manage or cancel your subscription through the provider you purchased it from.": [
+    "lib/faqs.ts"
+  ],
+  "Can I try Wings before paying?": [
+    "lib/faqs.ts"
+  ],
+  "New trainer web subscriptions include a 14-day trial. Trial eligibility on iOS and Android is shown by the app store before purchase. Changing an existing plan does not start a second trial.": [
+    "lib/faqs.ts"
+  ],
+  "Which languages does Wings support?": [
+    "lib/faqs.ts"
+  ],
+  "Wings supports English, Romanian, Italian, German, French and Spanish. You can choose your language in the app settings.": [
+    "lib/faqs.ts"
+  ],
+  "Import a workout plan with AI": [
+    "lib/product-media.ts"
+  ],
+  "Bring your PDF or text into an editable workout. Review it, make it yours and assign it.": [
+    "lib/product-media.ts"
+  ],
+  "The workout builder in Wings. Review every imported plan before assigning it.": [
+    "lib/product-media.ts"
+  ],
+  "PDF or text": [
+    "lib/product-media.ts"
+  ],
+  "Review & edit": [
+    "lib/product-media.ts"
+  ],
+  "Assign to clients": [
+    "lib/product-media.ts"
+  ],
+  "Track a meal with AI": [
+    "lib/product-media.ts"
+  ],
+  "A meal photo becomes a starting point for calories and macros. Review estimates before logging.": [
+    "lib/product-media.ts"
+  ],
+  "Meal details in Wings. AI nutrition values are estimates, not exact measurements.": [
+    "lib/product-media.ts"
+  ],
+  "Photograph": [
+    "lib/product-media.ts"
+  ],
+  "Review estimates": [
+    "lib/product-media.ts"
+  ],
+  "Log the meal": [
+    "lib/product-media.ts"
+  ],
+  "Create a meal with AI": [
+    "lib/product-media.ts"
+  ],
+  "Start with a photo or description. Refine ingredients and quantities, then add the meal to your plan.": [
+    "lib/product-media.ts"
+  ],
+  "Nutrition planning in Wings. Trainers review AI-created meals before saving.": [
+    "lib/product-media.ts"
+  ],
+  "Photo or text": [
+    "lib/product-media.ts"
+  ],
+  "Refine the meal": [
+    "lib/product-media.ts"
+  ],
+  "Build the plan": [
+    "lib/product-media.ts"
+  ],
+  "Build a nutrition plan": [
+    "lib/product-media.ts"
+  ],
+  "Structured meal plans or flexible macro targets. Adjust portions to the person, not the other way around.": [
+    "lib/product-media.ts"
+  ],
+  "Real Wings nutrition settings: meal plans or calorie and macro targets.": [
+    "lib/product-media.ts"
+  ],
+  "Choose a mode": [
+    "lib/product-media.ts"
+  ],
+  "Personalize": [
+    "lib/product-media.ts"
+  ],
+  "Follow the log": [
+    "lib/product-media.ts"
+  ],
+  "Track client progress": [
+    "lib/product-media.ts"
+  ],
+  "Bring check-ins, measurements and training history into your next coaching decision.": [
+    "lib/product-media.ts"
+  ],
+  "The progress workspace in Wings, with check-ins and measurement history.": [
+    "lib/product-media.ts"
+  ],
+  "Check in": [
+    "lib/product-media.ts"
+  ],
+  "See the trend": [
+    "lib/product-media.ts"
+  ],
+  "Adjust the plan": [
+    "lib/product-media.ts"
+  ],
+  "Manage your coaching business": [
+    "lib/product-media.ts"
+  ],
+  "Keep packages, assigned clients and payment activity alongside the rest of your coaching.": [
+    "lib/product-media.ts"
+  ],
+  "Real coaching packages in Wings. Client package purchases are separate from trainer subscriptions.": [
+    "lib/product-media.ts"
+  ],
+  "Create a package": [
+    "lib/product-media.ts"
+  ],
+  "Assign clients": [
+    "lib/product-media.ts"
+  ],
+  "Track payments": [
+    "lib/product-media.ts"
+  ],
+  "At least 10 characters": [
+    "lib/password-policy.ts"
+  ],
+  "One uppercase letter": [
+    "lib/password-policy.ts"
+  ],
+  "One lowercase letter": [
+    "lib/password-policy.ts"
+  ],
+  "One number": [
+    "lib/password-policy.ts"
+  ],
+  "Password must be at least 10 characters and include uppercase, lowercase, and a number.": [
+    "lib/password-policy.ts"
+  ],
+  "Personal trainer software with AI workout imports and nutrition tools. Manage clients, workout plans, progress, messages and coaching payments with Wings.": [
+    "lib/seo.ts"
+  ],
+  "Personal Trainer Software & AI Coaching Platform | Wings": [
+    "lib/seo.ts"
+  ],
+  "Personal Trainer Software Pricing & Plans | Wings": [
+    "lib/seo.ts"
+  ],
+  "Compare Wings Free, Starter and Pro: coach 2 clients free without AI, or get AI tools and capacity for 5 or 30 active clients with a paid trainer plan.": [
+    "lib/seo.ts"
+  ],
+  "Get help with Wings accounts, subscriptions, payments, workouts, nutrition, progress tracking and technical issues.": [
+    "lib/seo.ts"
+  ],
+  "Wings Updates & Early Access Waitlist | Wings": [
+    "lib/seo.ts"
+  ],
+  "Join the Wings mailing list for launch news, early-access opportunities and updates about the fitness coaching platform for personal trainers and clients.": [
+    "lib/seo.ts"
+  ],
+  "Privacy Policy | Wings": [
+    "lib/seo.ts"
+  ],
+  "Learn how Wings collects, uses and protects account, coaching and website data, including your privacy rights and optional website analytics choices.": [
+    "lib/seo.ts"
+  ],
+  "Terms of Service | Wings": [
+    "lib/seo.ts"
+  ],
+  "Read the terms for the Wings coaching app and website, trainer subscriptions, coaching packages, payments, account responsibilities and acceptable use.": [
+    "lib/seo.ts"
+  ],
+  "Cookie Policy & Browser Storage | Wings": [
+    "lib/seo.ts"
+  ],
+  "Understand Wings website storage: Supabase login sessions, optional consent-based Google Analytics 4, privacy choices and Stripe-hosted payment pages.": [
+    "lib/seo.ts"
+  ],
+  "Delete Your Wings Account & Request Data Removal | Wings": [
+    "lib/seo.ts"
+  ],
+  "Learn how to delete your Wings account in the app or verify your email to send an account-deletion request to Wings support through the website.": [
+    "lib/seo.ts"
+  ],
+  "Trainer Login | Wings": [
+    "lib/seo.ts"
+  ],
+  "Sign in with your existing Wings trainer account to manage your website subscription and billing.": [
+    "lib/seo.ts"
+  ],
+  "Reset Your Password | Wings": [
+    "lib/seo.ts"
+  ],
+  "Securely set a new password for your Wings account using your password-reset link.": [
+    "lib/seo.ts"
+  ],
+  "Confirm Your Email | Wings": [
+    "lib/seo.ts"
+  ],
+  "Confirm the email address for your Wings account and return to the mobile app.": [
+    "lib/seo.ts"
+  ],
+  "Trainer Subscription & Billing | Wings": [
+    "lib/seo.ts"
+  ],
+  "Manage your Wings trainer subscription, view billing details and open your payment provider's subscription portal.": [
+    "lib/seo.ts"
+  ],
+  "Stripe Onboarding Complete | Wings": [
+    "lib/seo.ts"
+  ],
+  "Return to the Wings app after Stripe onboarding. Your account status is verified separately by the app and backend.": [
+    "lib/seo.ts"
+  ],
+  "Restart Stripe Onboarding | Wings": [
+    "lib/seo.ts"
+  ],
+  "Return to the Wings app to request a fresh Stripe onboarding link.": [
+    "lib/seo.ts"
+  ],
+  "Subscription Updated | Wings": [
+    "lib/seo.ts"
+  ],
+  "Return to Wings after subscription checkout or a plan update.": [
+    "lib/seo.ts"
+  ],
+  "Checkout Canceled | Wings": [
+    "lib/seo.ts"
+  ],
+  "Return to Wings pricing after leaving subscription checkout.": [
+    "lib/seo.ts"
+  ],
+  "Wings personal trainer app: workouts, nutrition and client management": [
+    "lib/seo.ts"
+  ],
+  "Organization": [
+    "lib/structured-data.ts"
+  ],
+  "customer support": [
+    "lib/structured-data.ts"
+  ],
+  "iOS, Android": [
+    "lib/structured-data.ts"
+  ],
+  "Personal training client management": [
+    "lib/structured-data.ts"
+  ],
+  "Workout plans and reusable templates": [
+    "lib/structured-data.ts"
+  ],
+  "AI workout plan import from PDF or text with trainer review": [
+    "lib/structured-data.ts"
+  ],
+  "AI meal creation from photographs or text descriptions": [
+    "lib/structured-data.ts"
+  ],
+  "AI food photo nutrition estimates with review and adjustment": [
+    "lib/structured-data.ts"
+  ],
+  "Nutrition plans and calorie and macro targets": [
+    "lib/structured-data.ts"
+  ],
+  "Client progress, measurements and check-ins": [
+    "lib/structured-data.ts"
+  ],
+  "Trainer-client and group messaging": [
+    "lib/structured-data.ts"
+  ],
+  "Coaching packages and payments": [
+    "lib/structured-data.ts"
+  ],
+  "Apple Watch workout companion for iPhone": [
+    "lib/structured-data.ts"
+  ],
+  "Offer": [
+    "lib/structured-data.ts"
+  ],
+  "This account is not a trainer account.": [
+    "lib/trainer-auth.ts"
+  ],
+  "Please sign in to your trainer account.": [
+    "lib/trainer-auth.ts"
+  ],
+  "Website billing is not configured.": [
+    "lib/billing-functions.ts"
+  ],
+  "The billing service is unavailable.": [
+    "lib/billing-functions.ts"
+  ],
+  "The billing service did not return a URL.": [
+    "lib/billing-functions.ts"
+  ],
+  "Please tell us how you heard about Wings.": [
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "You must agree to receive launch updates.": [
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "You're already on the waitlist!": [
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "Supabase error:": [
+    "app/api/waitlist-signup/route.ts"
+  ],
+  "Online requests are temporarily unavailable. Contact wings.app@yahoo.com for help.": [
+    "app/api/account-deletion-request/route.ts"
+  ],
+  "Wings Privacy <support@wingsapp.fit>": [
+    "app/api/account-deletion-request/route.ts"
+  ],
+  "Delivery failed": [
+    "app/api/account-deletion-request/route.ts"
+  ],
+  "Please submit this request from the Wings website.": [
+    "lib/deletion-request.ts"
+  ],
+  "Invalid request.": [
+    "lib/deletion-request.ts"
+  ],
+  "Verify your email first.": [
+    "lib/deletion-request.ts"
+  ],
+  "Confirm your deletion request first.": [
+    "lib/deletion-request.ts"
+  ],
+  "Use a fresh email verification link, then confirm within 15 minutes.": [
+    "lib/deletion-request.ts"
+  ],
+  "Your request could not be delivered. Please try again or contact Wings support.": [
+    "lib/deletion-request.ts"
+  ],
+  "Eligible trainers receive 10 workout imports each UTC calendar month on Starter and Pro. Trainer AI meal creation has a separate monthly allowance: 5 on Starter and 15 on Pro. Unused monthly workout imports do not roll over. Check the app for additional workout import packs, subject to store availability; purchased workout imports do not expire. See the app for your current balance and applicable purchase prices. These are separate allowances, not unlimited AI usage.": [
+    "lib/faqs.ts"
+  ],
+  "10 AI workout imports / month": [
+    "lib/pricing-presentation.ts"
+  ],
+  "5 AI meal creations / month": [
+    "lib/pricing-presentation.ts"
+  ],
+  "15 AI meal creations / month": [
+    "lib/pricing-presentation.ts"
+  ],
+  "Up to 2 active clients; free in the Wings app. AI features are not included.": [
+    "lib/structured-data.ts"
+  ],
+  "Up to 5 active clients; monthly website early bird subscription.": [
+    "lib/structured-data.ts"
+  ],
+  "Up to 30 active clients; monthly website early bird subscription.": [
+    "lib/structured-data.ts"
+  ],
+  "Your goals. Your journey. Your coach.": [
+    "ui-generated"
+  ],
+  "Discover coaches who understand your goals and can help you reach them.": [
+    "ui-generated"
+  ],
+  "Find your coach": [
+    "ui-generated"
+  ],
+  "Invalid login credentials": [
+    "ui-generated"
+  ],
+  "Email not confirmed": [
+    "ui-generated"
+  ],
+  "YES": [
+    "ui-generated"
+  ],
+  "NO": [
+    "ui-generated"
+  ],
+  "Active": [
+    "ui-generated"
+  ],
+  "Trialing": [
+    "ui-generated"
+  ],
+  "Canceled": [
+    "ui-generated"
+  ],
+  "Past Due": [
+    "ui-generated"
+  ],
+  "Incomplete": [
+    "ui-generated"
+  ],
+  "Website language": [
+    "ui-generated"
+  ]
+}

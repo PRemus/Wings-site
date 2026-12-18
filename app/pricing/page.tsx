@@ -1,15 +1,17 @@
-import type { Metadata } from "next";
+import { localizedPageMetadata } from "@/lib/i18n/metadata";
+import Localized from "@/components/i18n/Localized";
 import PricingPageContent from "@/components/PricingPageContent";
-import { createPageMetadata } from "@/lib/seo";
 import PageStructuredData from "@/components/seo/PageStructuredData";
-
-export const metadata: Metadata = createPageMetadata("/pricing");
-
+export async function generateMetadata() {
+  return localizedPageMetadata("/pricing");
+}
 export default function PricingPage() {
   return (
-    <>
-      <PageStructuredData path="/pricing" />
-      <PricingPageContent />
-    </>
+    <Localized>
+      <>
+        <PageStructuredData path="/pricing" />
+        <PricingPageContent />
+      </>
+    </Localized>
   );
 }

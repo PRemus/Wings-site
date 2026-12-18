@@ -1,8 +1,8 @@
+import { localizedPageMetadata } from "@/lib/i18n/metadata";
 import type { ReactNode } from "react";
-import { createPageMetadata } from "@/lib/seo";
-
-export const metadata = createPageMetadata("/reset-password");
-
+export async function generateMetadata() {
+  return localizedPageMetadata("/reset-password");
+}
 export default function ResetPasswordLayout({
   children,
 }: {

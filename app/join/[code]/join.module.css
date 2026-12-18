@@ -1,0 +1,44 @@
+.page {
+  min-height: 100svh;
+  padding: clamp(24px, 7vw, 88px) 20px;
+  display: grid;
+  place-items: center;
+  background: var(--coach-page);
+  color: var(--coach-black);
+}
+.card {
+  width: min(100%, 560px);
+  display: grid;
+  gap: 20px;
+  padding: clamp(24px, 6vw, 44px);
+  border: 1px solid var(--coach-line);
+  border-radius: 24px;
+  background: var(--coach-surface);
+  color: var(--coach-black);
+}
+.brand {
+  width: fit-content;
+  font-size: 19px;
+  font-weight: 800;
+}
+.card h1 {
+  font: 600 clamp(32px, 6vw, 50px) / 1.05 Georgia, serif;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.card p { color: var(--coach-muted); }
+.primary, .stores a, .code button {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.primary { background: var(--coach-primary); color: var(--coach-on-primary); }
+.stores, .code { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.stores a, .code button { border: 1px solid var(--coach-line); }
+.code { justify-content: space-between; padding: 12px; border-radius: 12px; background: var(--coach-tint-surface); }
+.code code { font-size: clamp(24px, 5vw, 36px); letter-spacing: .15em; font-weight: 700; }
+.card :is(a, button):focus-visible { outline: 3px solid var(--coach-primary); outline-offset: 3px; }

@@ -16,7 +16,12 @@ import {
   saveCookieChoice,
   subscribeToConsent,
 } from "@/lib/cookie-consent";
-import { cookieCopy } from "@/lib/cookie-copy";
+import {
+  coachAnalyticsConsentCopy,
+  coachAnalyticsConsentDescription,
+  cookieCopy,
+} from "@/lib/cookie-copy";
+import { coachAnalyticsEnabled } from "@/lib/coach-analytics";
 import {
   siteLanguage,
   siteLanguages,
@@ -29,6 +34,8 @@ import {
 } from "@/lib/ga4";
 import { metaWasInitialized, stopMeta } from "@/lib/metaPixel";
 import MetaPixel from "./MetaPixel";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { languagePath, splitLocale } from "@/lib/i18n/routing";
 
 const languageNames = {
   en: "English",
@@ -46,7 +53,9 @@ export default function CookieConsent({
   measurementId: string | null;
   pixelId: string | null;
 }) {
-  const pathname = usePathname();
+  const path = usePathname();
+  const pathname = splitLocale(path).pathname;
+  const { locale } = useLocale();
   const search = useSearchParams().toString();
   const raw = useSyncExternalStore(
     subscribeToConsent,
@@ -55,17 +64,11 @@ export default function CookieConsent({
   );
   const choice = parseCookieChoice(raw ?? null);
   const [open, setOpen] = useState(false);
-  const [language, setLanguage] = useState<SiteLanguage>(() =>
-    typeof window === "undefined"
-      ? "en"
-      : siteLanguage(
-          new URLSearchParams(window.location.search).get("lang") ||
-            parseCookieChoice(consentSnapshot())?.language ||
-            navigator.language,
-        ),
-  );
-  const [analytics, setAnalytics] = useState(false);
-  const [marketing, setMarketing] = useState(false);
+  const [customizing, setCustomizing] = useState(false);
+  const [language, setLanguage] = useState<SiteLanguage>(locale);
+  const [analytics, setAnalytics] = useState<boolean>();
+  const [marketing, setMarketing] = useState<boolean>();
+  const [coachAnalytics, setCoachAnalytics] = useState<boolean>();
   const [error, setError] = useState(false);
   const region = useRef<HTMLElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -81,6 +84,7 @@ export default function CookieConsent({
       const current = parseCookieChoice(consentSnapshot());
       setAnalytics(current?.analytics ?? false);
       setMarketing(current?.marketing ?? false);
+      setCoachAnalytics(current?.coachAnalytics ?? false);
       setOpen(true);
     };
     const syncWithdrawal = (event: StorageEvent) => {
@@ -101,15 +105,11 @@ export default function CookieConsent({
     };
   }, []);
   useEffect(() => {
-    if (open) region.current?.focus();
-  }, [open]);
+    if (open || customizing) region.current?.focus();
+  }, [open, customizing]);
   useEffect(() => {
     if (!measurementId) return;
-    const location = safeAnalyticsLocation(
-      pathname,
-      search,
-      window.location.hash,
-    );
+    const location = safeAnalyticsLocation(path, search, window.location.hash);
     if (!hasAnalyticsConsent() || !location) {
       disableAnalytics(measurementId);
       lastPage.current = null;
@@ -120,14 +120,19 @@ export default function CookieConsent({
       trackPublicPage(measurementId, pathname, location);
       lastPage.current = location;
     }
-  }, [measurementId, pathname, search, raw]);
+  }, [measurementId, pathname, path, search, raw]);
 
-  function choose(analyticsChoice: boolean, marketingChoice: boolean) {
+  function choose(
+    analyticsChoice: boolean,
+    marketingChoice: boolean,
+    coachChoice: boolean,
+  ) {
     const reload = metaWasInitialized() && !marketingChoice;
     const saved = saveCookieChoice(
       !!measurementId && analyticsChoice,
       !!pixelId && marketingChoice,
       language,
+      coachAnalyticsEnabled ? coachChoice : choice?.coachAnalytics,
     );
     if (!saved || !marketingChoice) stopMeta(true);
     if (measurementId && (!saved || !analyticsChoice)) {
@@ -140,6 +145,7 @@ export default function CookieConsent({
       return;
     }
     setOpen(false);
+    setCustomizing(false);
     opener.current?.focus();
     // Drop the already-executed SDK after withdrawal. The saved denial prevents
     // reinjection; there is no reload loop and no pre-consent Meta request.
@@ -150,7 +156,19 @@ export default function CookieConsent({
     !/^\/(login|reset-password|confirm|trainer|billing|api|coach|coaching|delete-account)(\/|$)/.test(
       pathname,
     );
-  const show = publicPage && raw !== undefined && (!choice || open);
+  const coachPage =
+    coachAnalyticsEnabled &&
+    /^\/(coaches(?:\/)?$|coach\/(?!preview(?:\/|$))[^/]+\/?$|coaching\/apply\/[^/]+\/?$)/.test(
+      pathname,
+    );
+  const show =
+    (coachPage || (publicPage && (measurementId || pixelId || open))) &&
+    raw !== undefined &&
+    (!choice || open || (coachPage && choice.coachAnalytics === undefined));
+  const selectedAnalytics = analytics ?? choice?.analytics ?? false;
+  const selectedMarketing = marketing ?? choice?.marketing ?? false;
+  const selectedCoachAnalytics =
+    coachAnalytics ?? choice?.coachAnalytics ?? false;
   return (
     <>
       {pixelId && <MetaPixel />}
@@ -187,51 +205,95 @@ export default function CookieConsent({
               </select>
             </label>
           </div>
-          <p>{t.description}</p>
-          <div className="cookie-consent-categories">
-            {measurementId && (
-              <label>
-                <input
-                  type="checkbox"
-                  checked={analytics}
-                  onChange={(event) => setAnalytics(event.target.checked)}
-                />
-                {t.analytics}
-              </label>
-            )}
-            {pixelId && (
-              <label>
-                <input
-                  type="checkbox"
-                  checked={marketing}
-                  onChange={(event) => setMarketing(event.target.checked)}
-                />
-                {t.marketing}
-              </label>
-            )}
-          </div>
           <p>
-            <Link href={`/privacy-policy#meta-pixel-${language}`}>
+            {!measurementId && !pixelId
+              ? coachAnalyticsConsentDescription[language]
+              : t.description}
+          </p>
+          {pixelId && <p>{t.metaConsent}</p>}
+          {(open || customizing) && (
+            <div className="cookie-consent-categories">
+              {measurementId && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={selectedAnalytics}
+                    onChange={(event) => setAnalytics(event.target.checked)}
+                  />
+                  {t.analytics}
+                </label>
+              )}
+              {pixelId && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={selectedMarketing}
+                    onChange={(event) => setMarketing(event.target.checked)}
+                  />
+                  {t.marketing}
+                </label>
+              )}
+              {coachAnalyticsEnabled && (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={selectedCoachAnalytics}
+                    onChange={(event) =>
+                      setCoachAnalytics(event.target.checked)
+                    }
+                  />
+                  {coachAnalyticsConsentCopy[language]}
+                </label>
+              )}
+            </div>
+          )}
+          <p>
+            <Link
+              href={languagePath(
+                `/privacy-policy#meta-pixel-${language}`,
+                language,
+              )}
+            >
               {t.privacy}
             </Link>{" "}
-            · <Link href="/cookie-policy">{t.cookies}</Link>
+            ·{" "}
+            <Link href={languagePath("/cookie-policy", language)}>
+              {t.cookies}
+            </Link>
           </p>
           {error && <p role="alert">{t.error}</p>}
           <div className="analytics-consent-actions">
-            <button type="button" onClick={() => choose(false, false)}>
+            <button type="button" onClick={() => choose(false, false, false)}>
               {t.reject}
             </button>
-            <button type="button" onClick={() => choose(true, true)}>
+            <button type="button" onClick={() => choose(true, true, true)}>
               {t.accept}
             </button>
           </div>
-          <button
-            type="button"
-            className="cookie-consent-save"
-            onClick={() => choose(analytics, marketing)}
-          >
-            {t.save}
-          </button>
+          {open || customizing ? (
+            <button
+              type="button"
+              className="cookie-consent-save"
+              onClick={() =>
+                choose(
+                  selectedAnalytics,
+                  selectedMarketing,
+                  selectedCoachAnalytics,
+                )
+              }
+            >
+              {t.save}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="cookie-consent-save"
+              aria-expanded={false}
+              onClick={() => setCustomizing(true)}
+            >
+              {t.customize}
+            </button>
+          )}
         </section>
       )}
     </>

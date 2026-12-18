@@ -1,5 +1,6 @@
 import { safeReferrer } from "./analytics-config";
 import { publicPages } from "./seo";
+import { splitLocale } from "./i18n/routing";
 
 type AnalyticsWindow = Window & {
   dataLayer?: unknown[][];
@@ -41,7 +42,7 @@ export function trackPublicPage(id: string, path: string, location: string) {
   };
   const referrer = safeReferrer(document.referrer, window.location.origin);
   const title =
-    publicPages.find((page) => page.path === path)?.title ?? "Wings";
+    publicPages.find((page) => page.path === splitLocale(path).pathname)?.title ?? "Wings";
   if (!document.getElementById("wings-ga4")) {
     target.gtag("consent", "default", denied);
     target.gtag("consent", "update", {

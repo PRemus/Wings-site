@@ -88,7 +88,8 @@ const utilityPaths = [
       titles.add(data.title);
       assert.equal(
         new URL(data.canonical).href,
-        new URL(route, "https://www.wingsapp.fit/").href,
+        new URL(`/en${route === "/" ? "" : route}`, "https://www.wingsapp.fit/")
+          .href,
       );
       assert.equal(new URL(data.ogUrl).href, new URL(data.canonical).href);
       assert.equal(data.ogTitle, data.title);
@@ -134,12 +135,19 @@ const utilityPaths = [
         ].map((e) => e.textContent),
       xml,
     );
-    assert.deepEqual(
-      locations.sort(),
-      publicPaths
-        .map((route) => new URL(route, "https://www.wingsapp.fit/").href)
-        .sort(),
+    const expected = ["en", "ro", "it", "de", "fr", "es"].flatMap((language) =>
+      publicPaths.map(
+        (route) =>
+          `https://www.wingsapp.fit/${language}${route === "/" ? "" : route}`,
+      ),
     );
+    for (const url of expected) assert.ok(locations.includes(url), url);
+    for (const url of locations)
+      assert.ok(
+        expected.includes(url) ||
+          url.startsWith("https://www.wingsapp.fit/coach/") ||
+          url === "https://www.wingsapp.fit/coaches",
+      );
     const robots = await context.request.get(base + "/robots.txt");
     const rules = await robots.text();
     assert.equal(robots.status(), 200);
@@ -313,7 +321,7 @@ const utilityPaths = [
       await consentPage.waitForFunction(() => window.__gaStubLoaded === true);
       assert.equal(requests.length, 1);
       assert.equal((await views()).length, 1);
-      await consentPage.locator('footer a[href="/support"]').click();
+      await consentPage.locator('footer a[href$="/support"]').click();
       await consentPage.waitForURL("**/support");
       await consentPage.waitForFunction(
         () =>
@@ -322,7 +330,7 @@ const utilityPaths = [
       );
       assert.equal(requests.length, 1);
       await consentPage
-        .locator('footer a[href="/login?redirect=/trainer/billing"]')
+        .locator('footer a[href$="/login?redirect=/trainer/billing"]')
         .click();
       await consentPage.waitForURL("**/login?redirect=**");
       await consentPage.waitForFunction(

@@ -1,4 +1,5 @@
 import { publicPages, SITE_URL } from "./seo.ts";
+import { splitLocale } from "./i18n/routing.ts";
 
 export const CONSENT_KEY = "wings-analytics-consent-v1";
 export const CONSENT_CHANGED = "wings:analytics-consent-changed";
@@ -34,6 +35,7 @@ export function savedConsent(
 }
 
 export function analyticsPath(path: string) {
+  path = splitLocale(path).pathname;
   return (
     publicPages.some((page) => page.path === path) &&
     path !== "/waitlist" &&

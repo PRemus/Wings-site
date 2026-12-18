@@ -4,16 +4,21 @@ import { Suspense } from "react";
 import StructuredData from "@/components/seo/StructuredData";
 import CookieConsent from "@/components/analytics/CookieConsent";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics-config";
+import { coachAnalyticsEnabled } from "@/lib/coach-analytics";
 import { META_PIXEL_ID } from "@/lib/meta-config";
 import { organization } from "@/lib/structured-data";
 import { NOINDEX, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 import "./marketing.css";
 import "./analytics.css";
+import "./i18n.css";
+import LocaleProvider from "@/components/i18n/LocaleProvider";
+import UtilityLanguage from "@/components/i18n/UtilityLanguage";
+import { getDictionary, requestLanguage, requestPath } from "@/lib/i18n/server";
 
 const geist = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -71,39 +76,46 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await requestLanguage();
+  const path = await requestPath();
+  const dictionary = await getDictionary(locale, path);
+  const coachPreview = path.startsWith("/coach/preview");
   return (
-    <html lang="en" className={`${geist.variable} h-full`}>
+    <html lang={locale} className={`${geist.variable} h-full`}>
       <body className="min-h-full antialiased">
-        <StructuredData
-          data={{
-            "@context": "https://schema.org",
-            "@graph": [
-              organization,
-              {
-                "@type": "WebSite",
-                "@id": `${SITE_URL}/#website`,
-                name: "Wings",
-                url: `${SITE_URL}/`,
-                inLanguage: "en",
-                publisher: { "@id": organization["@id"] },
-              },
-            ],
-          }}
-        />
-        {children}
-        {(GA_MEASUREMENT_ID || META_PIXEL_ID) && (
-          <Suspense fallback={null}>
-            <CookieConsent
-              measurementId={GA_MEASUREMENT_ID}
-              pixelId={META_PIXEL_ID}
-            />
-          </Suspense>
-        )}
+        <LocaleProvider locale={locale} dictionary={dictionary}>
+          {!path.startsWith("/coach/") && !path.startsWith("/coaching/apply/") && <UtilityLanguage />}
+          <StructuredData
+            data={{
+              "@context": "https://schema.org",
+              "@graph": [
+                organization,
+                {
+                  "@type": "WebSite",
+                  "@id": `${SITE_URL}/#website`,
+                  name: "Wings",
+                  url: `${SITE_URL}/`,
+                  inLanguage: "en",
+                  publisher: { "@id": organization["@id"] },
+                },
+              ],
+            }}
+          />
+          {children}
+          {!coachPreview && (GA_MEASUREMENT_ID || META_PIXEL_ID || coachAnalyticsEnabled) && (
+            <Suspense fallback={null}>
+              <CookieConsent
+                measurementId={GA_MEASUREMENT_ID}
+                pixelId={META_PIXEL_ID}
+              />
+            </Suspense>
+          )}
+        </LocaleProvider>
       </body>
     </html>
   );
