@@ -63,7 +63,7 @@ try {
       await page.waitForLoadState("networkidle");
       assert.equal(new URL(page.url()).pathname, "/download");
       assert.equal(await page.locator('a[href="' + DOWNLOAD_IOS_URL + '"]').count(), 1);
-      assert.equal(await page.locator('img[src="/download/qr.png"]').isVisible(), true);
+      assert.equal(await page.locator('img[src^="/download/qr.png"]').isVisible(), true);
       assert.match(await page.locator("html").getAttribute("lang"), /^(en|ro|it|de|fr|es)$/);
       assert.deepEqual(stores, []);
     }
