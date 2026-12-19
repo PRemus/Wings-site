@@ -85,7 +85,8 @@ export default async function RootLayout({
 }>) {
   const locale = await requestLanguage();
   const path = await requestPath();
-  const dictionary = await getDictionary(locale, path);
+  const downloadPage = path === "/download";
+  const dictionary = downloadPage ? {} : await getDictionary(locale, path);
   const coachPreview = path.startsWith("/coach/preview");
   return (
     <html lang={locale} className={`${geist.variable} h-full`}>
@@ -116,7 +117,7 @@ export default async function RootLayout({
             }}
           />
           {children}
-          {!coachPreview && (GA_MEASUREMENT_ID || META_PIXEL_ID || coachAnalyticsEnabled) && (
+          {!downloadPage && !coachPreview && (GA_MEASUREMENT_ID || META_PIXEL_ID || coachAnalyticsEnabled) && (
             <Suspense fallback={null}>
               <CookieConsent
                 measurementId={GA_MEASUREMENT_ID}

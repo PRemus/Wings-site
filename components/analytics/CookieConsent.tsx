@@ -169,6 +169,7 @@ export default function CookieConsent({
   const selectedMarketing = marketing ?? choice?.marketing ?? false;
   const selectedCoachAnalytics =
     coachAnalytics ?? choice?.coachAnalytics ?? false;
+  if (pathname === "/download") return null;
   return (
     <>
       {pixelId && <MetaPixel />}
