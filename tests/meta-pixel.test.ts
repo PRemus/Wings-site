@@ -163,6 +163,11 @@ test("event parameters are runtime allowlisted, not just TypeScript-typed", () =
   assert.equal(prepareMeta(), false);
 });
 
+test("subscription attribution accepts the Pro price and rejects values above it", () => {
+  assert.deepEqual(sanitizeMetaParams({ plan: "pro", value: 45 }), { plan: "pro", value: 45 });
+  assert.deepEqual(sanitizeMetaParams({ value: 46 }), {});
+});
+
 test("checkout attribution requires an expiring local marker tied to Stripe", () => {
   assert.equal(
     checkoutSessionId("https://checkout.stripe.com/c/pay/cs_live_fixture#safe"),

@@ -64,7 +64,7 @@ Start free trial opens pricing; it is not misreported as a download or signup.
 A store click is intent, not proof of installation or mobile registration.
 No Purchase event is sent because the website does not have a verified invoice
 amount. Subscribe has value 0 for a trial and the published monthly reference
-price for an active subscription (10/20 EUR). The latter is not actual revenue:
+price for an active subscription (10/50 EUR). The latter is not actual revenue:
 promotions, taxes and invoice amounts are not inferred. Do not use it as payment
 ROAS. A future backend payment integration should use verified invoice data.
 

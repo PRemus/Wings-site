@@ -93,8 +93,9 @@ test("software data uses current offers and does not invent ratings or reviews",
   );
   assert.deepEqual(
     application.offers.map((offer) => offer.price),
-    [0, 10, 20],
+    [0, 9, 45],
   );
+  assert.match(application.offers[2].description, /Unlimited active clients and Supplements/);
   assert.equal("aggregateRating" in application, false);
   assert.equal("review" in application, false);
   assert.ok(faqs.every((faq) => faq.question && faq.answer));
@@ -112,7 +113,7 @@ test("AI discovery contains current public information and no account routes", (
     const text = llmsText(full);
     for (const page of publicPages)
       assert.ok(text.includes(canonicalUrl(page.path)));
-    assert.ok(text.includes("EUR 10") && text.includes("EUR 20"));
+    assert.ok(text.includes("EUR 9 ") && text.includes("EUR 45 "));
     for (const page of utilityPages)
       assert.equal(text.includes(`${SITE_URL}${page.path}`), false);
     assert.equal(text.includes("token_hash"), false);

@@ -36,7 +36,7 @@
   "Your free trial has started": [
     "app/billing/success/page.tsx"
   ],
-  "Wings Pro is active with no charge today. Your trial continues until its original end date, then renews at €20/month.": [
+  "Wings Pro is active with no charge today. Your trial continues until its original end date, then renews at €45/month.": [
     "app/billing/success/page.tsx"
   ],
   "Wings Pro is active. Stripe charged only the prorated difference for the rest of this billing cycle.": [
@@ -3384,7 +3384,7 @@
   "Managed through Stripe": [
     "components/PricingPageContent.tsx"
   ],
-  "Upgrade immediately with no charge today. Your current trial end date stays the same, then Wings Pro renews at €20/month.": [
+  "Upgrade immediately with no charge today. Your current trial end date stays the same, then Wings Pro renews at €45/month.": [
     "components/PricingPageContent.tsx"
   ],
   "Upgrade immediately. Stripe will charge only the prorated difference for the remainder of your billing cycle.": [
@@ -3399,7 +3399,7 @@
   "Secure billing is handled by Stripe. Wings never receives your card details.": [
     "components/PricingPageContent.tsx"
   ],
-  "EARLY BIRD PRICING": [
+  "TRAINER PLANS": [
     "components/PricingSection.tsx"
   ],
   "Serious coaching.": [
@@ -3408,7 +3408,7 @@
   "Simple pricing.": [
     "components/PricingSection.tsx"
   ],
-  "Start free with up to 2 active clients. Choose Starter or Pro when you need more room and AI-powered tools, at early bird prices.": [
+  "Start free with up to 2 active clients. Choose Starter for up to 5 or Pro for unlimited clients. Both paid plans include AI tools.": [
     "components/PricingSection.tsx"
   ],
   "14-day trial for new paid web subscriptions": [
@@ -3867,7 +3867,7 @@
   "Client photos and measurements": [
     "lib/plans.ts"
   ],
-  "Up to 30 active clients": [
+  "Unlimited active clients": [
     "lib/plans.ts"
   ],
   "More capacity for established trainers running a growing coaching business.": [
@@ -3876,8 +3876,10 @@
   "Everything in Starter": [
     "lib/plans.ts"
   ],
-  "Manage up to 30 active clients": [
-    "lib/plans.ts"
+  "Supplements": [
+    "lib/pricing-presentation.ts",
+    "lib/plans.ts",
+    "lib/structured-data.ts"
   ],
   "Organized coaching workflow": [
     "lib/plans.ts"
@@ -3927,7 +3929,7 @@
   "What's the difference between Starter and Pro?": [
     "lib/faqs.ts"
   ],
-  "Both plans include workout and nutrition planning, templates, progress tracking and communication. Starter supports up to 5 active clients; Pro supports up to 30.": [
+  "Both plans include workout and nutrition planning, templates, progress tracking and messaging. Starter supports up to 5 active clients. With Pro, you can coach unlimited clients and manage supplements for €45 a month.": [
     "lib/faqs.ts"
   ],
   "Can I import my existing workout programs with AI?": [
@@ -4107,7 +4109,7 @@
   "Personal Trainer Software Pricing & Plans | Wings": [
     "lib/seo.ts"
   ],
-  "Compare Wings Free, Starter and Pro: coach 2 clients free without AI, or get AI tools and capacity for 5 or 30 active clients with a paid trainer plan.": [
+  "Compare Wings plans. Coach 2 active clients for free or up to 5 with Starter. Pro includes unlimited active clients, AI tools and Supplements for €45 a month.": [
     "lib/seo.ts"
   ],
   "Get help with Wings accounts, subscriptions, payments, workouts, nutrition, progress tracking and technical issues.": [
@@ -4308,7 +4310,7 @@
   "Up to 5 active clients; monthly website early bird subscription.": [
     "lib/structured-data.ts"
   ],
-  "Up to 30 active clients; monthly website early bird subscription.": [
+  "Unlimited active clients and Supplements with a monthly web subscription.": [
     "lib/structured-data.ts"
   ],
   "Your goals. Your journey. Your coach.": [
@@ -4349,5 +4351,17 @@
   ],
   "Website language": [
     "ui-generated"
+  ],
+  "In the app": [
+    "components/PricingPageContent.tsx",
+    "components/PricingSection.tsx"
+  ],
+  "On the web": [
+    "components/PricingPageContent.tsx",
+    "components/PricingSection.tsx"
+  ],
+  "10% off on the web": [
+    "components/PricingPageContent.tsx",
+    "components/PricingSection.tsx"
   ]
 }

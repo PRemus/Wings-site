@@ -43,6 +43,7 @@ export const application = {
     "AI meal creation from photographs or text descriptions",
     "AI food photo nutrition estimates with review and adjustment",
     "Nutrition plans and calorie and macro targets",
+    "Supplements",
     "Client progress, measurements and check-ins",
     "Trainer-client and group messaging",
     "Coaching packages and payments",
@@ -64,7 +65,9 @@ export const application = {
       url: canonicalUrl("/pricing"),
       price: plan.price,
       priceCurrency: "EUR",
-      description: `${plan.limit}; monthly website early bird subscription.`,
+      description: plan.key === "pro"
+        ? "Unlimited active clients and Supplements with a monthly web subscription."
+        : `${plan.limit}; monthly website early bird subscription.`,
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: plan.price,

@@ -3,13 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight, Sparkles, Users } from "lucide-react";
 import RevealSection from "@/components/marketing/RevealSection";
 import { SectionHeading } from "@/components/marketing/MarketingUI";
-import { freeTrainerPlan, trainerPlans, type PlanKey } from "@/lib/plans";
+import { freeTrainerPlan, trainerPlans, WEB_DISCOUNT_PERCENT } from "@/lib/plans";
 import PricingFeatures from "@/components/marketing/PricingFeatures";
 import { aiAllowances } from "@/lib/ai-marketing";
-const comparisonPrices: Record<PlanKey, number> = {
-  starter: 20,
-  pro: 35,
-};
 export default function PricingSection() {
   return (
     <Localized>
@@ -17,7 +13,7 @@ export default function PricingSection() {
         <div className="marketing-container pricing-layout pricing-layout-three">
           <div className="pricing-intro">
             <SectionHeading
-              eyebrow="EARLY BIRD PRICING"
+              eyebrow="TRAINER PLANS"
               title={
                 <>
                   Serious coaching.
@@ -25,7 +21,7 @@ export default function PricingSection() {
                   Simple pricing.
                 </>
               }
-              description="Start free with up to 2 active clients. Choose Starter or Pro when you need more room and AI-powered tools, at early bird prices."
+              description="Start free with up to 2 active clients. Choose Starter for up to 5 or Pro for unlimited clients. Both paid plans include AI tools."
             />
             <p className="pricing-trial">
               <span />
@@ -74,15 +70,17 @@ export default function PricingSection() {
               >
                 <div className="price-card-top">
                   <h3>{plan.name}</h3>
-                  <span>Early bird price</span>
+                  <span>{plan.key === "starter" ? "Early bird price" : "Best for growth"}</span>
                 </div>
                 <p className="price-original">
-                  <span className="sr-only">Previously </span>
-                  <s>€{comparisonPrices[plan.key]}</s>
-                  <span className="sr-only"> per month.</span>
+                  <span className="sr-only">In the app </span>
+                  <s>€{plan.appPrice}</s>
+                  <span className="price-web-discount">
+                    {`${WEB_DISCOUNT_PERCENT}% off on the web`}
+                  </span>
                 </p>
                 <p className="price-amount">
-                  <span className="sr-only">Now </span>
+                  <span className="sr-only">On the web </span>
                   <strong>€{plan.price}</strong>
                   <span>/ month</span>
                 </p>

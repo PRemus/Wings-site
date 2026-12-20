@@ -17,6 +17,7 @@ import {
   LogOut,
   Users,
 } from "lucide-react";
+import { trainerPlans, type PlanKey } from "@/lib/plans";
 import { ManageSubscriptionButton } from "@/components/BillingActions";
 import { getWingsSupabase } from "@/lib/supabase-wings";
 import {
@@ -24,7 +25,8 @@ import {
   getAuthenticatedTrainer,
 } from "@/lib/trainer-auth";
 type SubscriptionRow = {
-  plan_key: "starter" | "pro" | null;
+  plan_key: PlanKey | null;
+  plan_source: string | null;
   status: string | null;
   trial_end: string | null;
   current_period_end: string | null;
@@ -35,10 +37,6 @@ type BillingState = {
   activeClientCount: number;
   hasBillingProfile: boolean;
 };
-const PLAN_LIMITS = {
-  starter: 5,
-  pro: 30,
-} as const;
 function formatDate(value: string | null, locale: string) {
   if (!value) return "Not available";
   return new Intl.DateTimeFormat(locale, {
@@ -52,10 +50,6 @@ function formatStatus(value: string | null) {
   return value
     .replaceAll("_", " ")
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
-function planName(value: SubscriptionRow["plan_key"]) {
-  if (!value) return "No plan";
-  return value === "starter" ? "Wings Starter" : "Wings Pro";
 }
 export default function TrainerBillingPage() {
   const { locale } = useLocale();
@@ -78,7 +72,7 @@ export default function TrainerBillingPage() {
           supabase
             .from("trainer_subscriptions")
             .select(
-              "plan_key,status,trial_end,current_period_end,cancel_at_period_end",
+              "plan_key,plan_source,status,trial_end,current_period_end,cancel_at_period_end",
             )
             .eq("trainer_id", trainer.user.id)
             .order("updated_at", {
@@ -130,9 +124,7 @@ export default function TrainerBillingPage() {
     router.refresh();
   }
   const subscription = state?.subscription ?? null;
-  const clientLimit = subscription?.plan_key
-    ? PLAN_LIMITS[subscription.plan_key]
-    : 0;
+  const plan = trainerPlans.find((candidate) => candidate.key === subscription?.plan_key);
   const status = subscription?.status ?? null;
   const healthyStatus = status === "active" || status === "trialing";
   const warningStatus = status === "past_due";
@@ -249,8 +241,11 @@ export default function TrainerBillingPage() {
                       Current plan
                     </p>
                     <h2 className="mt-2 text-3xl font-bold text-white">
-                      {planName(subscription?.plan_key ?? null)}
+                      {plan?.name ?? "No plan"}
                     </h2>
+                    {plan?.key === "pro" && subscription?.plan_source === "stripe" && (
+                      <p className="mt-2 text-slate-300">€{plan.price} <span>/ month</span></p>
+                    )}
                   </div>
                   <span
                     className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold ${healthyStatus ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-300" : warningStatus ? "border-amber-400/25 bg-amber-400/10 text-amber-300" : "border-slate-400/20 bg-white/[0.04] text-slate-300"}`}
@@ -294,16 +289,12 @@ export default function TrainerBillingPage() {
                   <BillingMetric
                     icon={<Users className="h-5 w-5" />}
                     label="Active clients"
-                    value={`${state.activeClientCount} / ${clientLimit}`}
+                    value={plan?.key === "starter" ? `${state.activeClientCount} / 5` : String(state.activeClientCount)}
                   />
                   <BillingMetric
                     icon={<CheckCircle2 className="h-5 w-5" />}
                     label="Plan limit"
-                    value={
-                      clientLimit > 0
-                        ? `${clientLimit} active clients`
-                        : "Choose a plan"
-                    }
+                    value={plan?.limit ?? "Choose a plan"}
                   />
                 </div>
               </section>

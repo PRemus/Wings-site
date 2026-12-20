@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, ExternalLink } from "lucide-react";
 import { ManageSubscriptionButton } from "@/components/BillingActions";
+import { PRO_MONTHLY_EUR } from "@/lib/plans";
 import BillingConversion from "@/components/analytics/BillingConversion";
 export async function generateMetadata() {
   return localizedPageMetadata("/billing/success");
@@ -53,7 +54,7 @@ export default async function BillingSuccessPage({
           </h1>
           <p className="mt-3 leading-7 text-slate-400">
             {isTrialUpgrade
-              ? "Wings Pro is active with no charge today. Your trial continues until its original end date, then renews at \u20ac20/month."
+              ? `Wings Pro is active with no charge today. Your trial continues until its original end date, then renews at €${PRO_MONTHLY_EUR}/month.`
               : isUpgrade
                 ? "Wings Pro is active. Stripe charged only the prorated difference for the rest of this billing cycle."
                 : "Your trainer subscription is ready. Open Wings to start managing your clients."}

@@ -36,9 +36,9 @@ the lack of a distinct client-experience narrative.
   simple workflow diagrams. No misleading play buttons, broken players, or
   visible coming-soon notices. Native MP4/WebM players activate only when real
   sources are configured.
-- Pricing: same EUR 10 / 5 clients and EUR 20 / 30 clients, same original-price
-  strikeouts, early-bird wording, trial rules and purchase route. AI allowances
-  are separate; the client app is free, not the trainer's coaching packages.
+- Starter retains its EUR 10 monthly early bird price for up to 5 active clients.
+  Pro costs EUR 50 per month with unlimited active clients and Supplements.
+  AI allowances, trial rules and the purchase route are unchanged.
 - Testimonials: reusable component returns nothing until real, publication-
   approved feedback is added to `lib/testimonials.ts`. No fake social proof.
 - SEO: homepage metadata, SoftwareApplication features, visible FAQ/FAQPage and

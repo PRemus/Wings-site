@@ -16,7 +16,7 @@ Marketing styles are in `app/marketing.css`. Shared navigation/footer retain
 existing product, billing, support, waitlist and legal URLs. Authentication,
 Supabase configuration, billing functions, subscriptions and payment handling
 are unchanged. Homepage pricing reads the existing `lib/plans.ts` (web Starter
-EUR 10 / 5 active clients, Pro EUR 20 / 30 active clients). Purchasing still uses
+EUR 10 / 5 active clients, Pro EUR 50 / unlimited active clients). Purchasing still uses
 the existing `/pricing` route, including its current-plan protections.
 
 The design uses real screenshots and the Wings mobile theme: navy `#0F172A`

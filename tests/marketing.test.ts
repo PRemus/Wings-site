@@ -9,7 +9,7 @@ import {
 } from "../lib/product-media.ts";
 import { screenshots } from "../lib/marketing.ts";
 import { aiAllowances } from "../lib/ai-marketing.ts";
-import { freeTrainerPlan, trainerPlans } from "../lib/plans.ts";
+import { freeTrainerPlan, PRO_MONTHLY_EUR, trainerPlans, WEB_DISCOUNT_PERCENT } from "../lib/plans.ts";
 import { pricingFeatures } from "../lib/pricing-presentation.ts";
 import { testimonials } from "../lib/testimonials.ts";
 import { faqs } from "../lib/faqs.ts";
@@ -49,12 +49,18 @@ test("demo choices are unique and cover all three AI workflows", () => {
 
 test("marketing retains real prices and separates the verified AI allowances", () => {
   assert.deepEqual(
-    trainerPlans.map((plan) => [plan.key, plan.price, plan.limit]),
+    trainerPlans.map((plan) => [plan.key, plan.appPrice, plan.price, plan.limit]),
     [
-      ["starter", 10, "Up to 5 active clients"],
-      ["pro", 20, "Up to 30 active clients"],
+      ["starter", 10, 9, "Up to 5 active clients"],
+      ["pro", 50, 45, "Unlimited active clients"],
     ],
   );
+  // The website (Stripe) price is exactly 10% below the store price.
+  assert.equal(WEB_DISCOUNT_PERCENT, 10);
+  assert.equal(PRO_MONTHLY_EUR, 45);
+  assert.ok(pricingFeatures("pro").some((f) => f.key === "supplements" && f.included));
+  assert.equal(pricingFeatures("starter").length, 6);
+  assert.match(llmsText(), /Wings Pro costs EUR 45 per month on the web for unlimited active clients/);
   assert.equal(aiAllowances.workoutImportsMonthly, 10);
   assert.deepEqual(aiAllowances.mealCreationsMonthly, { starter: 5, pro: 15 });
   assert.deepEqual(aiAllowances.workoutCreditPacks, [10, 30, 100]);

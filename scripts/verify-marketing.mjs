@@ -109,10 +109,15 @@ try {
         .first()
         .getByRole("link", { name: "Get Wings Free" })
         .getAttribute("href"),
-      "/#download",
+      "/en#download",
     );
-    for (const card of await pricingCards.all())
-      assert.equal(await card.locator(".plan-features li > svg").count(), 6);
+    for (const [index, card] of (await pricingCards.all()).entries())
+      assert.equal(await card.locator(".plan-features li > svg").count(), index === 2 ? 7 : 6);
+    const pro = pricingCards.last();
+    assert.equal(await pro.locator(".price-amount strong").innerText(), "€45");
+    assert.equal(await pro.locator(".price-capacity").innerText(), "Unlimited active clients");
+    assert.equal(await pro.locator(".plan-features li").filter({ hasText: "Supplements" }).count(), 1);
+    assert.equal(await pro.locator("s").count(), 0);
     const nextSection = await page
       .locator(".workflow-band .section-eyebrow")
       .boundingBox();
@@ -347,7 +352,7 @@ try {
       );
       if (state === "starter-trial")
         await billing
-          .getByText("Your current trial end date stays the same", {
+          .getByText("Wings Pro renews at €45/month", {
             exact: false,
           })
           .waitFor();

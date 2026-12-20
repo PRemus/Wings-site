@@ -1,3 +1,4 @@
+import { PRO_MONTHLY_EUR } from "./plans.ts";
 import { hasMarketingConsent } from "./cookie-consent.ts";
 import {
   META_PIXEL_ID,
@@ -99,7 +100,7 @@ export function sanitizeMetaParams(value: MetaParams): MetaParams {
     typeof value.value === "number" &&
     Number.isFinite(value.value) &&
     value.value >= 0 &&
-    value.value <= 20
+    value.value <= PRO_MONTHLY_EUR
   )
     result.value = value.value;
   if (value.currency === "EUR") result.currency = value.currency;

@@ -19,7 +19,7 @@ export const publicPages = [
     name: "Trainer pricing",
     title: "Personal Trainer Software Pricing & Plans | Wings",
     description:
-      "Compare Wings Free, Starter and Pro: coach 2 clients free without AI, or get AI tools and capacity for 5 or 30 active clients with a paid trainer plan.",
+      "Compare Wings plans. Coach 2 active clients for free or up to 5 with Starter. Pro includes unlimited active clients, AI tools and Supplements for €45 a month.",
   },
   {
     path: "/support",

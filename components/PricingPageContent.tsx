@@ -25,6 +25,7 @@ import {
 import {
   freeTrainerPlan,
   trainerPlans as plans,
+  WEB_DISCOUNT_PERCENT,
   type PlanKey,
 } from "@/lib/plans";
 import PricingFeatures from "@/components/marketing/PricingFeatures";
@@ -284,7 +285,15 @@ export default function PricingPageContent() {
                       </p>
                     </div>
 
-                    <div className="mt-8 flex items-end gap-2">
+                    <p className="mt-8 flex flex-wrap items-center gap-3 text-sm">
+                      <span className="sr-only">In the app </span>
+                      <s className="text-slate-500">&euro;{plan.appPrice}</s>
+                      <span className="rounded-full bg-emerald-400/15 px-3 py-1 font-semibold text-emerald-300">
+                        {`${WEB_DISCOUNT_PERCENT}% off on the web`}
+                      </span>
+                    </p>
+                    <div className="mt-3 flex items-end gap-2">
+                      <span className="sr-only">On the web </span>
                       <span className="text-5xl font-black text-white">
                         &euro;{plan.price}
                       </span>
@@ -314,7 +323,7 @@ export default function PricingPageContent() {
                       {isUpgrade && (
                         <p className="text-sm leading-6 text-emerald-100/80">
                           {subscriptionStatus === "trialing"
-                            ? "Upgrade immediately with no charge today. Your current trial end date stays the same, then Wings Pro renews at \u20ac20/month."
+                            ? `Upgrade immediately with no charge today. Your current trial end date stays the same, then Wings Pro renews at €${plan.price}/month.`
                             : "Upgrade immediately. Stripe will charge only the prorated difference for the remainder of your billing cycle."}
                         </p>
                       )}

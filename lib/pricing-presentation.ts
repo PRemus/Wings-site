@@ -6,6 +6,7 @@ type FeatureKey =
   | "templates"
   | "progress"
   | "communication"
+  | "supplements"
   | "aiWorkouts"
   | "aiMeals";
 export type PricingFeature = {
@@ -21,6 +22,9 @@ export function pricingFeatures(plan: PlanKey | "free"): PricingFeature[] {
     { key: "progress", label: "Progress & check-ins", included: true },
     { key: "communication", label: "Chat & coaching packages", included: true },
   ];
+  if (plan === "pro") {
+    features.push({ key: "supplements", label: "Supplements", included: true });
+  }
   return [
     ...features,
     {

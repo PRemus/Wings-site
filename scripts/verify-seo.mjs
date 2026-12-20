@@ -166,7 +166,7 @@ const utilityPaths = [
       assert.ok(
         text.includes("Wings") &&
           text.includes("EUR 10") &&
-          text.includes("EUR 20"),
+          text.includes("EUR 50"),
       );
       report.resources.push({ resource, status: response.status() });
     }

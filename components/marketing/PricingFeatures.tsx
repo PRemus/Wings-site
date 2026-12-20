@@ -6,6 +6,7 @@ import {
   FileInput,
   LibraryBig,
   MessagesSquare,
+  Pill,
   Sparkles,
 } from "lucide-react";
 import { pricingFeatures } from "@/lib/pricing-presentation";
@@ -15,6 +16,7 @@ const icons = {
   templates: LibraryBig,
   progress: ChartNoAxesCombined,
   communication: MessagesSquare,
+  supplements: Pill,
   aiWorkouts: FileInput,
   aiMeals: Sparkles,
 };

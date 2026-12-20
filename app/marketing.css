@@ -1115,6 +1115,17 @@
 .price-original s {
   text-decoration-thickness: 1.5px;
 }
+.price-web-discount {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--mk-teal) 16%, transparent);
+  color: var(--mk-teal);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
 .price-amount {
   display: flex;
   align-items: baseline;

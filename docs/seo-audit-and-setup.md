@@ -74,7 +74,7 @@ existing legal pages. Existing billing and mobile return URLs are preserved.
 
 - Root layout: Organization and WebSite, with stable IDs and real contact details.
 - Homepage: SoftwareApplication and WebPage, using real app-store URLs and existing
-  EUR 10 / EUR 20 website plan configuration. No invented ratings or reviews.
+  EUR 10 / EUR 50 website plan configuration. No invented ratings or reviews.
 - Other public pages: WebPage and a two-item BreadcrumbList, using the actual
   home-to-page navigation relationship. No meaningless one-item homepage breadcrumb.
 - FAQ: visible questions and FAQPage JSON-LD both read `lib/faqs.ts`.
