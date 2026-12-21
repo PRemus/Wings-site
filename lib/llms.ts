@@ -44,7 +44,7 @@ Operator: POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ (Romania).
 - New web trainer subscriptions offer a 14-day trial. Changing an existing subscription does not start a second trial.
 - App-store trial eligibility may differ. The live pricing page and checkout show the applicable offer; do not infer a lifetime discount or expiry date.
 - Website subscriptions use Stripe-hosted Checkout and Customer Portal. App-store subscriptions are managed with the store used to purchase them.
-- Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. Clients get 0, 5 and 10 monthly meal analyses respectively. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. Buy extra imports in the app. Purchased imports never expire.
+- Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. On Free, each client can try 1 meal photo analysis once. Starter and Pro include 5 and 10 monthly meal analyses per client respectively. Clients can buy extra credits. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. Buy extra imports in the app. Purchased imports never expire.
 
 ## Official pages
 ${publicPages.map((page) => `- [${page.name}](${canonicalUrl(page.path)}): ${page.description}`).join("\n")}

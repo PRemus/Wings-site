@@ -68,6 +68,8 @@ test("marketing retains real prices and separates the verified AI allowances", (
     item.question.startsWith("What AI usage"),
   )!.answer;
   for (const text of [
+    "each client can try 1 meal photo analysis once",
+    "Clients can buy extra credits",
     "30 on Pro",
     "5 on Starter",
     "15 on Pro",
@@ -85,12 +87,14 @@ test("Free is the zero-price app tier with two clients, monthly AI and no checko
     false,
   );
   const features = pricingFeatures("free");
-  assert.equal(features.filter((feature) => feature.included).length, 7);
-  assert.ok(
-    features
-      .filter((feature) => feature.key === "aiClient")
-      .every((feature) => !feature.included),
-  );
+  assert.equal(features.filter((feature) => feature.included).length, 8);
+  assert.deepEqual(features.find((feature) => feature.key === "aiClient"), {
+    key: "aiClient", included: true, label: "1 AI meal photo analysis per client, once",
+  });
+  for (const plan of ["starter","pro"] as const) {
+    assert.equal(pricingFeatures(plan).find((feature) => feature.key === "aiClient")?.label,
+      `AI meal analyses per client / month · ${plan === "pro" ? 10 : 5}`);
+  }
   for (const plan of ["starter", "pro"] as const)
     assert.ok(pricingFeatures(plan).every((feature) => feature.included));
   assert.ok(llmsText().includes("Monthly AI imports are included"));

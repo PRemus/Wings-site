@@ -41,8 +41,10 @@ export function pricingFeatures(plan: PlanKey | "free"): PricingFeature[] {
     },
     {
       key: "aiClient",
-      label: `AI meal analyses per client / month · ${plan === "pro" ? 10 : plan === "starter" ? 5 : 0}`,
-      included: plan !== "free",
+      label: plan === "free"
+        ? "1 AI meal photo analysis per client, once"
+        : `AI meal analyses per client / month · ${plan === "pro" ? 10 : 5}`,
+      included: true,
     },
     {
       key: "aiMeals",
