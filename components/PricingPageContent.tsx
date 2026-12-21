@@ -339,7 +339,7 @@ export default function PricingPageContent() {
 
             <div className="mt-10 flex flex-col items-center gap-3 text-center">
               <p className="max-w-2xl text-sm leading-7 text-slate-400">
-                Monthly allowances reset on the first day of each UTC month. Unused imports do not roll over. Buy extra workout or nutrition plan imports in the mobile app. Purchased imports never expire.
+                Monthly allowances reset on the first day of each UTC month. Unused imports do not roll over. You can buy extra workout imports in the mobile app. Nutrition import packs are not yet available. Purchased imports never expire.
               </p>
               {!hasSubscription && (
                 <p className="text-sm text-slate-400">

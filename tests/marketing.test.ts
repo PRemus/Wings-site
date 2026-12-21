@@ -74,6 +74,7 @@ test("marketing retains real prices and separates the verified AI allowances", (
     "5 on Starter",
     "15 on Pro",
     "do not roll over",
+    "Nutrition import packs are not yet available",
     "never expire",
   ])
     assert.ok(answer.includes(text));
