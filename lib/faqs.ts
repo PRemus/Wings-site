@@ -1,4 +1,3 @@
-import { aiAllowances } from "./ai-marketing.ts";
 
 export const faqs = [
   {
@@ -19,7 +18,7 @@ export const faqs = [
   {
     question: "Can trainers use Wings for free?",
     answer:
-      "Yes. Wings Free lets trainers coach up to 2 active clients in the Wings app for EUR 0. Core coaching features are included, but AI features are not. Choose Starter or Pro when you need more active clients and access to AI tools.",
+      "Yes. Wings Free lets trainers coach up to 2 active clients in the Wings app for EUR 0. Monthly AI imports are included.",
   },
   {
     question: "What's the difference between Starter and Pro?",
@@ -43,7 +42,7 @@ export const faqs = [
   },
   {
     question: "What AI usage is included? Can I get more?",
-    answer: `Eligible trainers receive ${aiAllowances.workoutImportsMonthly} workout imports each UTC calendar month on Starter and Pro. Trainer AI meal creation has a separate monthly allowance: ${aiAllowances.mealCreationsMonthly.starter} on Starter and ${aiAllowances.mealCreationsMonthly.pro} on Pro. Unused monthly workout imports do not roll over. Check the app for additional workout import packs, subject to store availability; purchased workout imports do not expire. See the app for your current balance and applicable purchase prices. These are separate allowances, not unlimited AI usage.`,
+    answer: "Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. Clients get 0, 5 and 10 monthly meal analyses respectively. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. Buy extra imports in the app. Purchased imports never expire.",
   },
   {
     question: "Can I reuse my workout and nutrition plans?",

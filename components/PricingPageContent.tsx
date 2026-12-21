@@ -16,6 +16,7 @@ import {
   CheckoutButton,
   ManageSubscriptionButton,
 } from "@/components/BillingActions";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import Footer from "@/components/Footer";
 import { getWingsSupabase } from "@/lib/supabase-wings";
 import {
@@ -29,27 +30,35 @@ import {
   type PlanKey,
 } from "@/lib/plans";
 import PricingFeatures from "@/components/marketing/PricingFeatures";
-type SubscriptionRow = {
-  plan_key: PlanKey | null;
-  status: string | null;
+type TrainerAccess = {
+  trainer_id: string;
+  plan_key: PlanKey | "free";
+  status: string;
+  active_client_count: number;
 };
-const TERMINAL_SUBSCRIPTION_STATUSES = new Set([
-  "canceled",
-  "incomplete_expired",
-]);
 function PlanButton({
+  access,
   planKey,
   featured,
   currentPlan,
   loadingPlan,
   blocked,
 }: {
+  access: TrainerAccess | null;
   planKey: PlanKey;
   featured: boolean;
   currentPlan: PlanKey | null;
   loadingPlan: boolean;
   blocked: boolean;
 }) {
+  const { locale } = useLocale();
+  if (planKey === "starter" && access?.plan_key === "free" && access.active_client_count > 5) {
+    return <p role="status" className="mt-auto text-sm leading-6 text-amber-100">
+      {locale === "ro"
+        ? `Starter permite cel mult 5 clienți activi. Ai ${access.active_client_count}. Alege Pro sau arhivează clienți din Abonament în aplicație. Starter devine disponibil când rămân cel mult 5 activi.`
+        : `Starter allows up to 5 active clients. You have ${access.active_client_count}. Choose Pro or archive clients under Subscription in the app. Starter becomes available when you have 5 or fewer.`}
+    </p>;
+  }
   if (loadingPlan) {
     return (
       <Localized>
@@ -123,10 +132,9 @@ function PlanButton({
   );
 }
 export default function PricingPageContent() {
-  const [currentPlan, setCurrentPlan] = useState<PlanKey | null>(null);
-  const [subscriptionStatus, setSubscriptionStatus] = useState<string | null>(
-    null,
-  );
+  const [access, setAccess] = useState<TrainerAccess | null>(null);
+  const currentPlan = access && access.plan_key !== "free" ? access.plan_key : null;
+  const subscriptionStatus = access?.status;
   const [loadingPlan, setLoadingPlan] = useState(true);
   const [accountError, setAccountError] = useState("");
   useEffect(() => {
@@ -135,27 +143,12 @@ export default function PricingPageContent() {
       try {
         const trainer = await getAuthenticatedTrainer();
         if (!trainer) return;
-        const { data, error } = await getWingsSupabase()
-          .from("trainer_subscriptions")
-          .select("plan_key,status")
-          .eq("trainer_id", trainer.user.id)
-          .order("updated_at", {
-            ascending: false,
-          })
-          .limit(1)
-          .maybeSingle();
-        if (error) throw error;
-        const subscription = data as SubscriptionRow | null;
-        const plan =
-          subscription?.plan_key &&
-          subscription.status &&
-          !TERMINAL_SUBSCRIPTION_STATUSES.has(subscription.status)
-            ? subscription.plan_key
-            : null;
-        if (active) {
-          setCurrentPlan(plan);
-          setSubscriptionStatus(plan ? (subscription?.status ?? null) : null);
+        const { data, error } = await getWingsSupabase().rpc("get_my_trainer_subscription_access");
+        const current = data?.[0] as TrainerAccess | undefined;
+        if (error || current?.trainer_id !== trainer.user.id || !Number.isSafeInteger(current.active_client_count)) {
+          throw new Error("We could not load your current subscription.");
         }
+        if (active) setAccess(current);
       } catch (caught) {
         if (!active) return;
         setAccountError(
@@ -168,8 +161,10 @@ export default function PricingPageContent() {
       }
     }
     void loadCurrentPlan();
+    window.addEventListener("focus", loadCurrentPlan);
     return () => {
       active = false;
+      window.removeEventListener("focus", loadCurrentPlan);
     };
   }, []);
   const hasSubscription = currentPlan !== null;
@@ -207,7 +202,7 @@ export default function PricingPageContent() {
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
                 {hasSubscription
                   ? "Compare your current trainer plan and manage your next stage of growth."
-                  : "Start free in the Wings app with up to 2 active clients and no AI features. Starter and Pro add more capacity and AI tools, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate."}
+                  : "Start free in the Wings app with up to 2 active clients and monthly AI imports. Starter and Pro include higher allowances, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate."}
               </p>
             </div>
 
@@ -330,6 +325,7 @@ export default function PricingPageContent() {
                     </div>
 
                     <PlanButton
+                      access={access}
                       planKey={plan.key}
                       featured={plan.featured}
                       currentPlan={currentPlan}
@@ -343,10 +339,7 @@ export default function PricingPageContent() {
 
             <div className="mt-10 flex flex-col items-center gap-3 text-center">
               <p className="max-w-2xl text-sm leading-7 text-slate-400">
-                AI allowances are separate and reset monthly. Unused monthly
-                workout imports do not roll over. Check the app for additional
-                workout import packs and current store prices; purchased workout
-                imports do not expire.
+                Monthly allowances reset on the first day of each UTC month. Unused imports do not roll over. Buy extra workout or nutrition plan imports in the mobile app. Purchased imports never expire.
               </p>
               {!hasSubscription && (
                 <p className="text-sm text-slate-400">

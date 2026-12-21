@@ -3355,9 +3355,7 @@
   "Compare your current trainer plan and manage your next stage of growth.": [
     "components/PricingPageContent.tsx"
   ],
-  "Start free in the Wings app with up to 2 active clients and no AI features. Starter and Pro add more capacity and AI tools, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate.": [
-    "components/PricingPageContent.tsx"
-  ],
+  "Start free in the Wings app with up to 2 active clients and monthly AI imports. Starter and Pro include higher allowances, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate.": ["components/PricingPageContent.tsx"],
   "/ month": [
     "components/PricingPageContent.tsx",
     "components/PricingSection.tsx"
@@ -3390,9 +3388,7 @@
   "Upgrade immediately. Stripe will charge only the prorated difference for the remainder of your billing cycle.": [
     "components/PricingPageContent.tsx"
   ],
-  "AI allowances are separate and reset monthly. Unused monthly workout imports do not roll over. Check the app for additional workout import packs and current store prices; purchased workout imports do not expire.": [
-    "components/PricingPageContent.tsx"
-  ],
+  "Monthly allowances reset on the first day of each UTC month. Unused imports do not roll over. Buy extra workout or nutrition plan imports in the mobile app. Purchased imports never expire.": ["components/PricingPageContent.tsx"],
   "Have a promo code? Enter it securely in Stripe Checkout.": [
     "components/PricingPageContent.tsx"
   ],
@@ -3423,9 +3419,7 @@
   "Free in the Wings app": [
     "components/PricingSection.tsx"
   ],
-  "No paid subscription needed. AI features are not included.": [
-    "components/PricingSection.tsx"
-  ],
+  "No paid subscription needed. Monthly AI imports are included.": ["components/PricingSection.tsx"],
   "Early bird price": [
     "components/PricingSection.tsx"
   ],
@@ -3452,12 +3446,8 @@
     "components/PricingSection.tsx",
     "ui-generated"
   ],
-  "Need more workout imports? Check the app for available packs of": [
-    "components/PricingSection.tsx"
-  ],
-  "imports and current store prices. Purchased workout imports do not expire; unused monthly imports do not roll over. Meal creation has its own allowance.": [
-    "components/PricingSection.tsx"
-  ],
+  "Need more workout or nutrition plan imports? Check the app for available packs of": ["components/PricingSection.tsx"],
+  "imports and current store prices. Purchased imports never expire. Unused monthly imports do not roll over. Meal creation has its own allowance.": ["components/PricingSection.tsx"],
   "Web pricing in EUR. App Store and Google Play pricing and trial eligibility may vary. Manage an existing subscription with the provider you purchased from. Current AI balances and purchase prices are shown in the app.": [
     "components/PricingSection.tsx"
   ],
@@ -3846,9 +3836,7 @@
   "Up to 2 active clients": [
     "lib/plans.ts"
   ],
-  "Start coaching in the Wings app with up to 2 active clients, completely free. AI features are not included.": [
-    "lib/plans.ts"
-  ],
+  "Start coaching in the Wings app with up to 2 active clients, completely free. Monthly AI imports are included.": ["lib/plans.ts"],
   "Up to 5 active clients": [
     "lib/plans.ts"
   ],
@@ -3896,12 +3884,13 @@
   "Chat & coaching packages": [
     "lib/pricing-presentation.ts"
   ],
-  "AI workout imports not included": [
-    "lib/pricing-presentation.ts"
-  ],
-  "AI meal creation not included": [
-    "lib/pricing-presentation.ts"
-  ],
+  "AI nutrition plan imports / month · 1": ["lib/pricing-presentation.ts"],
+  "AI nutrition plan imports / month · 5": ["lib/pricing-presentation.ts"],
+  "AI nutrition plan imports / month · 30": ["lib/pricing-presentation.ts"],
+  "1 trainer meal photo / month": ["lib/pricing-presentation.ts"],
+  "AI meal analyses per client / month · 0": ["lib/pricing-presentation.ts"],
+  "AI meal analyses per client / month · 5": ["lib/pricing-presentation.ts"],
+  "AI meal analyses per client / month · 10": ["lib/pricing-presentation.ts"],
   "Who is Wings built for?": [
     "lib/faqs.ts"
   ],
@@ -3923,9 +3912,7 @@
   "Can trainers use Wings for free?": [
     "lib/faqs.ts"
   ],
-  "Yes. Wings Free lets trainers coach up to 2 active clients in the Wings app for EUR 0. Core coaching features are included, but AI features are not. Choose Starter or Pro when you need more active clients and access to AI tools.": [
-    "lib/faqs.ts"
-  ],
+  "Yes. Wings Free lets trainers coach up to 2 active clients in the Wings app for EUR 0. Monthly AI imports are included.": ["lib/faqs.ts"],
   "What's the difference between Starter and Pro?": [
     "lib/faqs.ts"
   ],
@@ -4292,21 +4279,17 @@
   "Your request could not be delivered. Please try again or contact Wings support.": [
     "lib/deletion-request.ts"
   ],
-  "Eligible trainers receive 10 workout imports each UTC calendar month on Starter and Pro. Trainer AI meal creation has a separate monthly allowance: 5 on Starter and 15 on Pro. Unused monthly workout imports do not roll over. Check the app for additional workout import packs, subject to store availability; purchased workout imports do not expire. See the app for your current balance and applicable purchase prices. These are separate allowances, not unlimited AI usage.": [
-    "lib/faqs.ts"
-  ],
-  "10 AI workout imports / month": [
-    "lib/pricing-presentation.ts"
-  ],
+  "Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. Clients get 0, 5 and 10 monthly meal analyses respectively. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. Buy extra imports in the app. Purchased imports never expire.": ["lib/faqs.ts"],
+  "AI workout imports / month · 1": ["lib/pricing-presentation.ts"],
+  "AI workout imports / month · 5": ["lib/pricing-presentation.ts"],
+  "AI workout imports / month · 30": ["lib/pricing-presentation.ts"],
   "5 AI meal creations / month": [
     "lib/pricing-presentation.ts"
   ],
   "15 AI meal creations / month": [
     "lib/pricing-presentation.ts"
   ],
-  "Up to 2 active clients; free in the Wings app. AI features are not included.": [
-    "lib/structured-data.ts"
-  ],
+  "Up to 2 active clients; free in the Wings app. Monthly AI imports are included.": ["lib/structured-data.ts"],
   "Up to 5 active clients; monthly website early bird subscription.": [
     "lib/structured-data.ts"
   ],

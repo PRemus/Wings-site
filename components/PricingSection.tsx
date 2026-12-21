@@ -52,7 +52,7 @@ export default function PricingSection() {
               </p>
               <p className="price-capacity">{freeTrainerPlan.limit}</p>
               <p className="price-trial-note">
-                No paid subscription needed. AI features are not included.
+                No paid subscription needed. Monthly AI imports are included.
               </p>
               <PricingFeatures plan="free" />
               <Link
@@ -103,10 +103,10 @@ export default function PricingSection() {
             <p className="pricing-ai-note">
               <Sparkles size={17} aria-hidden="true" />
               <span>
-                Need more workout imports? Check the app for available packs of{" "}
+                Need more workout or nutrition plan imports? Check the app for available packs of{" "}
                 {aiAllowances.workoutCreditPacks.join(" / ")} imports and
-                current store prices. Purchased workout imports do not expire;
-                unused monthly imports do not roll over. Meal creation has its
+                current store prices. Purchased imports never expire.
+                Unused monthly imports do not roll over. Meal creation has its
                 own allowance.
               </span>
             </p>

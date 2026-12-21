@@ -59,25 +59,25 @@ test("marketing retains real prices and separates the verified AI allowances", (
   assert.equal(WEB_DISCOUNT_PERCENT, 10);
   assert.equal(PRO_MONTHLY_EUR, 45);
   assert.ok(pricingFeatures("pro").some((f) => f.key === "supplements" && f.included));
-  assert.equal(pricingFeatures("starter").length, 6);
+  assert.equal(pricingFeatures("starter").length, 8);
   assert.match(llmsText(), /Wings Pro costs EUR 45 per month on the web for unlimited active clients/);
-  assert.equal(aiAllowances.workoutImportsMonthly, 10);
+  assert.deepEqual(aiAllowances.planImportsMonthly, { free: 1, starter: 5, pro: 30 });
   assert.deepEqual(aiAllowances.mealCreationsMonthly, { starter: 5, pro: 15 });
   assert.deepEqual(aiAllowances.workoutCreditPacks, [10, 30, 100]);
   const answer = faqs.find((item) =>
     item.question.startsWith("What AI usage"),
   )!.answer;
   for (const text of [
-    "10 workout",
+    "30 on Pro",
     "5 on Starter",
     "15 on Pro",
     "do not roll over",
-    "not unlimited",
+    "never expire",
   ])
     assert.ok(answer.includes(text));
 });
 
-test("Free is the zero-price app tier with two clients, no AI and no checkout plan", () => {
+test("Free is the zero-price app tier with two clients, monthly AI and no checkout plan", () => {
   assert.equal(freeTrainerPlan.price, 0);
   assert.equal(freeTrainerPlan.clientLimit, 2);
   assert.equal(
@@ -85,15 +85,15 @@ test("Free is the zero-price app tier with two clients, no AI and no checkout pl
     false,
   );
   const features = pricingFeatures("free");
-  assert.equal(features.filter((feature) => feature.included).length, 4);
+  assert.equal(features.filter((feature) => feature.included).length, 7);
   assert.ok(
     features
-      .filter((feature) => feature.key.startsWith("ai"))
+      .filter((feature) => feature.key === "aiClient")
       .every((feature) => !feature.included),
   );
   for (const plan of ["starter", "pro"] as const)
     assert.ok(pricingFeatures(plan).every((feature) => feature.included));
-  assert.ok(llmsText().includes("AI features are not available on Free"));
+  assert.ok(llmsText().includes("Monthly AI imports are included"));
 });
 
 test("AI nutrition caveats and capabilities are consistent with discovery data", () => {

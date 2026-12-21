@@ -1,5 +1,4 @@
 import { appLinks } from "./marketing.ts";
-import { aiAllowances } from "./ai-marketing.ts";
 import {
   freeTrainerPlan,
   PRO_APP_MONTHLY_EUR,
@@ -38,14 +37,14 @@ Operator: POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ (Romania).
 - Localization: trainers can write plans in their preferred language; Wings translates them into each client's selected language.
 
 ## Pricing
-- ${freeTrainerPlan.name}: EUR ${freeTrainerPlan.price} in the Wings app for up to ${freeTrainerPlan.clientLimit} active clients. Core coaching features are included; AI features are not available on Free. Download the app to get started; Free is not a Stripe checkout plan.
+- ${freeTrainerPlan.name}: EUR ${freeTrainerPlan.price} in the Wings app for up to ${freeTrainerPlan.clientLimit} active clients. Monthly AI imports are included. Download the app to get started; Free is not a Stripe checkout plan.
 - Wings Starter costs EUR ${trainerPlans[0].price} per month on the web for up to 5 active clients.
 - Wings Pro costs EUR ${PRO_MONTHLY_EUR} per month on the web for unlimited active clients. It includes Supplements.
 - Website prices are ${WEB_DISCOUNT_PERCENT}% lower than the App Store and Google Play prices (EUR ${STARTER_APP_MONTHLY_EUR} Starter, EUR ${PRO_APP_MONTHLY_EUR} Pro).
 - New web trainer subscriptions offer a 14-day trial. Changing an existing subscription does not start a second trial.
 - App-store trial eligibility may differ. The live pricing page and checkout show the applicable offer; do not infer a lifetime discount or expiry date.
 - Website subscriptions use Stripe-hosted Checkout and Customer Portal. App-store subscriptions are managed with the store used to purchase them.
-- Eligible trainers receive ${aiAllowances.workoutImportsMonthly} workout imports per UTC calendar month. Trainer AI meal creation has a separate monthly allowance of ${aiAllowances.mealCreationsMonthly.starter} on Starter and ${aiAllowances.mealCreationsMonthly.pro} on Pro. Purchased workout imports do not expire; unused monthly workout imports do not roll over. Additional in-app import packs are subject to store availability and current store pricing. AI usage is not unlimited.
+- Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. Clients get 0, 5 and 10 monthly meal analyses respectively. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. Buy extra imports in the app. Purchased imports never expire.
 
 ## Official pages
 ${publicPages.map((page) => `- [${page.name}](${canonicalUrl(page.path)}): ${page.description}`).join("\n")}

@@ -57,7 +57,7 @@ export const application = {
       url: canonicalUrl("/#download"),
       price: freeTrainerPlan.price,
       priceCurrency: "EUR",
-      description: `${freeTrainerPlan.limit}; free in the Wings app. AI features are not included.`,
+      description: `${freeTrainerPlan.limit}; free in the Wings app. Monthly AI imports are included.`,
     },
     ...trainerPlans.map((plan) => ({
       "@type": "Offer",

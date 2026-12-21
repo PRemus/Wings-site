@@ -8,6 +8,8 @@ type FeatureKey =
   | "communication"
   | "supplements"
   | "aiWorkouts"
+  | "aiNutrition"
+  | "aiClient"
   | "aiMeals";
 export type PricingFeature = {
   key: FeatureKey;
@@ -29,19 +31,26 @@ export function pricingFeatures(plan: PlanKey | "free"): PricingFeature[] {
     ...features,
     {
       key: "aiWorkouts",
-      label:
-        plan === "free"
-          ? "AI workout imports not included"
-          : `${aiAllowances.workoutImportsMonthly} AI workout imports / month`,
+      label: `AI workout imports / month · ${aiAllowances.planImportsMonthly[plan]}`,
+      included: true,
+    },
+    {
+      key: "aiNutrition",
+      label: `AI nutrition plan imports / month · ${aiAllowances.planImportsMonthly[plan]}`,
+      included: true,
+    },
+    {
+      key: "aiClient",
+      label: `AI meal analyses per client / month · ${plan === "pro" ? 10 : plan === "starter" ? 5 : 0}`,
       included: plan !== "free",
     },
     {
       key: "aiMeals",
       label:
         plan === "free"
-          ? "AI meal creation not included"
+          ? "1 trainer meal photo / month"
           : `${aiAllowances.mealCreationsMonthly[plan]} AI meal creations / month`,
-      included: plan !== "free",
+      included: true,
     },
   ];
 }

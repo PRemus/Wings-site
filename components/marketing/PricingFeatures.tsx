@@ -18,6 +18,8 @@ const icons = {
   communication: MessagesSquare,
   supplements: Pill,
   aiWorkouts: FileInput,
+  aiNutrition: FileInput,
+  aiClient: Sparkles,
   aiMeals: Sparkles,
 };
 export default function PricingFeatures({

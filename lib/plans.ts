@@ -18,7 +18,7 @@ export const freeTrainerPlan = {
   clientLimit: 2,
   limit: "Up to 2 active clients",
   description:
-    "Start coaching in the Wings app with up to 2 active clients, completely free. AI features are not included.",
+    "Start coaching in the Wings app with up to 2 active clients, completely free. Monthly AI imports are included.",
 } as const;
 
 export type TrainerPlan = {
