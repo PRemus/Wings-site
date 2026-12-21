@@ -1,5 +1,6 @@
 import Localized from "@/components/i18n/Localized";
 import {
+  BicepsFlexed,
   ChartNoAxesCombined,
   CircleMinus,
   Dumbbell,
@@ -17,6 +18,7 @@ const icons = {
   progress: ChartNoAxesCombined,
   communication: MessagesSquare,
   supplements: Pill,
+  athleteMode: BicepsFlexed,
   aiWorkouts: FileInput,
   aiNutrition: FileInput,
   aiClient: Sparkles,

@@ -7,6 +7,7 @@ type FeatureKey =
   | "progress"
   | "communication"
   | "supplements"
+  | "athleteMode"
   | "aiWorkouts"
   | "aiNutrition"
   | "aiClient"
@@ -23,9 +24,10 @@ export function pricingFeatures(plan: PlanKey | "free"): PricingFeature[] {
     { key: "templates", label: "Reusable templates", included: true },
     { key: "progress", label: "Progress & check-ins", included: true },
     { key: "communication", label: "Chat & coaching packages", included: true },
+    { key: "supplements", label: "Supplements", included: true },
   ];
-  if (plan === "pro") {
-    features.push({ key: "supplements", label: "Supplements", included: true });
+  if (plan !== "free") {
+    features.push({ key: "athleteMode", label: "Athlete Mode (iOS and Android)", included: true });
   }
   return [
     ...features,

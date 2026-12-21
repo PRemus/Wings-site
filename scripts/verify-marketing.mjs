@@ -102,7 +102,7 @@ try {
     );
     assert.equal(
       await pricingCards.first().locator(".plan-feature-unavailable").count(),
-      2,
+      0,
     );
     assert.equal(
       await pricingCards
@@ -111,12 +111,15 @@ try {
         .getAttribute("href"),
       "/en#download",
     );
-    for (const [index, card] of (await pricingCards.all()).entries())
-      assert.equal(await card.locator(".plan-features li > svg").count(), index === 2 ? 7 : 6);
+    for (const [index, card] of (await pricingCards.all()).entries()) {
+      const features = card.locator(".plan-features li");
+      assert.equal(await features.locator("svg").count(), await features.count());
+      assert.equal(await features.filter({ hasText: "Supplements" }).count(), 1);
+      assert.equal(await features.filter({ hasText: "Athlete Mode" }).count(), index === 0 ? 0 : 1);
+    }
     const pro = pricingCards.last();
     assert.equal(await pro.locator(".price-amount strong").innerText(), "€45");
     assert.equal(await pro.locator(".price-capacity").innerText(), "Unlimited active clients");
-    assert.equal(await pro.locator(".plan-features li").filter({ hasText: "Supplements" }).count(), 1);
     assert.equal(await pro.locator("s").count(), 0);
     const nextSection = await page
       .locator(".workflow-band .section-eyebrow")

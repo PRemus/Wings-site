@@ -3864,6 +3864,8 @@
   "Everything in Starter": [
     "lib/plans.ts"
   ],
+  "Athlete Mode (iOS and Android)": ["lib/pricing-presentation.ts", "lib/plans.ts", "lib/structured-data.ts"],
+  "Included:": ["components/marketing/PricingFeatures.tsx"],
   "Supplements": [
     "lib/pricing-presentation.ts",
     "lib/plans.ts",
@@ -3916,7 +3918,7 @@
   "What's the difference between Starter and Pro?": [
     "lib/faqs.ts"
   ],
-  "Both plans include workout and nutrition planning, templates, progress tracking and messaging. Starter supports up to 5 active clients. With Pro, you can coach unlimited clients and manage supplements for €45 a month.": [
+  "Starter supports up to 5 active clients. Pro supports unlimited clients. Both include training and nutrition plans, templates, progress tracking and messaging. Use Athlete Mode on iOS or Android for your own workouts and nutrition without using a client slot. You can plan supplements on every plan, including Free.": [
     "lib/faqs.ts"
   ],
   "Can I import my existing workout programs with AI?": [
@@ -4096,7 +4098,7 @@
   "Personal Trainer Software Pricing & Plans | Wings": [
     "lib/seo.ts"
   ],
-  "Compare Wings plans. Coach 2 active clients for free or up to 5 with Starter. Pro includes unlimited active clients, AI tools and Supplements for €45 a month.": [
+  "Compare Wings plans. All include supplements. Starter and Pro include Athlete Mode on iOS and Android. Coach up to 5 active clients on Starter or unlimited clients on Pro.": [
     "lib/seo.ts"
   ],
   "Get help with Wings accounts, subscriptions, payments, workouts, nutrition, progress tracking and technical issues.": [
@@ -4289,11 +4291,11 @@
   "15 AI meal creations / month": [
     "lib/pricing-presentation.ts"
   ],
-  "Up to 2 active clients; free in the Wings app. Monthly AI imports are included.": ["lib/structured-data.ts"],
-  "Up to 5 active clients; monthly website early bird subscription.": [
+  "Up to 2 active clients, supplements and monthly AI imports at no cost.": ["lib/structured-data.ts"],
+  "Up to 5 active clients, supplements and Athlete Mode on iOS and Android.": [
     "lib/structured-data.ts"
   ],
-  "Unlimited active clients and Supplements with a monthly web subscription.": [
+  "Unlimited active clients, supplements and Athlete Mode on iOS and Android.": [
     "lib/structured-data.ts"
   ],
   "Your goals. Your journey. Your coach.": [

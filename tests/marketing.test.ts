@@ -58,8 +58,6 @@ test("marketing retains real prices and separates the verified AI allowances", (
   // The website (Stripe) price is exactly 10% below the store price.
   assert.equal(WEB_DISCOUNT_PERCENT, 10);
   assert.equal(PRO_MONTHLY_EUR, 45);
-  assert.ok(pricingFeatures("pro").some((f) => f.key === "supplements" && f.included));
-  assert.equal(pricingFeatures("starter").length, 8);
   assert.match(llmsText(), /Wings Pro costs EUR 45 per month on the web for unlimited active clients/);
   assert.deepEqual(aiAllowances.planImportsMonthly, { free: 1, starter: 5, pro: 30 });
   assert.deepEqual(aiAllowances.mealCreationsMonthly, { starter: 5, pro: 15 });
@@ -80,6 +78,19 @@ test("marketing retains real prices and separates the verified AI allowances", (
     assert.ok(answer.includes(text));
 });
 
+test("all plans include supplements and only Starter and Pro include mobile Athlete Mode", () => {
+  for (const plan of ["free", "starter", "pro"] as const) {
+    const features = pricingFeatures(plan);
+    const included = features.filter((feature) => feature.included).map((feature) => feature.key);
+    assert.equal(included.filter((key) => key === "supplements").length, 1);
+    assert.equal(included.filter((key) => key === "athleteMode").length, plan === "free" ? 0 : 1);
+    const offer = application.offers.find((item) => item.name === (plan === "free"
+      ? freeTrainerPlan.name : trainerPlans.find((p) => p.key === plan)!.name))!;
+    assert.match(offer.description, /supplements/i);
+    assert.equal(offer.description.includes("Athlete Mode"), plan !== "free");
+  }
+});
+
 test("Free is the zero-price app tier with two clients, monthly AI and no checkout plan", () => {
   assert.equal(freeTrainerPlan.price, 0);
   assert.equal(freeTrainerPlan.clientLimit, 2);
@@ -88,7 +99,7 @@ test("Free is the zero-price app tier with two clients, monthly AI and no checko
     false,
   );
   const features = pricingFeatures("free");
-  assert.equal(features.filter((feature) => feature.included).length, 8);
+  assert.ok(features.every((feature) => feature.included));
   assert.deepEqual(features.find((feature) => feature.key === "aiClient"), {
     key: "aiClient", included: true, label: "1 AI meal photo analysis per client, once",
   });

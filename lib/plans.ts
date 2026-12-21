@@ -48,6 +48,8 @@ export const trainerPlans: TrainerPlan[] = [
       "Progress tracking and check-ins",
       "Trainer-client messaging",
       "Client photos and measurements",
+      "Supplements",
+      "Athlete Mode (iOS and Android)",
     ],
     featured: false,
   },
@@ -62,6 +64,7 @@ export const trainerPlans: TrainerPlan[] = [
     features: [
       "Everything in Starter",
       "Supplements",
+      "Athlete Mode (iOS and Android)",
       "Organized coaching workflow",
       "Built for higher client volume",
     ],

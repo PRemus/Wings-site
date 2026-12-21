@@ -19,7 +19,7 @@ export const publicPages = [
     name: "Trainer pricing",
     title: "Personal Trainer Software Pricing & Plans | Wings",
     description:
-      "Compare Wings plans. Coach 2 active clients for free or up to 5 with Starter. Pro includes unlimited active clients, AI tools and Supplements for €45 a month.",
+      "Compare Wings plans. All include supplements. Starter and Pro include Athlete Mode on iOS and Android. Coach up to 5 active clients on Starter or unlimited clients on Pro.",
   },
   {
     path: "/support",

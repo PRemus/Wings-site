@@ -95,7 +95,7 @@ test("software data uses current offers and does not invent ratings or reviews",
     application.offers.map((offer) => offer.price),
     [0, 9, 45],
   );
-  assert.match(application.offers[2].description, /Unlimited active clients and Supplements/);
+  assert.match(application.offers[2].description, /Unlimited active clients, supplements and Athlete Mode on iOS and Android/);
   assert.equal("aggregateRating" in application, false);
   assert.equal("review" in application, false);
   assert.ok(faqs.every((faq) => faq.question && faq.answer));

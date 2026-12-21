@@ -23,7 +23,7 @@ export const faqs = [
   {
     question: "What's the difference between Starter and Pro?",
     answer:
-      "Both plans include workout and nutrition planning, templates, progress tracking and messaging. Starter supports up to 5 active clients. With Pro, you can coach unlimited clients and manage supplements for €45 a month.",
+      "Starter supports up to 5 active clients. Pro supports unlimited clients. Both include training and nutrition plans, templates, progress tracking and messaging. Use Athlete Mode on iOS or Android for your own workouts and nutrition without using a client slot. You can plan supplements on every plan, including Free.",
   },
   {
     question: "Can I import my existing workout programs with AI?",

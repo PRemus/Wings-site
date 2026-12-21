@@ -44,6 +44,7 @@ export const application = {
     "AI food photo nutrition estimates with review and adjustment",
     "Nutrition plans and calorie and macro targets",
     "Supplements",
+    "Athlete Mode (iOS and Android)",
     "Client progress, measurements and check-ins",
     "Trainer-client and group messaging",
     "Coaching packages and payments",
@@ -57,7 +58,7 @@ export const application = {
       url: canonicalUrl("/#download"),
       price: freeTrainerPlan.price,
       priceCurrency: "EUR",
-      description: `${freeTrainerPlan.limit}; free in the Wings app. Monthly AI imports are included.`,
+      description: "Up to 2 active clients, supplements and monthly AI imports at no cost.",
     },
     ...trainerPlans.map((plan) => ({
       "@type": "Offer",
@@ -66,8 +67,8 @@ export const application = {
       price: plan.price,
       priceCurrency: "EUR",
       description: plan.key === "pro"
-        ? "Unlimited active clients and Supplements with a monthly web subscription."
-        : `${plan.limit}; monthly website early bird subscription.`,
+        ? "Unlimited active clients, supplements and Athlete Mode on iOS and Android."
+        : "Up to 5 active clients, supplements and Athlete Mode on iOS and Android.",
       priceSpecification: {
         "@type": "UnitPriceSpecification",
         price: plan.price,
