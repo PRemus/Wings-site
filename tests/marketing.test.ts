@@ -78,6 +78,19 @@ test("marketing retains real prices and separates the verified AI allowances", (
     assert.ok(answer.includes(text));
 });
 
+test("Pegas is listed once on every trainer plan and the FAQ explains the daily allowance", () => {
+  for (const plan of ["free", "starter", "pro"] as const) {
+    const rows = pricingFeatures(plan).filter((feature) => feature.key === "pegas");
+    assert.equal(rows.length, 1);
+    assert.ok(rows[0].included && application.featureList.includes(rows[0].label));
+    assert.match(rows[0].label, /Pegas.*AI guide/);
+  }
+  const answer = faqs.find((entry) => entry.question.includes("Pegas"))!.answer;
+  assert.match(answer, /Free, Starter and Pro/);
+  assert.match(answer, /30 AI-generated answers per day/);
+  assert.ok(llmsText().includes(answer));
+});
+
 test("all plans include supplements and only Starter and Pro include mobile Athlete Mode", () => {
   for (const plan of ["free", "starter", "pro"] as const) {
     const features = pricingFeatures(plan);

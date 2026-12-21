@@ -49,6 +49,7 @@ export const trainerPlans: TrainerPlan[] = [
       "Trainer-client messaging",
       "Client photos and measurements",
       "Supplements",
+      "Pegas · AI guide for trainers",
       "Athlete Mode (iOS and Android)",
     ],
     featured: false,
@@ -64,6 +65,7 @@ export const trainerPlans: TrainerPlan[] = [
     features: [
       "Everything in Starter",
       "Supplements",
+      "Pegas · AI guide for trainers",
       "Athlete Mode (iOS and Android)",
       "Organized coaching workflow",
       "Built for higher client volume",

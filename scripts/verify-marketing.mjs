@@ -115,6 +115,7 @@ try {
       const features = card.locator(".plan-features li");
       assert.equal(await features.locator("svg").count(), await features.count());
       assert.equal(await features.filter({ hasText: "Supplements" }).count(), 1);
+      assert.equal(await features.filter({ hasText: "Pegas" }).count(), 1);
       assert.equal(await features.filter({ hasText: "Athlete Mode" }).count(), index === 0 ? 0 : 1);
     }
     const pro = pricingCards.last();

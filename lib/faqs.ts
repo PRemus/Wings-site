@@ -26,6 +26,11 @@ export const faqs = [
       "Starter supports up to 5 active clients. Pro supports unlimited clients. Both include training and nutrition plans, templates, progress tracking and messaging. Use Athlete Mode on iOS or Android for your own workouts and nutrition without using a client slot. You can plan supplements on every plan, including Free.",
   },
   {
+    question: "What is Pegas and which plans include it?",
+    answer:
+      "Pegas is the Wings AI guide, free for trainers on Free, Starter and Pro. Open Messages → Pegas and ask how to create a plan or track a client’s progress. You get up to 30 AI-generated answers per day. FAQs and help articles shown directly don’t count toward this limit.",
+  },
+  {
     question: "Can I import my existing workout programs with AI?",
     answer:
       "Yes. Import a PDF or paste a program as text. Wings AI extracts exercises and workout structure into an editable plan. Review and customize the result before assigning it to a client.",

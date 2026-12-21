@@ -40,6 +40,7 @@ Operator: POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ (Romania).
 - ${freeTrainerPlan.name}: EUR ${freeTrainerPlan.price} in the Wings app for up to ${freeTrainerPlan.clientLimit} active clients. Monthly AI imports are included. Download the app to get started; Free is not a Stripe checkout plan.
 - Wings Starter costs EUR ${trainerPlans[0].price} per month on the web for up to 5 active clients.
 - Wings Pro costs EUR ${PRO_MONTHLY_EUR} per month on the web for unlimited active clients.
+- Pegas is the Wings AI guide, free for trainers on Free, Starter and Pro. Open Messages → Pegas and ask how to create a plan or track a client’s progress. You get up to 30 AI-generated answers per day. FAQs and help articles shown directly don’t count toward this limit.
 - Free, Starter and Pro include supplement planning. Starter and Pro also include Athlete Mode on iOS and Android. Trainers can plan their own workouts and nutrition without using a client slot.
 - Website prices are ${WEB_DISCOUNT_PERCENT}% lower than the App Store and Google Play prices (EUR ${STARTER_APP_MONTHLY_EUR} Starter, EUR ${PRO_APP_MONTHLY_EUR} Pro).
 - New web trainer subscriptions offer a 14-day trial. Changing an existing subscription does not start a second trial.

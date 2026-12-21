@@ -44,6 +44,7 @@ export const application = {
     "AI food photo nutrition estimates with review and adjustment",
     "Nutrition plans and calorie and macro targets",
     "Supplements",
+    "Pegas · AI guide for trainers",
     "Athlete Mode (iOS and Android)",
     "Client progress, measurements and check-ins",
     "Trainer-client and group messaging",
