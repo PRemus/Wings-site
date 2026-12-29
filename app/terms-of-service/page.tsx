@@ -668,7 +668,7 @@ const sections: LegalSection[] = [
       },
       {
         type: "paragraph",
-        text: "New Starter and Pro subscriptions on this website and in the App Store are billed immediately, without a trial. Check the first payment date shown by Google Play before confirming a purchase there.",
+        text: "New Wings Athlete, Starter and Pro subscriptions have no free trial. The first payment is due when you confirm your purchase.",
       },
       {
         type: "paragraph",

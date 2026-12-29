@@ -4371,7 +4371,7 @@
   "Free includes 2 active clients and monthly AI imports in the Wings app. Starter and Pro have higher limits and are billed when you subscribe. Clients use the app for free. Coaching packages are sold separately.": [
     "components/PricingPageContent.tsx"
   ],
-  "Yes. Trainers can use Free with up to 2 active clients indefinitely. Independent athletes get 7 days of Wings Athlete without a card or automatic charge. On this website, Starter and Pro subscriptions are billed immediately.": [
+  "Yes. Trainers can use Free with up to 2 active clients indefinitely. Independent athletes get 7 days of Wings Athlete without a card or automatic charge. New Wings Athlete, Starter and Pro subscriptions are billed immediately.": [
     "lib/faqs.ts"
   ],
   "No subscription yet. Choose a plan to continue.": [
@@ -4393,7 +4393,7 @@
   "Independent athletes get 7 days of free access when they first activate their account. No card is required and access ends without an automatic charge.": [
     "app/terms-of-service/page.tsx"
   ],
-  "New Starter and Pro subscriptions on this website and in the App Store are billed immediately, without a trial. Check the first payment date shown by Google Play before confirming a purchase there.": [
+  "New Wings Athlete, Starter and Pro subscriptions have no free trial. The first payment is due when you confirm your purchase.": [
     "app/terms-of-service/page.tsx"
   ],
   "If you already started a trial, its original end date and renewal terms still apply. Cancel before it ends to avoid the first payment.": [

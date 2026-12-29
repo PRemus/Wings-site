@@ -62,7 +62,7 @@ export const faqs = [
   {
     question: "Can I try Wings before paying?",
     answer:
-      "Yes. Trainers can use Free with up to 2 active clients indefinitely. Independent athletes get 7 days of Wings Athlete without a card or automatic charge. On this website, Starter and Pro subscriptions are billed immediately.",
+      "Yes. Trainers can use Free with up to 2 active clients indefinitely. Independent athletes get 7 days of Wings Athlete without a card or automatic charge. New Wings Athlete, Starter and Pro subscriptions are billed immediately.",
   },
   {
     question: "Which languages does Wings support?",

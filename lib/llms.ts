@@ -43,8 +43,8 @@ Operator: POENAR REMUS PERSOANĂ FIZICĂ AUTORIZATĂ (Romania).
 - Pegas is the Wings AI guide, free for trainers on Free, Starter and Pro. Open Messages → Pegas and ask how to create a plan or track a client’s progress. You get up to 30 AI-generated answers per day. FAQs and help articles shown directly don’t count toward this limit.
 - Free, Starter and Pro include supplement planning. Starter and Pro also include Athlete Mode on iOS and Android. Trainers can plan their own workouts and nutrition without using a client slot.
 - Website prices are ${WEB_DISCOUNT_PERCENT}% lower than the App Store and Google Play prices (EUR ${STARTER_APP_MONTHLY_EUR} Starter, EUR ${PRO_APP_MONTHLY_EUR} Pro).
-- New Starter and Pro subscriptions are billed immediately on the web and in the App Store. Check Google Play for the first payment date there. Existing trials keep their original end date.
-- Independent athletes get 7 days of access to Wings Athlete at first activation without a card or automatic charge.
+- New Starter and Pro subscriptions are billed immediately on the web, in the App Store and on Google Play. Existing trials keep their original end date.
+- Independent athletes get 7 days of access to Wings Athlete at first activation without a card or automatic charge. A paid Wings Athlete subscription starts billing immediately and has no separate trial.
 - Website subscriptions use Stripe-hosted Checkout and Customer Portal. App-store subscriptions are managed with the store used to purchase them.
 - Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. On Free, each client can try 1 meal photo analysis once. Starter and Pro include 5 and 10 monthly meal analyses per client respectively. Clients can buy extra credits. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. You can buy extra workout imports in the mobile app. Nutrition import packs are not yet available. Purchased imports never expire.
 
