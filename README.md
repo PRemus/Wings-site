@@ -170,7 +170,7 @@ wings-app/
 │   ├── AppPreviewSection.tsx ← Replaceable mobile screenshots
 │   ├── PricingSection.tsx  ← Homepage plan comparison
 │   ├── FAQ.tsx             ← Trainer FAQ
-│   ├── FinalCTA.tsx        ← Free-trial conversion section
+│   ├── FinalCTA.tsx        ← Plan selection section
 │   ├── WaitlistProgress.tsx ← Waitlist counter
 │   ├── marketing/          ← Shared headings, reveals, media slots
 │   └── Footer.tsx          ← Product, support, legal, socials

@@ -33,9 +33,6 @@
   "Upgrade complete": [
     "app/billing/success/page.tsx"
   ],
-  "Your free trial has started": [
-    "app/billing/success/page.tsx"
-  ],
   "Wings Pro is active with no charge today. Your trial continues until its original end date, then renews at €45/month.": [
     "app/billing/success/page.tsx"
   ],
@@ -1942,21 +1939,6 @@
   "We reserve the right to modify, add, or discontinue subscription features at any time.": [
     "app/terms-of-service/page.tsx"
   ],
-  "Free Trial": [
-    "app/terms-of-service/page.tsx"
-  ],
-  "Where offered, Wings may provide a free trial period for eligible trainer accounts. On iOS, any introductory free trial is subject to Apple's eligibility rules and may only be available to eligible users.": [
-    "app/terms-of-service/page.tsx"
-  ],
-  "Unless otherwise stated, the current free trial period is 14 days.": [
-    "app/terms-of-service/page.tsx"
-  ],
-  "At the end of the trial period, continued access to premium features requires an active paid subscription. Where an introductory trial applies, the subscription converts to the normal paid renewal price after the trial unless canceled before the trial ends.": [
-    "app/terms-of-service/page.tsx"
-  ],
-  "We reserve the right to determine eligibility for free trials and to withdraw or modify trial offers at any time.": [
-    "app/terms-of-service/page.tsx"
-  ],
   "Automatic Renewal": [
     "app/terms-of-service/page.tsx"
   ],
@@ -2689,9 +2671,6 @@
   "Trading Name: Wings": [
     "app/terms-of-service/page.tsx"
   ],
-  "Last updated: August 11, 2026": [
-    "app/terms-of-service/page.tsx"
-  ],
   "Terms of Service table of contents": [
     "app/terms-of-service/page.tsx"
   ],
@@ -2731,9 +2710,6 @@
   "Billing and subscription": [
     "app/trainer/billing/page.tsx"
   ],
-  "Review your Wings plan, trial and billing period, then manage the subscription securely through Stripe.": [
-    "app/trainer/billing/page.tsx"
-  ],
   "Loading billing details...": [
     "app/trainer/billing/page.tsx"
   ],
@@ -2762,10 +2738,6 @@
   ],
   "Plan limit": [
     "app/trainer/billing/page.tsx"
-  ],
-  "No subscription yet. Choose a plan to start your 14-day free trial.": [
-    "app/trainer/billing/page.tsx",
-    "components/BillingActions.tsx"
   ],
   "Change plan": [
     "app/trainer/billing/page.tsx"
@@ -2953,13 +2925,6 @@
   ],
   "Send verification link": [
     "components/AccountDeletionForm.tsx"
-  ],
-  "Start free trial": [
-    "components/BillingActions.tsx",
-    "components/FinalCTA.tsx",
-    "components/Hero.tsx",
-    "components/Navbar.tsx",
-    "components/PricingPageContent.tsx"
   ],
   "Opening checkout...": [
     "components/BillingActions.tsx"
@@ -3161,9 +3126,6 @@
   "Your clients. Your methods. A smarter way to bring it all together.": [
     "components/FinalCTA.tsx"
   ],
-  "Start your 14-day web trial and find your flow.": [
-    "components/FinalCTA.tsx"
-  ],
   "iOS · Android · Apple Watch companion": [
     "components/FinalCTA.tsx"
   ],
@@ -3237,9 +3199,6 @@
     "components/Hero.tsx"
   ],
   "See Wings in action": [
-    "components/Hero.tsx"
-  ],
-  "14-day trial for new web subscriptions": [
     "components/Hero.tsx"
   ],
   "Free client app": [
@@ -3355,7 +3314,6 @@
   "Compare your current trainer plan and manage your next stage of growth.": [
     "components/PricingPageContent.tsx"
   ],
-  "Start free in the Wings app with up to 2 active clients and monthly AI imports. Starter and Pro include higher allowances, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate.": ["components/PricingPageContent.tsx"],
   "/ month": [
     "components/PricingPageContent.tsx",
     "components/PricingSection.tsx"
@@ -3368,9 +3326,6 @@
     "components/PricingSection.tsx"
   ],
   "Best for growth": [
-    "components/PricingPageContent.tsx"
-  ],
-  "14-day free trial": [
     "components/PricingPageContent.tsx"
   ],
   "Your current subscription": [
@@ -3388,7 +3343,9 @@
   "Upgrade immediately. Stripe will charge only the prorated difference for the remainder of your billing cycle.": [
     "components/PricingPageContent.tsx"
   ],
-  "Monthly allowances reset on the first day of each UTC month. Unused imports do not roll over. You can buy extra workout imports in the mobile app. Nutrition import packs are not yet available. Purchased imports never expire.": ["components/PricingPageContent.tsx"],
+  "Monthly allowances reset on the first day of each UTC month. Unused imports do not roll over. You can buy extra workout imports in the mobile app. Nutrition import packs are not yet available. Purchased imports never expire.": [
+    "components/PricingPageContent.tsx"
+  ],
   "Have a promo code? Enter it securely in Stripe Checkout.": [
     "components/PricingPageContent.tsx"
   ],
@@ -3407,9 +3364,6 @@
   "Start free with up to 2 active clients. Choose Starter for up to 5 or Pro for unlimited clients. Both paid plans include AI tools.": [
     "components/PricingSection.tsx"
   ],
-  "14-day trial for new paid web subscriptions": [
-    "components/PricingSection.tsx"
-  ],
   "Your clients use Wings free.": [
     "components/PricingSection.tsx"
   ],
@@ -3419,7 +3373,9 @@
   "Free in the Wings app": [
     "components/PricingSection.tsx"
   ],
-  "No paid subscription needed. Monthly AI imports are included.": ["components/PricingSection.tsx"],
+  "No paid subscription needed. Monthly AI imports are included.": [
+    "components/PricingSection.tsx"
+  ],
   "Early bird price": [
     "components/PricingSection.tsx"
   ],
@@ -3430,9 +3386,6 @@
     "components/PricingSection.tsx"
   ],
   "Now": [
-    "components/PricingSection.tsx"
-  ],
-  "14-day free trial for eligible new web subscriptions": [
     "components/PricingSection.tsx"
   ],
   "Choose": [
@@ -3446,9 +3399,10 @@
     "components/PricingSection.tsx",
     "ui-generated"
   ],
-  "Need more workout or nutrition plan imports? Check the app for available packs of": ["components/PricingSection.tsx"],
-  "imports and current store prices. Purchased imports never expire. Unused monthly imports do not roll over. Meal creation has its own allowance.": ["components/PricingSection.tsx"],
-  "Web pricing in EUR. App Store and Google Play pricing and trial eligibility may vary. Manage an existing subscription with the provider you purchased from. Current AI balances and purchase prices are shown in the app.": [
+  "Need more workout or nutrition plan imports? Check the app for available packs of": [
+    "components/PricingSection.tsx"
+  ],
+  "imports and current store prices. Purchased imports never expire. Unused monthly imports do not roll over. Meal creation has its own allowance.": [
     "components/PricingSection.tsx"
   ],
   "ONE APP. YOUR ENTIRE WORKFLOW.": [
@@ -3836,7 +3790,9 @@
   "Up to 2 active clients": [
     "lib/plans.ts"
   ],
-  "Start coaching in the Wings app with up to 2 active clients, completely free. Monthly AI imports are included.": ["lib/plans.ts"],
+  "Start coaching in the Wings app with up to 2 active clients, completely free. Monthly AI imports are included.": [
+    "lib/plans.ts"
+  ],
   "Up to 5 active clients": [
     "lib/plans.ts"
   ],
@@ -3864,11 +3820,25 @@
   "Everything in Starter": [
     "lib/plans.ts"
   ],
-  "Athlete Mode (iOS and Android)": ["lib/pricing-presentation.ts", "lib/plans.ts", "lib/structured-data.ts"],
-  "Included:": ["components/marketing/PricingFeatures.tsx"],
-  "Pegas · AI guide for trainers": ["lib/pricing-presentation.ts", "lib/plans.ts", "lib/structured-data.ts"],
-  "What is Pegas and which plans include it?": ["lib/faqs.ts"],
-  "Pegas is the Wings AI guide, free for trainers on Free, Starter and Pro. Open Messages → Pegas and ask how to create a plan or track a client’s progress. You get up to 30 AI-generated answers per day. FAQs and help articles shown directly don’t count toward this limit.": ["lib/faqs.ts"],
+  "Athlete Mode (iOS and Android)": [
+    "lib/pricing-presentation.ts",
+    "lib/plans.ts",
+    "lib/structured-data.ts"
+  ],
+  "Included:": [
+    "components/marketing/PricingFeatures.tsx"
+  ],
+  "Pegas · AI guide for trainers": [
+    "lib/pricing-presentation.ts",
+    "lib/plans.ts",
+    "lib/structured-data.ts"
+  ],
+  "What is Pegas and which plans include it?": [
+    "lib/faqs.ts"
+  ],
+  "Pegas is the Wings AI guide, free for trainers on Free, Starter and Pro. Open Messages → Pegas and ask how to create a plan or track a client’s progress. You get up to 30 AI-generated answers per day. FAQs and help articles shown directly don’t count toward this limit.": [
+    "lib/faqs.ts"
+  ],
   "Supplements": [
     "lib/pricing-presentation.ts",
     "lib/plans.ts",
@@ -3889,13 +3859,27 @@
   "Chat & coaching packages": [
     "lib/pricing-presentation.ts"
   ],
-  "AI nutrition plan imports / month · 1": ["lib/pricing-presentation.ts"],
-  "AI nutrition plan imports / month · 5": ["lib/pricing-presentation.ts"],
-  "AI nutrition plan imports / month · 30": ["lib/pricing-presentation.ts"],
-  "1 trainer meal photo / month": ["lib/pricing-presentation.ts"],
-  "1 AI meal photo analysis per client, once": ["lib/pricing-presentation.ts"],
-  "AI meal analyses per client / month · 5": ["lib/pricing-presentation.ts"],
-  "AI meal analyses per client / month · 10": ["lib/pricing-presentation.ts"],
+  "AI nutrition plan imports / month · 1": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI nutrition plan imports / month · 5": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI nutrition plan imports / month · 30": [
+    "lib/pricing-presentation.ts"
+  ],
+  "1 trainer meal photo / month": [
+    "lib/pricing-presentation.ts"
+  ],
+  "1 AI meal photo analysis per client, once": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI meal analyses per client / month · 5": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI meal analyses per client / month · 10": [
+    "lib/pricing-presentation.ts"
+  ],
   "Who is Wings built for?": [
     "lib/faqs.ts"
   ],
@@ -3917,7 +3901,9 @@
   "Can trainers use Wings for free?": [
     "lib/faqs.ts"
   ],
-  "Yes. Wings Free lets trainers coach up to 2 active clients in the Wings app for EUR 0. Monthly AI imports are included.": ["lib/faqs.ts"],
+  "Yes. Wings Free lets trainers coach up to 2 active clients in the Wings app for EUR 0. Monthly AI imports are included.": [
+    "lib/faqs.ts"
+  ],
   "What's the difference between Starter and Pro?": [
     "lib/faqs.ts"
   ],
@@ -3958,9 +3944,6 @@
     "lib/faqs.ts"
   ],
   "Can I try Wings before paying?": [
-    "lib/faqs.ts"
-  ],
-  "New trainer web subscriptions include a 14-day trial. Trial eligibility on iOS and Android is shown by the app store before purchase. Changing an existing plan does not start a second trial.": [
     "lib/faqs.ts"
   ],
   "Which languages does Wings support?": [
@@ -4284,17 +4267,27 @@
   "Your request could not be delivered. Please try again or contact Wings support.": [
     "lib/deletion-request.ts"
   ],
-  "Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. On Free, each client can try 1 meal photo analysis once. Starter and Pro include 5 and 10 monthly meal analyses per client respectively. Clients can buy extra credits. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. You can buy extra workout imports in the mobile app. Nutrition import packs are not yet available. Purchased imports never expire.": ["lib/faqs.ts"],
-  "AI workout imports / month · 1": ["lib/pricing-presentation.ts"],
-  "AI workout imports / month · 5": ["lib/pricing-presentation.ts"],
-  "AI workout imports / month · 30": ["lib/pricing-presentation.ts"],
+  "Monthly AI plan imports are separate for workouts and nutrition. Each includes 1 on Free, 5 on Starter and 30 on Pro. On Free, each client can try 1 meal photo analysis once. Starter and Pro include 5 and 10 monthly meal analyses per client respectively. Clients can buy extra credits. Trainers on Free can try 1 meal photo monthly. Meal creation includes 5 on Starter and 15 on Pro. Allowances reset monthly in UTC and do not roll over. You can buy extra workout imports in the mobile app. Nutrition import packs are not yet available. Purchased imports never expire.": [
+    "lib/faqs.ts"
+  ],
+  "AI workout imports / month · 1": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI workout imports / month · 5": [
+    "lib/pricing-presentation.ts"
+  ],
+  "AI workout imports / month · 30": [
+    "lib/pricing-presentation.ts"
+  ],
   "5 AI meal creations / month": [
     "lib/pricing-presentation.ts"
   ],
   "15 AI meal creations / month": [
     "lib/pricing-presentation.ts"
   ],
-  "Up to 2 active clients, supplements and monthly AI imports at no cost.": ["lib/structured-data.ts"],
+  "Up to 2 active clients, supplements and monthly AI imports at no cost.": [
+    "lib/structured-data.ts"
+  ],
   "Up to 5 active clients, supplements and Athlete Mode on iOS and Android.": [
     "lib/structured-data.ts"
   ],
@@ -4351,5 +4344,66 @@
   "10% off on the web": [
     "components/PricingPageContent.tsx",
     "components/PricingSection.tsx"
+  ],
+  "View plans": [
+    "components/FinalCTA.tsx",
+    "components/Hero.tsx",
+    "components/Navbar.tsx"
+  ],
+  "2 active clients free": [
+    "components/Hero.tsx"
+  ],
+  "Coach up to 2 active clients for free in the app.": [
+    "components/FinalCTA.tsx"
+  ],
+  "Free has no time limit": [
+    "components/PricingSection.tsx"
+  ],
+  "First payment at checkout, then monthly.": [
+    "components/PricingSection.tsx"
+  ],
+  "Billed immediately, then monthly": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Web prices are in EUR. Store prices may vary. Manage your subscription where you bought it. Check the app for AI balances and prices.": [
+    "components/PricingSection.tsx"
+  ],
+  "Free includes 2 active clients and monthly AI imports in the Wings app. Starter and Pro have higher limits and are billed when you subscribe. Clients use the app for free. Coaching packages are sold separately.": [
+    "components/PricingPageContent.tsx"
+  ],
+  "Yes. Trainers can use Free with up to 2 active clients indefinitely. Independent athletes get 7 days of Wings Athlete without a card or automatic charge. On this website, Starter and Pro subscriptions are billed immediately.": [
+    "lib/faqs.ts"
+  ],
+  "No subscription yet. Choose a plan to continue.": [
+    "app/trainer/billing/page.tsx",
+    "components/BillingActions.tsx"
+  ],
+  "Check your plan and billing dates. Manage your subscription through Stripe.": [
+    "app/trainer/billing/page.tsx"
+  ],
+  "Subscription confirmed": [
+    "app/billing/success/page.tsx"
+  ],
+  "Free access and paid plans": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Free includes up to 2 active clients at no charge, with no time limit.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Independent athletes get 7 days of free access when they first activate their account. No card is required and access ends without an automatic charge.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "New Starter and Pro subscriptions on this website and in the App Store are billed immediately, without a trial. Check the first payment date shown by Google Play before confirming a purchase there.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "If you already started a trial, its original end date and renewal terms still apply. Cancel before it ends to avoid the first payment.": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Last updated: December 29, 2026": [
+    "app/terms-of-service/page.tsx"
+  ],
+  "Continue to checkout": [
+    "components/BillingActions.tsx",
+    "components/PricingPageContent.tsx"
   ]
 }

@@ -66,10 +66,10 @@ test("manual preference wins; country then browser then English", () => {
 
 test("copy lookup preserves spacing and leaves unknown input unchanged", () => {
   assert.equal(
-    translateText("\n Start free trial \n", {
-      "Start free trial": "Începe perioada gratuită",
+    translateText("\n View plans \n", {
+      "View plans": "Vezi planurile",
     }),
-    "\n Începe perioada gratuită \n",
+    "\n Vezi planurile \n",
   );
   assert.equal(translateText("My private message", {}), "My private message");
 });

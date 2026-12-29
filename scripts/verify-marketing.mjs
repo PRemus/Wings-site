@@ -250,7 +250,7 @@ try {
   const page = await context.newPage();
   await page.goto(`${base}/pricing`, { waitUntil: "networkidle" });
   await page
-    .getByRole("button", { name: "Start free trial", exact: true })
+    .getByRole("button", { name: "Continue to checkout", exact: true })
     .first()
     .click();
   await page.waitForURL("**/login?redirect=/pricing");
@@ -333,7 +333,7 @@ try {
     await billing.goto(`${base}/pricing`, { waitUntil: "networkidle" });
     if (state === "new") {
       await billing
-        .getByRole("button", { name: "Start free trial", exact: true })
+        .getByRole("button", { name: "Continue to checkout", exact: true })
         .first()
         .click();
       await billing
@@ -350,7 +350,7 @@ try {
       );
       assert.equal(
         await billing
-          .getByRole("button", { name: "Start free trial", exact: true })
+          .getByRole("button", { name: "Continue to checkout", exact: true })
           .count(),
         0,
       );
@@ -399,7 +399,7 @@ try {
       .click();
     await billing
       .getByText(
-        "No subscription yet. Choose a plan to start your 14-day free trial.",
+        "No subscription yet. Choose a plan to continue.",
         { exact: true },
       )
       .waitFor();

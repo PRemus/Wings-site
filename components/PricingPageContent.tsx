@@ -120,7 +120,7 @@ function PlanButton({
         planKey={planKey}
         featured={featured}
         label={
-          currentPlan === "starter" ? "Upgrade to Pro" : "Start free trial"
+          currentPlan === "starter" ? "Upgrade to Pro" : "Continue to checkout"
         }
         loadingLabel={
           currentPlan === "starter"
@@ -202,7 +202,7 @@ export default function PricingPageContent() {
               <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg">
                 {hasSubscription
                   ? "Compare your current trainer plan and manage your next stage of growth."
-                  : "Start free in the Wings app with up to 2 active clients and monthly AI imports. Starter and Pro include higher allowances, with a 14-day trial on your first paid web subscription. The client app is free; coaching packages are separate."}
+                  : "Free includes 2 active clients and monthly AI imports in the Wings app. Starter and Pro have higher limits and are billed when you subscribe. Clients use the app for free. Coaching packages are sold separately."}
               </p>
             </div>
 
@@ -300,7 +300,7 @@ export default function PricingPageContent() {
                     <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-emerald-300">
                       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                       {!hasSubscription
-                        ? "14-day free trial"
+                        ? "Billed immediately, then monthly"
                         : isCurrent
                           ? "Your current subscription"
                           : isUpgrade

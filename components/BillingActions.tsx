@@ -19,7 +19,7 @@ function billingErrorMessage(caught: unknown, fallback: string) {
       status?: number;
     };
     if (error.status === 404) {
-      return "No subscription yet. Choose a plan to start your 14-day free trial.";
+      return "No subscription yet. Choose a plan to continue.";
     }
     return error.message;
   }
@@ -28,7 +28,7 @@ function billingErrorMessage(caught: unknown, fallback: string) {
 export function CheckoutButton({
   planKey,
   featured = false,
-  label = "Start free trial",
+  label = "Continue to checkout",
   loadingLabel = "Opening checkout...",
 }: {
   planKey: PlanKey;

@@ -104,7 +104,7 @@ export default function Navbar({
               href="/pricing"
               className="marketing-button nav-download"
             >
-              Start free trial <ArrowUpRight size={15} aria-hidden="true" />
+              View plans <ArrowUpRight size={15} aria-hidden="true" />
             </DocumentLink>
             <button
               ref={menuButton}

@@ -8,7 +8,7 @@ advanced matching, automatic button/form events, or mobile SDK was added.
 - Next.js App Router. The existing analytics-only consent banner was replaced,
   not duplicated. GA4 keeps its independent analytics choice.
 - Downloads use `components/marketing/StoreLinks.tsx`. Free-plan CTAs open
-  `/#download`; the main Start free trial CTA opens `/pricing`, not a store.
+  `/#download`; the main View plans CTA opens `/pricing`, not a store.
 - Account registration happens in the mobile app. The website has a waitlist
   form and a Stripe return at `/billing/success`.
 - The committed marketing/legal pages are English. The new banner and the
@@ -60,7 +60,7 @@ effective collection beyond the explicit implementation in this repository.
 | CompleteRegistration | Successful waitlist API response only                       | fixed content_name, language                     |
 | Subscribe            | Verified new web subscription after checkout                | plan, value, currency EUR, language              |
 
-Start free trial opens pricing; it is not misreported as a download or signup.
+View plans opens pricing; it is not misreported as a download or signup.
 A store click is intent, not proof of installation or mobile registration.
 No Purchase event is sent because the website does not have a verified invoice
 amount. Subscribe has value 0 for a trial and the published monthly reference

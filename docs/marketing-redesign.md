@@ -95,8 +95,7 @@ This uses Sharp already installed with Next.js; no dependency was added.
   client records, scheduling, progress, chat, packages and six language options.
 - No MyFitnessPal or restaurant integration was established from the supplied
   screenshots or inspected documentation, so neither is advertised.
-- Trial wording refers specifically to the existing 14-day web offer; app-store
-  pricing and eligibility are qualified. Client coaching packages are separate
+- Starter and Pro charge at checkout. Free includes 2 active clients. Client coaching packages are separate
   from the free client app.
 
 ## Future demo videos

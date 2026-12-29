@@ -35,7 +35,7 @@ export default function Hero() {
           </p>
           <div className="hero-cta-row">
             <DocumentLink href="/pricing" className="marketing-button">
-              Start free trial <ArrowRight size={16} aria-hidden="true" />
+              View plans <ArrowRight size={16} aria-hidden="true" />
             </DocumentLink>
             <a
               href="#demo"
@@ -46,8 +46,7 @@ export default function Hero() {
           </div>
           <p className="hero-availability">
             <span className="hero-trial">
-              <Check size={13} aria-hidden="true" /> 14-day trial for new web
-              subscriptions
+              <Check size={13} aria-hidden="true" /> 2 active clients free
             </span>
             <span aria-hidden="true">·</span>
             <span className="hero-free">Free client app</span>

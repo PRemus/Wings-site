@@ -18,10 +18,10 @@ export default function FinalCTA() {
           <p>
             Your clients. Your methods. A smarter way to bring it all together.
             <br />
-            Start your 14-day web trial and find your flow.
+            Coach up to 2 active clients for free in the app.
           </p>
           <Link href="/pricing" className="marketing-button final-trial">
-            Start free trial <ArrowRight size={17} aria-hidden="true" />
+            View plans <ArrowRight size={17} aria-hidden="true" />
           </Link>
           <StoreLinks compact />
           <span className="final-platforms">

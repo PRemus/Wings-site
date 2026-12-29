@@ -25,7 +25,7 @@ export default function PricingSection() {
             />
             <p className="pricing-trial">
               <span />
-              14-day trial for new paid web subscriptions
+              Free has no time limit
             </p>
             <p className="pricing-client-note">
               <Users size={19} aria-hidden="true" />
@@ -86,7 +86,7 @@ export default function PricingSection() {
                 </p>
                 <p className="price-capacity">{plan.limit}</p>
                 <p className="price-trial-note">
-                  14-day free trial for eligible new web subscriptions
+                  First payment at checkout, then monthly.
                 </p>
                 <PricingFeatures plan={plan.key} />
                 <Link
@@ -111,10 +111,7 @@ export default function PricingSection() {
               </span>
             </p>
             <p className="pricing-disclaimer">
-              Web pricing in EUR. App Store and Google Play pricing and trial
-              eligibility may vary. Manage an existing subscription with the
-              provider you purchased from. Current AI balances and purchase
-              prices are shown in the app.
+              Web prices are in EUR. Store prices may vary. Manage your subscription where you bought it. Check the app for AI balances and prices.
             </p>
           </div>
         </div>

@@ -187,8 +187,7 @@ export default function TrainerBillingPage() {
               Billing and subscription
             </h1>
             <p className="mt-4 max-w-2xl leading-7 text-slate-400">
-              Review your Wings plan, trial and billing period, then manage the
-              subscription securely through Stripe.
+              Check your plan and billing dates. Manage your subscription through Stripe.
             </p>
           </div>
 
@@ -273,11 +272,13 @@ export default function TrainerBillingPage() {
                 )}
 
                 <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                  <BillingMetric
-                    icon={<CalendarDays className="h-5 w-5" />}
-                    label="Trial ends"
-                    value={formatDate(subscription?.trial_end ?? null, locale)}
-                  />
+                  {status === "trialing" && (
+                    <BillingMetric
+                      icon={<CalendarDays className="h-5 w-5" />}
+                      label="Trial ends"
+                      value={formatDate(subscription?.trial_end ?? null, locale)}
+                    />
+                  )}
                   <BillingMetric
                     icon={<CreditCard className="h-5 w-5" />}
                     label="Current period ends"
@@ -301,8 +302,7 @@ export default function TrainerBillingPage() {
 
               {!state.hasBillingProfile && (
                 <p className="mt-5 rounded-lg border border-blue-400/20 bg-blue-400/10 px-4 py-3 text-sm text-blue-200">
-                  No subscription yet. Choose a plan to start your 14-day free
-                  trial.
+                  No subscription yet. Choose a plan to continue.
                 </p>
               )}
 

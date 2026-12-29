@@ -50,7 +50,7 @@ export default async function BillingSuccessPage({
           </div>
 
           <h1 className="mt-7 text-3xl font-bold text-white">
-            {isUpgrade ? "Upgrade complete" : "Your free trial has started"}
+            {isUpgrade ? "Upgrade complete" : "Subscription confirmed"}
           </h1>
           <p className="mt-3 leading-7 text-slate-400">
             {isTrialUpgrade

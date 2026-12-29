@@ -44,7 +44,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: free-trial and trainer-login navigation in all six languages; no page errors.",
+    "PASS: plan and trainer-login navigation in all six languages; no page errors.",
   );
 } finally {
   await browser.close();

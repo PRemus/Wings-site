@@ -656,23 +656,23 @@ const sections: LegalSection[] = [
       },
       {
         type: "subheading",
-        text: "Free Trial",
+        text: "Free access and paid plans",
       },
       {
         type: "paragraph",
-        text: "Where offered, Wings may provide a free trial period for eligible trainer accounts. On iOS, any introductory free trial is subject to Apple's eligibility rules and may only be available to eligible users.",
+        text: "Free includes up to 2 active clients at no charge, with no time limit.",
       },
       {
         type: "paragraph",
-        text: "Unless otherwise stated, the current free trial period is 14 days.",
+        text: "Independent athletes get 7 days of free access when they first activate their account. No card is required and access ends without an automatic charge.",
       },
       {
         type: "paragraph",
-        text: "At the end of the trial period, continued access to premium features requires an active paid subscription. Where an introductory trial applies, the subscription converts to the normal paid renewal price after the trial unless canceled before the trial ends.",
+        text: "New Starter and Pro subscriptions on this website and in the App Store are billed immediately, without a trial. Check the first payment date shown by Google Play before confirming a purchase there.",
       },
       {
         type: "paragraph",
-        text: "We reserve the right to determine eligibility for free trials and to withdraw or modify trial offers at any time.",
+        text: "If you already started a trial, its original end date and renewal terms still apply. Cancel before it ends to avoid the first payment.",
       },
       {
         type: "subheading",
@@ -1538,7 +1538,7 @@ export default function TermsOfServicePage() {
                   Terms of Service
                 </h1>
                 <p className="mt-2 text-sm text-slate-500">
-                  Last updated: August 11, 2026
+                  Last updated: December 29, 2026
                 </p>
               </div>
             </header>
