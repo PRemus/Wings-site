@@ -6,10 +6,11 @@ import { SectionHeading } from "@/components/marketing/MarketingUI";
 import { freeTrainerPlan, trainerPlans, WEB_DISCOUNT_PERCENT } from "@/lib/plans";
 import PricingFeatures from "@/components/marketing/PricingFeatures";
 import { aiAllowances } from "@/lib/ai-marketing";
-export default function PricingSection() {
+export default function PricingSection({ children }: { children: React.ReactNode }) {
   return (
     <Localized>
       <RevealSection id="pricing" className="marketing-section pricing-section">
+        {children}
         <div className="marketing-container pricing-layout pricing-layout-three">
           <div className="pricing-intro">
             <SectionHeading
@@ -25,7 +26,7 @@ export default function PricingSection() {
             />
             <p className="pricing-trial">
               <span />
-              Free has no time limit
+              Up to 2 active clients free, with no time limit
             </p>
             <p className="pricing-client-note">
               <Users size={19} aria-hidden="true" />

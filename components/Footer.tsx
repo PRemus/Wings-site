@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { GA_MEASUREMENT_ID } from "@/lib/analytics-config";
 import { META_PIXEL_ID } from "@/lib/meta-config";
 import AnalyticsPreferencesButton from "@/components/analytics/AnalyticsPreferencesButton";
-const productLinks = [
+const productLinks = (demoLabel = "Product demos") => [
   {
     label: "Wings AI",
     href: "/#ai",
@@ -20,7 +20,7 @@ const productLinks = [
     href: "/#how-it-works",
   },
   {
-    label: "Product demos",
+    label: demoLabel,
     href: "/#demo",
   },
   {
@@ -50,7 +50,7 @@ const legalLinks = [
     href: "/delete-account",
   },
 ];
-export default function Footer() {
+export default function Footer({ demoLabel }: { demoLabel?: string }) {
   return (
     <Localized>
       <footer className="wings-footer">
@@ -69,7 +69,7 @@ export default function Footer() {
               </p>
               <span className="footer-tagline">Fly to your goals.</span>
             </div>
-            <FooterLinks title="Explore" links={productLinks} />
+            <FooterLinks title="Explore" links={productLinks(demoLabel)} />
             <FooterLinks title="Legal" links={legalLinks} />
             <div className="footer-column">
               <h2>Let&apos;s talk</h2>

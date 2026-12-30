@@ -60,9 +60,9 @@ export const faqs = [
       "Trainer plans are available through the website and supported app stores. Website checkout is hosted by Stripe. Coaching package payments use Stripe, with trainers connecting their own account. Manage or cancel your subscription through the provider you purchased it from.",
   },
   {
-    question: "Can I try Wings before paying?",
+    question: "What’s free in Wings?",
     answer:
-      "Yes. Trainers can use Free with up to 2 active clients indefinitely. Independent athletes get 7 days of Wings Athlete without a card or automatic charge. New Wings Athlete, Starter and Pro subscriptions are billed immediately.",
+      "Trainers can coach up to 2 active clients for free, with no time limit. If you train on your own, you get 7 days in Athlete Mode at first activation. No card is required and you won’t be charged automatically.",
   },
   {
     question: "Which languages does Wings support?",
