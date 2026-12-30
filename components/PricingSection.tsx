@@ -11,7 +11,7 @@ export default function PricingSection({ children }: { children: React.ReactNode
     <Localized>
       <RevealSection id="pricing" className="marketing-section pricing-section">
         {children}
-        <div className="marketing-container pricing-layout pricing-layout-three">
+        <div id="trainer-pricing" className="marketing-container pricing-layout pricing-layout-three">
           <div className="pricing-intro">
             <SectionHeading
               eyebrow="TRAINER PLANS"

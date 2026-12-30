@@ -1,0 +1,174 @@
+.flow {
+  position: relative;
+  padding: clamp(24px, 3.8vw, 60px) 0 clamp(56px, 6vw, 94px);
+  border-top: 1px solid var(--mk-line);
+  background: radial-gradient(ellipse at 79% 59%, #0c303e 0%, transparent 52%), var(--mk-bg);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid #90cbee33;
+}
+.steps button {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  min-height: 70px;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 630;
+  color: #a4bbcf;
+  transition: color .2s, background .2s;
+}
+.steps button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--mint);
+  transform: scaleX(0);
+  transition: transform .24s;
+}
+.steps button[aria-pressed="true"], .steps button:hover {
+  color: var(--mint);
+  background: linear-gradient(transparent, #45f2d10b);
+}
+.steps button[aria-pressed="true"]::after {transform: scaleX(1)}
+.stage {
+  display: grid;
+  grid-template-columns: 44% 49%;
+  grid-template-areas: "text illustration" "actions illustration";
+  gap: 28px 7%;
+  padding-top: clamp(45px, 5vw, 78px);
+}
+.text {grid-area: text; align-self: end; min-width: 0}
+.stage .text h2 {
+  margin: 20px 0 0;
+  font: 700 clamp(46px,4.7vw,72px)/1 Flight, Impact, sans-serif;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transform: skew(-9deg);
+  transform-origin: left center;
+  -webkit-text-stroke: .012em;
+}
+.stage .text h2 span {display: block; color: var(--mint); letter-spacing: inherit}
+.actions {grid-area: actions; align-self: start; display: flex; align-items: center; gap: 14px}
+.actions button:first-child {flex-shrink: 0}
+.actions button:disabled {opacity: .3; pointer-events: none}
+.actions button:last-child {display: inline-flex; min-height: 48px; padding: 12px 20px; font-size: 14px}
+.illustration {grid-area: illustration; position: relative; align-self: center; width: 100%; isolation: isolate}
+.illustration::before {
+  content: "";
+  position: absolute;
+  inset: -10% -12%;
+  z-index: -1;
+  background: repeating-linear-gradient(110deg, transparent 0 24px, #41eac537 25px 26px, transparent 27px 43px);
+  mask-image: radial-gradient(ellipse, black 44%, transparent 74%);
+}
+.example {
+  background: #0c1926;
+  box-shadow: 0 32px 72px #0007, 0 0 52px #0e647233;
+  border-radius: 22px;
+  border: 1px solid #b5fff446;
+  overflow: hidden;
+  color: #f7fbff;
+  --canvas: clamp(355px, 29vw, 440px);
+}
+.chrome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  border-bottom: 1px solid var(--mk-line);
+  background: #122335;
+  font-size: 12px;
+  color: #c3d6e5;
+}
+.chrome span {position: absolute; left: 18px; display: flex; gap: 5px}
+.chrome i {width: 7px; height: 7px; border-radius: 50%; background: #607989}
+.chrome i:first-child {background: var(--mint)}
+.chrome strong {font-size: 16px; font-weight: 800; letter-spacing: -.04em; color: #fff}
+.website, .client {
+  min-height: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: clamp(24px, 3vw, 44px);
+  gap: 20px;
+}
+.website {
+  background:
+    linear-gradient(100deg, #090e14bd, #0d162421),
+    linear-gradient(0deg,#060e14fa, transparent 96%),
+    url("/coach-backgrounds/pexels-6389886/828.webp") center / cover;
+}
+.signature {
+  font: italic 700 24px/1 Flight, sans-serif;
+  padding: 8px;
+  color: #fce2b3;
+  border: 1px solid #fce2b39c;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+}
+.website small {font-size: 11px; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; color: #fce2b3}
+.website strong {display: block; margin: 6px 0 11px; font: 700 clamp(46px,4.8vw,72px)/1 Flight,sans-serif; text-transform: uppercase}
+.website p {color: #ecedef; line-height: 1.5; font-size: clamp(14px,1.15vw,18px)}
+.website button {display: flex; gap: 12px; align-items: center; color: #1d1407; background: #fce2b3; font-size: 14px; font-weight: 700; padding: 12px 18px; border-radius: 8px}
+.website button:hover {background: white}
+.client {justify-content: center; background: radial-gradient(ellipse at 80% 6%, #16405966, transparent 66%)}
+.identity, .schedule, .client li {display: flex; align-items: center; gap: 13px}
+.identity > span {display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #153f43; color: var(--mint); font-weight: 700}
+.identity strong {font-size: 20px}
+.identity p, .metric, .schedule, .client li {font-size: 15px; color: #c5d6e6}
+.identity p, .schedule svg, .client li svg {color: var(--mint)}
+.client blockquote {font-size: clamp(20px,1.7vw,26px); max-width: 31ch; font-weight: 520; line-height: 1.45; text-wrap: pretty}
+.client ul {width: 100%}
+.client li {padding: 16px 0; border-top: 1px solid var(--mk-line)}
+.client li strong {margin-left: auto; color: white; white-space: nowrap}
+.chart {width: 100%; display: flex; justify-content: space-evenly; background: repeating-linear-gradient(to top,transparent 0 24px,var(--mk-line) 24px 25px)}
+.chart > div {width: 24%; text-align: center; align-self: end}
+.chart span {display: grid; place-items: center; font-weight: 760; border-radius: 7px 7px 0 0; color: #041518; background: #5da8bc}
+.chart div:last-child span {background: var(--mint)}
+.chart small {display: block; padding-top: 6px; color: #b6cede; font-size: 12px}
+.note {font-size: 15px; color: #d7e7f2; font-style: italic}
+@media (max-width: 1060px) {
+  .stage {gap: 23px 5%; grid-template-columns: 46% 49%}
+  .stage .text h2 {font-size: clamp(38px, 5vw, 53px)}
+  .client {gap: 16px}
+}
+@media (max-width: 760px) {
+  .flow {padding: 12px 0 45px}
+  .steps button {min-height: 70px; font-size: clamp(12px,3vw,15px); flex-direction: column; gap: 6px}
+  .steps button svg:nth-child(3) {display: none}
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "text" "illustration" "actions";
+    padding-top: 28px;
+    gap: 22px;
+  }
+  .stage .text h2 {font-size: clamp(36px,10vw,50px); margin: 14px 0 0 3px}
+  .stage .text p:last-child {margin-top: 13px; font-size: 15px; max-width: none}
+  .example {--canvas: 263px; border-radius: 17px}
+  .chrome {height: 34px; font-size: 11px}
+  .chrome span {left: 12px; gap: 3px}
+  .chrome i {width: 5px; height: 5px}
+  .website, .client {padding: 20px 22px; gap: 12px}
+  .website strong {font-size: 40px; margin-block: 4px 6px}
+  .website button {font-size: 13px; padding: 10px 15px}
+  .signature {font-size: 18px; width: 35px; height: 35px}
+  .identity > span {width: 42px; height: 42px}
+  .identity strong {font-size: 17px}
+  .identity p, .metric, .schedule, .client li, .note {font-size: 13px}
+  .client blockquote {font-size: 18px}
+  .client li {padding: 11px 0; gap: 8px}
+  .actions {gap: 12px}
+  .actions button:last-child {min-height: 44px; padding: 11px 15px; font-size: 13px}
+}

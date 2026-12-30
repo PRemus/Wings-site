@@ -82,6 +82,8 @@
   box-shadow: 0 1.4rem 3.8rem rgb(0 0 0 / .18);
 }
 .heroPortrait[data-monogram="true"] { display: grid; place-items: center; border: 1px solid var(--coach-accent); font: 400 clamp(3rem, 11vw, 8rem)/1 Georgia, serif; }
+.heroPortrait[data-example] { container-type: inline-size; }
+.heroPortrait[data-example] > span { font-size: 35cqw; white-space: nowrap; }
 .heroImage { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
 .hero[data-layout="full_bleed"] { grid-template: "portrait copy" 1fr / minmax(120px, .35fr) minmax(0, 1fr); justify-items: start; gap: clamp(.8rem, 3vw, 2.25rem); }
 .hero[data-layout="full_bleed"] .heroPortrait { width: min(100%, 205px); border-radius: 50%; aspect-ratio: 1; justify-self: end; }

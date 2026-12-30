@@ -5,27 +5,34 @@ import {
   useEffect, useRef, useState, useSyncExternalStore, type ReactNode,
 } from "react";
 import {
-  ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight, ChartNoAxesCombined,
-  ChevronDown, Dumbbell, Globe, Languages, Menu, MessagesSquare,
-  MonitorSmartphone, Pause, Phone, Play, ScanSearch, Utensils, Video, X, ZoomIn,
+  ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUpRight,
+  CalendarDays, ChartNoAxesCombined, ChevronDown, ClipboardList, CreditCard, Dumbbell, Globe,
+  Inbox, Languages, LayoutDashboard, Menu, MessagesSquare, MonitorSmartphone, Pause, Phone,
+  Play, Sparkles, Sun, UserRound, Users, Utensils, Video, X, ZoomIn,
 } from "lucide-react";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import StoreLinks from "@/components/marketing/StoreLinks";
 import Footer from "@/components/Footer";
 import { languagePath } from "@/lib/i18n/routing";
+import CoachFlow from "./CoachFlow";
+import { coachingTour } from "./coachingTour";
+import { coachExamplePath, roleCopy, tourScenes, trainerScreens } from "./roleTour";
 import { copy } from "./copy";
 import { extras } from "./extras";
 import s from "./pegasus.module.css";
 
-const stories = [
-  { id: "workout", icon: Dumbbell },
-  { id: "nutrition", icon: Utensils },
-  { id: "progress", icon: ChartNoAxesCombined },
-  { id: "chat", icon: MessagesSquare },
-  { id: "languages", icon: Languages },
-];
-const tools = [MonitorSmartphone, Video, ScanSearch];
+const trainerIcons = {
+  dashboard: LayoutDashboard, schedule: CalendarDays, pdf: Sparkles,
+  stripe: CreditCard, website: Globe, messages: MessagesSquare,
+  clients: Users, plans: ClipboardList, requests: Inbox,
+};
+const clientIcons = {
+  "client-today": Sun, "client-week": CalendarDays, "client-nutrition": Utensils,
+  progress: ChartNoAxesCombined, chat: MessagesSquare, languages: Languages,
+};
+const roles = [Users, Dumbbell, UserRound];
+const tools = [MonitorSmartphone, Users, Globe];
 const motionQuery = "(prefers-reduced-motion: reduce)";
 const prefersStatic = () => window.matchMedia(motionQuery).matches;
 const staticOnServer = () => true;
@@ -144,11 +151,13 @@ export default function PegasusHome({ showMarketplace, children }: {
   const t = copy[locale];
   const labels = extras[locale];
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState(0);
+  const tour = roleCopy[locale];
+  const [detail, setDetail] = useState(0);
+  const [active, setActive] = useState<(typeof tourScenes)[number]>(tourScenes[0]);
   useEffect(() => {
     function readStory() {
-      const index = stories.findIndex(({ id }) => window.location.hash === "#" + id);
-      if (index >= 0) setActive(index);
+      const selected = tourScenes.find(({ id }) => window.location.hash === "#" + id);
+      if (selected) { setDetail(0); setActive(selected); }
     }
     const frame = requestAnimationFrame(readStory);
     window.addEventListener("hashchange", readStory);
@@ -158,10 +167,19 @@ export default function PegasusHome({ showMarketplace, children }: {
     };
   }, []);
 
+  const { id, role, clip } = active;
+  const scenes = tourScenes.filter(scene => scene.role === role);
+  const position = scenes.indexOf(active);
+  function selectStory(scene: typeof active) {
+    setDetail(0);
+    setActive(scene);
+    window.history.replaceState(window.history.state, "", "#" + scene.id);
+  }
   function stepStory(delta: number) {
-    const next = (active + stories.length + delta) % stories.length;
-    setActive(next);
-    window.history.replaceState(window.history.state, "", "#" + stories[next].id);
+    selectStory(scenes[(position + scenes.length + delta) % scenes.length]);
+  }
+  function content({ text }: typeof active) {
+    return typeof text === "number" ? t.stories[text] : tour[text];
   }
 
   const [overlay, setOverlay] = useState<Overlay | null>(null);
@@ -169,9 +187,11 @@ export default function PegasusHome({ showMarketplace, children }: {
   const [manualPause, setManualPause] = useState<boolean>();
   const paused = manualPause ?? reduce;
   const freeze = paused || overlay !== null;
-  const { id } = stories[active];
-  const [topic, headline, details] = t.stories[active];
-  const screen = `/pegasus/${locale}/${id}.webp`;
+  const [topic, headline, details] = content(active);
+  const subtopics = id === "trainer-pdf" ? tour.pdfTabs : id === "trainer-stripe" ? tour.stripeTabs : null;
+  const shot = id === "trainer-pdf" || id === "trainer-stripe" ? trainerScreens[id][detail] : id;
+  const imageLabel = subtopics ? topic + " · " + subtopics[detail] : topic;
+  const screen = `/pegasus/${locale}/${shot}.webp`;
   const calling = overlay === "voice" || overlay === "video";
   const callLabel = overlay === "voice" ? labels.audio : labels.video;
   const login = languagePath("/login?redirect=/trainer/billing", locale);
@@ -233,31 +253,60 @@ export default function PegasusHome({ showMarketplace, children }: {
                 {download}
                 <FilmButton open={() => setOverlay("wings-film")} />
               </div>
+              <a className={s.coachJump} href="#coach-flow">{coachingTour[locale].link} <ArrowDown size={16} /></a>
             </div>
             <div className={s.pause}>{toggleMotion}</div>
           </div>
         </section>
 
         <section id="features" className={s.features} aria-label={t.nav[0]}>
+          {tourScenes.map(scene => <span key={scene.id} className={s.storyAnchor} id={scene.id} aria-hidden="true" />)}
           <div className={s.rail}>
-            <div className={s.wrap}>
-              {stories.map(({ id: key, icon: Icon }, index) => (
-                <a key={key} href={"#" + key} aria-current={index === active ? "true" : undefined}
-                  onClick={() => setActive(index)}>
-                  <Icon size={28} strokeWidth={1.7} />{t.stories[index][0]}
-                </a>
-              ))}
-            </div>
+            <nav className={s.wrap} aria-label={t.tour}>
+              {roles.map((Icon, index) => {
+                const first = tourScenes.find(scene => scene.role === index)!;
+                return (
+                  <a key={first.id} href={"#" + first.id} aria-current={index === role ? "true" : undefined}
+                    onClick={() => { setDetail(0); setActive(first); }}>
+                    <Icon size={28} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{tour.roles[index]}<small>{tour.hints[index]}</small></span>
+                  </a>
+                );
+              })}
+            </nav>
           </div>
           <div id="how-it-works" className={`${s.wrap} ${s.story}`}>
-            {stories.map(({ id: key }) => <span key={key} className={s.storyAnchor} id={key} aria-hidden="true" />)}
             <div className={s.caption}>
-              <p className={s.kicker}>{t.tour}</p>
+              <p className={s.kicker}>
+                <span className={s.tourTitle}>{t.tour}</span>
+                <span className={s.tourHint}>{tour.hints[role]}</span>
+              </p>
+              <div className={role === 1 ? s.topics : s.topicGrid} role="group" aria-label={tour.roles[role]}>
+                {scenes.map(scene => {
+                  const Icon = scene.role === 0 ? trainerIcons[scene.text]
+                    : scene.role === 2 ? clientIcons[scene.id] : null;
+                  return (
+                    <button type="button" key={scene.id} aria-pressed={scene === active}
+                      onClick={() => selectStory(scene)}>
+                      {Icon && <Icon size={17} strokeWidth={1.8} aria-hidden="true" />}
+                      {content(scene)[0]}
+                    </button>
+                  );
+                })}
+              </div>
+              {subtopics && <div className={s.subtopics} role="group" aria-label={topic}>
+                {subtopics.map((name, i) => <button key={name} type="button" aria-pressed={i === detail}
+                  onClick={() => setDetail(i)}>{name}</button>)}
+              </div>}
               <div aria-live="polite" aria-atomic="true">
                 <div key={id} className={s.slide}>
-                  <p className={s.topic}>{topic}</p>
                   <h2>{headline}</h2>
                   <p className={s.description}>{details}</p>
+                  {id === "trainer-website" ? (
+                    <a className={s.exampleLink} href={coachExamplePath(locale)}>{tour.exampleLink}<ArrowUpRight size={17} /></a>
+                  ) : role === 0 && !subtopics && (
+                    <a className={s.coachJump} href="#coach-flow">{coachingTour[locale].link}<ArrowDown size={16} /></a>
+                  )}
                   {id === "chat" && (
                     <div className={s.demoActions} role="group" aria-label={labels.try}>
                       <button onClick={() => setOverlay("voice")}><Phone size={18}/>{labels.audio}</button>
@@ -269,16 +318,28 @@ export default function PegasusHome({ showMarketplace, children }: {
               </div>
               <div className={s.controls}>
                 <button className={s.round} aria-label={t.controls[3]} onClick={() => stepStory(-1)}><ArrowLeft size={20} /></button>
-                <span>0{active + 1} <b>/</b> 0{stories.length}</span>
+                <span>0{position + 1} <b>/</b> 0{scenes.length}</span>
                 <button className={s.round} aria-label={t.controls[4]} onClick={() => stepStory(1)}><ArrowRight size={20} /></button>
                 {toggleMotion}
               </div>
             </div>
-            <div key={id} className={s.scene}>
-              <div className={s.reel}><Clip name={id} paused={freeze} /></div>
-              <div className={s.phone}>
-                <button className={s.zoom} aria-label={t.controls[5] + " · " + topic} onClick={() => setOverlay("screenshot")}>
-                  <Image unoptimized src={screen} alt={topic} width={720} height={1512} />
+            <div className={s.scene}>
+              {id === "trainer-website" ? (
+                <a className={`${s.reel} ${s.websiteCard}`} href={coachExamplePath(locale)} aria-label={tour.exampleLink}>
+                  <span>AM</span>
+                  <div>
+                    <small>{coachingTour[locale].site[0]}</small>
+                    <strong>Alex Marin</strong>
+                    <p>{coachingTour[locale].site[1]}</p>
+                  </div>
+                  <b>{coachingTour[locale].site[2]} <ArrowUpRight size={15} /></b>
+                </a>
+              ) : (
+                <div className={s.reel} key={clip}><Clip name={id === "trainer-pdf" && detail ? "nutrition" : clip} paused={freeze} /></div>
+              )}
+              <div className={s.phone} key={shot}>
+                <button className={s.zoom} aria-label={t.controls[5] + " · " + imageLabel} onClick={() => setOverlay("screenshot")}>
+                  <Image unoptimized src={screen} alt={tour.roles[role] + " · " + imageLabel} width={720} height={1512} />
                   <span className={s.round}><ZoomIn size={18} /></span>
                 </button>
                 {id === "chat" && <CallTargets start={setOverlay} />}
@@ -300,13 +361,14 @@ export default function PegasusHome({ showMarketplace, children }: {
                 {tools.map((Icon, index) => <li key={index}><Icon size={25} />{t.tools[index]}</li>)}
               </ul>
               <div className={s.buttons}>
-                <a className={s.primary} href="#pricing">{t.plans} <ArrowRight size={18} /></a>
+                <a className={s.primary} href="#trainer-pricing">{t.plans} <ArrowRight size={18} /></a>
                 <FilmButton coach open={() => setOverlay("coach-film")} />
               </div>
             </div>
           </div>
         </section>
 
+        <CoachFlow />
         {children}
 
         <section id="download" className={s.end}>
@@ -319,7 +381,7 @@ export default function PegasusHome({ showMarketplace, children }: {
       <Footer demoLabel={t.watch} />
 
       {overlay && (
-        <OverlayDialog label={overlay === "download" ? t.download : calling ? callLabel : overlay === "screenshot" ? topic : t.watch}
+        <OverlayDialog label={overlay === "download" ? t.download : calling ? callLabel : overlay === "screenshot" ? imageLabel : t.watch}
           close={() => setOverlay(null)}>
           {overlay === "download" ? (
             <div className={s.get}>
@@ -333,7 +395,7 @@ export default function PegasusHome({ showMarketplace, children }: {
               <div className={s.device} key={overlay}>
                 <Image className={s.fullScreen} unoptimized priority
                   src={calling ? `/pegasus/${locale}/${overlay}.webp` : screen}
-                  alt={calling ? callLabel : topic} width={720} height={1512} />
+                  alt={calling ? callLabel : imageLabel} width={720} height={1512} />
                 {calling ? (
                   <>
                     <span className={s.ringing} aria-hidden="true"/>

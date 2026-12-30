@@ -41,7 +41,8 @@ function TextCards({ children }: { children: ReactNode }) {
   return <div className={styles.textGrid}>{children}</div>;
 }
 
-export default function CoachWebsite({ profile, preview = false, previewThemeOverride = false, previewImages, intakeEnabled = false, application, source,publication }: {
+export default function CoachWebsite({ profile, example, preview = false, previewThemeOverride = false, previewImages, intakeEnabled = false, application, source,publication }: {
+  example?: { label: string; back: string; returnHref: string; applyHref: string };
   profile: CoachPageData; preview?: boolean; previewThemeOverride?: boolean; intakeEnabled?: boolean;
   previewImages?: Record<string, string>;
   application?: ApplicationOptions | null; source?:string; publication?:string;
@@ -65,6 +66,10 @@ export default function CoachWebsite({ profile, preview = false, previewThemeOve
   const intakeHref = preview ? "/coach/preview/apply" : "/coach/" + branding.slug + "/apply";
   const useLegacyApplication = !preview && !intakeEnabled && Boolean(application);
   const primaryAction = (className: string, label: string = apply, packageId?: string, legacyKey?: string) => {
+    // The sample lives outside the localized layout. Reload it to restore the tour language.
+    if (preview && example) return <a className={className} href={example.applyHref}>
+      {label} <span aria-hidden="true">↗</span>
+    </a>;
     if (useLegacyApplication) {
       return <CoachApplicationLink slug={branding.slug} label={label} packageKey={legacyKey} source={source} className={className} />;
     }
@@ -202,7 +207,9 @@ export default function CoachWebsite({ profile, preview = false, previewThemeOve
   return <div className={styles.site} style={style} lang={locale}
     data-coach-website={!preview ? "" : undefined} data-has-sticky-action={!preview}>
     {!preview && <CoachAnalytics key={branding.slug + ":" + source} slug={branding.slug} publication={publication} marketplace={source === "web_marketplace"} />}
-    {preview && <aside className={styles.preview}>{t(previewThemeOverride ? "previewThemeOverride" : "preview")}</aside>}
+    {preview && <aside className={styles.preview}>{example ? <>
+      {example.label} · <a href={example.returnHref}><u>{example.back}</u></a>
+    </> : t(previewThemeOverride ? "previewThemeOverride" : "preview")}</aside>}
     <header className={styles.top}>
       <div className={styles.topInner}>
         <a className={styles.wordmark} href="#top">
@@ -219,7 +226,7 @@ export default function CoachWebsite({ profile, preview = false, previewThemeOve
     <main id="top" className={styles.main}>
       <section className={styles.hero} data-coach-hero="" data-layout={layout}>
         <CoachBackground background={background} cover={cover} base={style["--coach-hero"]} accent={style["--coach-accent"]} priority />
-        <div className={styles.heroPortrait} data-monogram={!portrait}>
+        <div className={styles.heroPortrait} data-monogram={!portrait} data-example={example ? "" : undefined}>
           {portrait ? <Photo src={portrait} alt={name || t("coach")}
             priority={background?.kind !== "cover" && background?.kind !== "library"} className={styles.heroImage} />
             : <span aria-hidden="true">{initials(name)}</span>}

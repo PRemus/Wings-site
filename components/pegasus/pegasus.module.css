@@ -167,7 +167,7 @@
 .pause button {width: 38px; height: 38px; background: #04142180; backdrop-filter: blur(10px)}
 
 .rail {background: linear-gradient(104deg,#091823,#0c1a28 58%,#081621); border-block: 1px solid var(--mk-line)}
-.rail .wrap {display: grid; grid-template-columns: repeat(5,1fr)}
+.rail .wrap {display: grid; grid-template-columns: repeat(3,minmax(0,1fr))}
 .rail a {
   display: flex;
   align-items: center;
@@ -175,8 +175,9 @@
   gap: clamp(10px,1vw,18px);
   min-height: 108px;
   position: relative;
-  font-size: clamp(15px,1.15vw,19px);
-  font-weight: 580;
+  font-size: clamp(17px,1.4vw,22px);
+  font-weight: 680;
+  line-height: 1.2;
 }
 .rail svg {color: var(--mint); transition: transform .28s}
 .rail a+a::before {content: ""; position: absolute; left: 0; height: 32%; width: 1px; background: #e6f4ff24}
@@ -193,7 +194,29 @@
 }
 .rail a:hover::after, .rail a[aria-current]::after {opacity: 1; transform: scaleX(1)}
 .rail a:hover svg {transform: translateY(-5px) rotate(-8deg)}
-.rail a:hover {color:var(--mint)}
+.rail a:hover, .rail a[aria-current] {color:var(--mint)}
+.rail a[aria-current] {background: linear-gradient(0deg,#40f3d010,transparent)}
+.rail small {display:block; font-size:clamp(13px,1vw,15px); font-weight:450; color:#bad0de; margin-top:5px}
+.topics {display:flex; flex-wrap:wrap; gap:0 clamp(14px,1.4vw,24px); margin:18px 0 30px; border-bottom:1px solid #b9dfff30}
+.topics button {
+  position:relative;
+  min-height:46px;
+  color:#bed1de;
+  font-size:clamp(14px,1.05vw,17px);
+  font-weight:600;
+  transition:color .18s;
+}
+.topics button:hover, .topics button[aria-pressed=true] {color:var(--mint)}
+.topics button[aria-pressed=true]::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 -1px;
+  height:2px;
+  border-radius:1px;
+  background:currentColor;
+}
+.features {position: relative; scroll-margin-top: -72px}
+.tourHint {display: none}
 .features {background: radial-gradient(ellipse at 70% 50%, #07353f, transparent 47%), var(--mk-bg)}
 .story, .coaches .wrap {display: grid; grid-template-columns: 41% 53%; gap: 6%; align-items: center; padding-block: clamp(76px, 8vw, 128px)}
 .story {scroll-margin-top: 37px; padding-block: clamp(52px, 6svh, 92px)}
@@ -219,7 +242,6 @@
 .phone img {display: block; width: 100%; height: auto}
 .phone .round {position: absolute; bottom: 9%; right: 4%; background: #030e1bc9; width: 36px; height: 36px}
 .slide {animation: enter .45s both}
-.caption .topic {font-size: 15px; color: #b6ccdf; margin: 40px 0 14px; font-weight: 600}
 .story .caption h2, .coaches .coachCopy h2 {max-width: 13em; margin-left: -.08em; transform-origin: left center}
 .page .description, .coachCopy li, .get p {
   margin-top: 24px;
@@ -228,7 +250,7 @@
   line-height: 1.6;
   max-width: 47ch;
 }
-.controls {gap: 17px; margin-top: 38px}
+.controls {gap: 17px; margin-top: 24px}
 .controls span {font-weight: 650; font-size: 14px; font-variant-numeric: tabular-nums}
 .controls b {color: var(--mint); padding-inline: 5px}
 .controls button:last-child {opacity: .8; margin-left: 10px}
@@ -338,13 +360,12 @@
   .hero .lead {max-width: 82%}
   .portrait {width: min(60vw, calc(var(--mast) * .87)); top: 0}
   .watch small {display: none}
-  .rail a {font-size: 14px; flex-direction: column; min-height: 102px; gap: 7px; text-align: center}
+  .rail a {font-size: 16px; flex-direction: column; min-height: 102px; gap: 7px; text-align: center}
   .coaches .wrap {grid-template-columns: 39% 57%; gap: 4%}
   .coachCopy li {font-size: 15px}
   .coachVisual {margin: 0 4%; aspect-ratio: 9/15}
   .story {grid-template-columns: 44% 51%; gap: 5%}
   .story .caption h2, .coaches .coachCopy h2 {font-size: 5.4vw}
-  .caption .topic {margin-top: 26px}
   .page .kicker {font-size: 11px}
   .page .description {font-size: 15px}
   .controls {margin-top: 25px}
@@ -396,16 +417,25 @@
   .watch svg {width: 14px}
   .pause {top: calc(var(--photo) - 66px); bottom: auto}
   .pause button {height: 34px; width: 34px}
-  .rail .wrap {width: 100%; grid-template-columns: 1.35fr .95fr .95fr 1.1fr .93fr}
-  .rail a {font-size: clamp(10px,2.38vw,13px); padding: 0 2px; min-height: 84px; line-height: 1.24; gap: 8px}
+  .rail .wrap {width: 100%; grid-template-columns: repeat(3,minmax(0,1fr))}
+  .rail a {font-size: clamp(13px,3.55vw,16px); padding: 0 4px; min-height: 84px; line-height: 1.24; gap: 8px}
+  .rail small {display:none}
+  .topics {gap: 0 15px; margin: 5px 0 18px}
+  .topics button {font-size:clamp(12px,3.45vw,15px)}
   .rail svg {width: 23px; height: 23px}
   .story, .coaches .wrap {display: flex; flex-direction: column; align-items: stretch; padding-block: 55px; gap: 33px}
   .story .caption h2, .coaches .coachCopy h2, .page .end h2 {font-size: clamp(39px,10.6vw,58px); margin-left: .03em}
-  .caption .topic {margin: 24px 0 8px}
   .page .description {margin-top: 16px}
-  .story {scroll-margin-top: 12px}
-  .scene {width: min(100%, 430px); align-self: center}
-  .phone {right: 0; width: 48%}
+  .story {scroll-margin-top: 12px; padding-block: 24px 40px; gap: 0}
+  .story .caption {display: contents; animation: none}
+  .story .kicker, .story .topics {order: -1}
+  .tourTitle {display: none}
+  .tourHint {display: inline}
+  .story .scene {order: -1; margin: 4px 0 26px}
+  .story .description {margin-top: 12px}
+  .story .controls {margin-top: 16px}
+  .scene {width: min(100%, 430px, 49svh); align-self: center}
+  .phone {right: 0; width: 49%}
   .phone .round {height: 27px; width: 27px; bottom: 10%}
   .reel {border-radius: 18px; width: 57%; left: 2%}
   .coaches .wrap {flex-direction: column-reverse}
@@ -437,7 +467,8 @@
   .page .primary, .page .watch {font-size: 12px; gap: 5px}
   .page .primary {padding: 12px}
   .primary svg {width: 15px}
-  .rail a {font-size: 9px}
+  .rail a {font-size: 12px}
+  .topics {column-gap:11px}
 }
 @media (prefers-reduced-motion: reduce) {
   :global(html):has(.page) {scroll-behavior: auto}
@@ -521,7 +552,128 @@
   .demoActions button {padding: 10px 13px; font-size: 13px}
 }
 
-.story {position: relative}
 .storyAnchor {position: absolute; top: 0; left: 0; scroll-margin-top: inherit}
 .page :global(#pricing) {scroll-margin-top: -72px; padding-top: clamp(40px, 5vw, 80px)}
 .phone:has(.voiceTarget) .round {bottom: 16.8%}
+
+.coachJump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b7cde0;
+}
+.coachJump svg {color: var(--mint); transition: transform .2s}
+.coachJump:hover {color: var(--mint)}
+.coachJump:hover svg {transform: translateY(3px)}
+.page :global(#trainer-pricing) {scroll-margin-top: 36px}
+@media (max-width: 760px) {
+  .hero .wrap {padding-bottom: 22px}
+  .coachJump {margin-top: 9px; font-size: 13px}
+}
+
+/* Keep each coach and client feature visible without a horizontally scrolling tab strip. */
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0 28px;
+  border-block: 1px solid var(--mk-line);
+}
+.topicGrid button {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(5px,.6vw,10px);
+  padding: 6px clamp(4px,.75vw,12px);
+  font-size: clamp(13px,1vw,16px);
+  font-weight: 580;
+  text-align: left;
+  color: #c1d2e1;
+  transition: background .2s, color .2s;
+}
+.topicGrid button:nth-child(n+4) {border-top: 1px solid var(--mk-line)}
+.topicGrid svg {flex: none; color: #85acc3}
+.topicGrid button:hover, .topicGrid button[aria-pressed=true] {
+  color: var(--mint);
+  background: linear-gradient(100deg,#40f3d01f,#40f3d006);
+}
+.topicGrid button[aria-pressed=true] {box-shadow: inset 3px 0 var(--mint)}
+.topicGrid button:is(:hover,[aria-pressed=true]) svg {color: inherit}
+.subtopics {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 12px;
+  background: #102231;
+  margin: -10px 0 23px;
+}
+.subtopics button {
+  flex: 1;
+  min-height: 38px;
+  padding: 5px 3px;
+  border-radius: 9px;
+  font-size: clamp(12px,1vw,15px);
+  font-weight: 600;
+  color: #d3e2f0;
+}
+.subtopics button:hover {color: var(--mint)}
+.subtopics button[aria-pressed=true] {color: #05272a; background: var(--mint)}
+.page .exampleLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--mint);
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.exampleLink:hover {text-decoration: underline; text-underline-offset: 4px}
+.scene .websiteCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 5% 8% 6% 5%;
+  color: white;
+  container-type: inline-size;
+  background: linear-gradient(110deg,#090b10ce,#100c0ca8 64%,#090a1066),
+              url("/coach-backgrounds/pexels-6389886/828.webp") center / cover;
+}
+.websiteCard span {
+  width: 23cqw;
+  aspect-ratio: 1;
+  border: 1px solid #fce2b3;
+  color: #fce2b3;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 8cqw Georgia,serif;
+}
+.websiteCard small {font-size: 5.2cqw; text-transform: uppercase; color: #fce2b3; font-weight: 650}
+.websiteCard strong {display: block; margin: .12em 0; font: 700 17cqw/1 Flight,sans-serif; text-transform: uppercase}
+.websiteCard p {font-size: 6cqw; line-height: 1.45}
+.websiteCard b {display: flex; align-items: center; gap: .5em; border-radius: 6px; background: #fce2b3; color: #231904; font-size: 5.7cqw; padding: .8em}
+.websiteCard:hover b {background: white}
+@media (min-width:761px) and (max-width:1060px) {
+  .topicGrid button {font-size: 12px; padding-inline: 5px}
+  .topicGrid svg {width: 15px}
+}
+@media (max-width:760px) {
+  .topicGrid, .subtopics {order: -1}
+  .topicGrid {margin: 12px 0 19px}
+  .topicGrid button {padding: 5px 4px 5px 7px; min-height: 42px; font-size: clamp(12px,3.3vw,15px)}
+  .topicGrid svg {width: 15px}
+  .subtopics {margin: -6px 0 18px}
+  .websiteCard svg {width: 10px}
+}
+@media (max-width:370px) {
+  .topicGrid button {gap: 3px; padding-inline: 5px; font-size: 11.5px}
+  .topicGrid svg {width: 13px}
+}
