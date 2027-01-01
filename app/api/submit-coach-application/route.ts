@@ -4,7 +4,7 @@ import { privateCoachHeaders } from "@/lib/coach-website-server";
 import { INTAKE_LIMITS } from "@/lib/coach-intake-schema";
 
 export const dynamic = "force-dynamic";
-const knownErrors = ["validation_error", "rate_limited", "form_unavailable", "captcha_failed"];
+const knownErrors = ["validation_error", "rate_limited", "form_unavailable", "form_changed", "captcha_failed"];
 const respond = (data: unknown, status: number) => NextResponse.json(data, { status, headers: privateCoachHeaders });
 
 export async function POST(request: NextRequest) {

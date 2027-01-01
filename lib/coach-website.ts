@@ -31,7 +31,7 @@ export type CoachPageData = {
   design?: CoachWebsiteDesign;
   presentation?: WebsitePresentation;
 };
-export type CoachSite = { slug: string; payload: CoachPageData; indexable: boolean; publishedAt: string };
+export type CoachSite = { slug: string; payload: CoachPageData; indexable: boolean; publishedAt: string; intakeRevision?: number };
 
 const socialHosts: Partial<Record<CoachContact, string[]>> = {
   instagram: ["instagram.com"], tiktok: ["tiktok.com"], youtube: ["youtube.com", "youtu.be"], facebook: ["facebook.com", "fb.com"],

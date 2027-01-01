@@ -26,5 +26,6 @@ export default async function ApplyPage({ params, searchParams }: Props) {
     if (!coachSlug.test(site.redirect)) notFound();
     permanentRedirect("/coach/" + site.redirect + "/apply" + (packageId ? "?package=" + packageId : ""));
   }
-  return <CoachIntakePage profile={site.payload} form={site.form} packageId={packageId} siteKey={coachIntakeSiteKey()} />;
+  return <CoachIntakePage profile={site.payload} form={site.form} intakeRevision={site.intakeRevision}
+    packageId={packageId} siteKey={coachIntakeSiteKey()} />;
 }

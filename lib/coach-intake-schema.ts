@@ -1,3 +1,5 @@
+import { intakeText } from './coach-intake-copy.ts';
+
 export const INTAKE_LANGUAGES = ['en', 'ro', 'it', 'de', 'fr', 'es'] as const;
 export const INTAKE_TYPES = ['short_text', 'long_text', 'single_choice', 'multi_choice', 'number'] as const;
 export const INTAKE_LIMITS = { intro: 500, questions: 15, label: 200, help: 300, options: 12, option: 80,
@@ -56,6 +58,7 @@ export type IntakeAnswer = { question_id: string; label: string; type: IntakeTyp
 export type IntakePackage = { id: string; name: string };
 export type IntakeSubmission = {
   slug: string;
+  intake_revision?: number;
   name: string;
   email: string;
   phone: string;
@@ -108,9 +111,7 @@ function canonicalSiteChoice(field: typeof SITE_INTAKE_FIELDS[number], value: st
 
 export function withCoreIntakeForm(form: IntakeForm, t: (key: string) => string,
   physical = form.physical_data === true, customId?: () => string): IntakeForm {
-  const legacy = intakePresets(t);
   const sources = [...form.questions];
-  const required = SITE_INTAKE_FIELDS.filter(field => !('physical' in field) || physical);
   const questions = sources.flatMap(question => {
     const field = SITE_INTAKE_FIELDS.find(item => item.id === question.id);
     if (!field) return [question];
@@ -120,18 +121,19 @@ export function withCoreIntakeForm(form: IntakeForm, t: (key: string) => string,
       return [{ ...question, id: customId() }];
     }
     if ('physical' in field && !physical) return [];
-    return [{ ...question, core_key: field.key, type: field.type, required: field.required,
+    return [{ ...question, core_key: field.key, type: field.type, required: field.key === 'injuries' ? false : question.required,
       options: 'options' in field ? (question.core_key ? question.options : field.options.map(t)) : undefined,
       sensitive: field.key === 'injuries' }];
   });
-  for (const field of required) {
-    if (form.core_version && field.key === 'injuries') continue;
+  // Only an explicit switch from off to on adds questions. Publishing or
+  // upgrading an existing questionnaire must never restore deleted items.
+  for (const field of SITE_INTAKE_FIELDS) {
+    if (!physical || form.physical_data || !('physical' in field)) continue;
     if (questions.some(question => question.id === field.id)) continue;
     questions.push({
-      ...(legacy.questions.find(question => question.id === field.id) ?? { label: t(field.key) }),
+      label: t(field.key),
       id: field.id, core_key: field.key, type: field.type, required: field.required,
       ...('options' in field ? { options: field.options.map(t) } : {}),
-      ...(field.key === 'injuries' ? { sensitive: true } : {}),
     });
   }
   return { ...form, core_version: 1, physical_data: physical, questions };
@@ -149,10 +151,6 @@ export function validateIntakeForm(value: unknown): IntakeIssue[] {
   if (value.enabled && !questions.length) issues.push({ field: 'questions', code: 'required' });
   if ((value.core_version !== undefined && value.core_version !== 1) ||
     (value.core_version === 1 && typeof value.physical_data !== 'boolean')) issues.push({ field: 'form', code: 'invalid' });
-  if (value.core_version === 1 && SITE_INTAKE_FIELDS.some(field =>
-    field.required && (!('physical' in field) || value.physical_data) && !questions.some(q => q?.id === field.id && q.core_key === field.key))) {
-    issues.push({ field: 'questions', code: 'required' });
-  }
 
   const ids = new Set<string>();
   questions.forEach((question, index) => {
@@ -167,7 +165,7 @@ export function validateIntakeForm(value: unknown): IntakeIssue[] {
     const field = SITE_INTAKE_FIELDS.find(item => item.id === question.id);
     if ((question.core_key !== undefined || (value.core_version === 1 && field)) &&
       (value.core_version !== 1 || !field || field.key !== question.core_key ||
-        question.type !== field.type || question.required !== field.required ||
+        question.type !== field.type || (field.key === 'injuries' && question.required) ||
         ('physical' in field && !value.physical_data) || (field.key === 'injuries' && question.sensitive !== true) ||
         ('options' in field && (!Array.isArray(question.options) || question.options.length !== field.options.length ||
           question.options.some((option, index) => typeof option !== 'string' ||
@@ -237,6 +235,8 @@ export function validateIntakeContact(input: Pick<IntakeSubmission, 'name' | 'em
 
 export function readIntakeSubmission(value: unknown): IntakeSubmission | undefined {
   if (!object(value) || typeof value.slug !== 'string' || !slug.test(value.slug) ||
+    (value.intake_revision !== undefined && (typeof value.intake_revision !== 'number' ||
+      !Number.isSafeInteger(value.intake_revision) || value.intake_revision < 1)) ||
     !boundedText(value.name, 400) || !boundedText(value.email, 512) || !boundedText(value.phone, 128) ||
     !boundedText(value.captcha, 2048) || !boundedText(value.website, 500) || typeof value.consent !== 'boolean' ||
     (value.package_id != null && (typeof value.package_id !== 'string' || !uuid.test(value.package_id))) ||
@@ -296,5 +296,4 @@ export function validateIntakeAnswers(form: IntakeForm, input: Record<string, In
   }
   return { answers, issues };
 }
-import { intakeText } from './coach-intake-copy.ts';
 

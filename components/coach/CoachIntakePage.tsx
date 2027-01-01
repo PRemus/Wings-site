@@ -8,7 +8,8 @@ import CoachIntakeForm from "./CoachIntakeForm";
 import website from "./coach.module.css";
 import styles from "./intake.module.css";
 
-export default function CoachIntakePage({ profile, form, packageId, siteKey, preview = false, language }: {
+export default function CoachIntakePage({ profile, form, intakeRevision, packageId, siteKey, preview = false, language }: {
+  intakeRevision?: number;
   profile: CoachPageData; form?: IntakeForm; packageId?: string; siteKey?: string; preview?: boolean; language?: string;
 }) {
   const locale = intakeLocale(language ?? profile.locale);
@@ -21,7 +22,7 @@ export default function CoachIntakePage({ profile, form, packageId, siteKey, pre
     {preview && <aside className={website.preview}>{t("previewNote")}</aside>}
     <main className={styles.main}>
       {form && (preview || (form.enabled && siteKey)) ?
-        <CoachIntakeForm form={form} name={name} portrait={portrait} locale={locale} slug={profile.branding.slug}
+        <CoachIntakeForm key={intakeRevision} form={form} intakeRevision={intakeRevision} name={name} portrait={portrait} locale={locale} slug={profile.branding.slug}
           country={profile.coaching?.country} packages={visibleIntakeOptions(profile)} initialPackage={packageId}
           profileLink={back} siteKey={siteKey} preview={preview} /> : <section className={styles.panel}>
         <p>{t("unavailable")}</p>

@@ -8,6 +8,7 @@ import { INTAKE_DAYS_ID, INTAKE_LIMITS, intakeChoice, intakeNumberLimits, valida
   validateIntakeContact, type IntakeForm, type IntakeIssue, type IntakeLocale, type IntakePackage,
   type IntakeQuestion, type IntakeValue } from "@/lib/coach-intake-schema";
 import { intakeText } from "@/lib/coach-intake-copy";
+import { contactFields, restoreDraft, serializeDraft, type Draft } from "@/lib/coach-intake-draft";
 import styles from "./intake.module.css";
 
 type Turnstile = {
@@ -117,36 +118,8 @@ function QuestionField({ question, value, message, locale, change, blur }: {
   </div>;
 }
 
-type Contact = { name: string; email: string; phone: string; consent: boolean };
-type Draft = { contact: Contact; answers: Record<string, IntakeValue>; selectedPackage: string };
 type IntakeHistory = { intakePreviousStep?: number; intakeReviewEdit?: boolean };
-const contactFields = [
-  ["name", "text", "name", 100], ["email", "email", "email", 254], ["phone", "tel", "tel", 64],
-] as const;
 const intakeField = "input:not([type=hidden]), textarea, select";
-
-function isIntakeValue(value: unknown): value is IntakeValue {
-  return typeof value === "string" || (typeof value === "number" && Number.isFinite(value)) ||
-    (Array.isArray(value) && value.every((item) => typeof item === "string"));
-}
-
-function restoreDraft(key: string, questions: IntakeQuestion[], packages: IntakePackage[], initial: Draft): Draft {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(key) ?? "null");
-    if (!saved) return initial;
-    const contact = Object.fromEntries(contactFields.map(([field, , , max]) =>
-      [field, typeof saved.contact?.[field] === "string" ? saved.contact[field].slice(0, max) : ""]));
-    const answers = Object.fromEntries(questions.flatMap(({ id }) =>
-      isIntakeValue(saved.answers?.[id]) ? [[id, saved.answers[id]]] : []));
-    return {
-      contact: { name: contact.name, email: contact.email, phone: contact.phone, consent: saved.contact?.consent === true },
-      answers,
-      selectedPackage: saved.entryPackage === initial.selectedPackage &&
-        (saved.selectedPackage === "" || packages.some(({ id }) => id === saved.selectedPackage))
-        ? saved.selectedPackage : initial.selectedPackage,
-    };
-  } catch { return initial; }
-}
 
 function stepFromUrl(last: number) {
   const value = new URLSearchParams(location.search).get("step") ?? "0";
@@ -168,7 +141,8 @@ function focusField(element: HTMLElement | null | undefined) {
   target?.scrollIntoView({ block: "nearest", behavior: "instant" });
 }
 
-export default function CoachIntakeForm({ form, locale, slug, name: coach, portrait, country, packages, initialPackage, profileLink, siteKey, preview }: {
+export default function CoachIntakeForm({ form, intakeRevision, locale, slug, name: coach, portrait, country, packages, initialPackage, profileLink, siteKey, preview }: {
+  intakeRevision?: number;
   form: IntakeForm; locale: IntakeLocale; slug: string; name: string; portrait?: string | null; country?: string;
   packages: IntakePackage[]; initialPackage?: string; profileLink: string; siteKey?: string; preview: boolean;
 }) {
@@ -220,7 +194,9 @@ export default function CoachIntakeForm({ form, locale, slug, name: coach, portr
     }
     const frame = requestAnimationFrame(() => {
       if (!preview) {
-        const restored = restoreDraft(storageKey, form.questions, packages, currentDraft.current);
+        let raw = null;
+        try { raw = sessionStorage.getItem(storageKey); } catch { /* Storage is optional. */ }
+        const restored = restoreDraft(raw, form.questions, packages, currentDraft.current, intakeRevision);
         currentDraft.current = entryPackage ? { ...restored, selectedPackage: entryPackage } : restored;
         setDraft(currentDraft.current);
       }
@@ -233,7 +209,7 @@ export default function CoachIntakeForm({ form, locale, slug, name: coach, portr
       cancelAutoAdvance();
       window.removeEventListener("popstate", restoreStep);
     };
-  }, [contactStep, country, entryPackage, form.questions, packages, preview, reviewStep, storageKey]);
+  }, [contactStep, country, entryPackage, form.questions, intakeRevision, packages, preview, reviewStep, storageKey]);
 
   useEffect(() => {
     if (!ready || successName) return;
@@ -270,7 +246,7 @@ export default function CoachIntakeForm({ form, locale, slug, name: coach, portr
     currentDraft.current = next;
     setDraft(next);
     if (!preview) {
-      try { sessionStorage.setItem(storageKey, JSON.stringify({ ...next, entryPackage })); }
+      try { sessionStorage.setItem(storageKey, serializeDraft(next, entryPackage, form.questions, intakeRevision)); }
       catch { /* The active form still works when storage is disabled. */ }
     }
   }
@@ -358,13 +334,15 @@ export default function CoachIntakeForm({ form, locale, slug, name: coach, portr
       if (!token) { setError("captcha_failed"); return; }
       const reply = await fetch("/api/submit-coach-application", { method: "POST", cache: "no-store",
         headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(20_000),
-        body: JSON.stringify({ ...contact, slug, package_id: selectedPackage || null, answers, captcha: token,
+        body: JSON.stringify({ ...contact, slug, intake_revision: intakeRevision, package_id: selectedPackage || null, answers, captcha: token,
           website: honeypot.current?.value ?? "" }) });
       const result = await reply.json();
       if (reply.ok && result.ok === true) {
         try { sessionStorage.removeItem(storageKey); } catch { /* Storage is optional. */ }
         writeStep(0, null, true);
         setSuccessName(details.name.split(" ")[0]);
+      } else if (result.error === "form_changed") {
+        setError("formChanged");
       } else if (result.error === "validation_error" && Array.isArray(result.fields) && result.fields.length) {
         show(result.fields);
       } else {
@@ -374,6 +352,14 @@ export default function CoachIntakeForm({ form, locale, slug, name: coach, portr
     } catch { setError("network"); }
     finally { lock.current = false; setSending(false); }
   }
+
+  if (error === "formChanged") return <section className={styles.panel}>
+    <p role="alert">{t("formChanged")}</p>
+    <button className={styles.submit} type="button" onClick={() => {
+      writeStep(0, null, true);
+      window.location.reload();
+    }}>{t("reloadForm")}</button>
+  </section>;
 
   if (successName) return <section className={styles.panel} role="status">
     <h2>{t("success", { firstName: successName })}</h2>
