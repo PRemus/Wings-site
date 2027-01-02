@@ -12,7 +12,8 @@ import { coachExamplePath, roleCopy, tourScenes, trainerScreens } from "../compo
 const stories = ["workout", "nutrition", "progress", "chat", "languages"];
 
 test("Pegasus has local video, poster and caption assets", () => {
-  for (const clip of ["hero", "coach", ...stories]) {
+  assert.ok(existsSync("public/pegasus/hero.webp"));
+  for (const clip of ["coach", ...stories]) {
     for (const ext of ["mp4", "webp"])
       assert.ok(existsSync("public/pegasus/" + clip + "." + ext), clip);
   }
@@ -105,6 +106,35 @@ test("coach tour starts on the dashboard and includes the import and payment scr
       assert.equal(new Set(images.map(image => image.toString("base64"))).size, names.length);
     }
   }
+});
+
+test("athlete tour opens on the personal dashboard and ends with the Pegasus conversation", () => {
+  const athlete = tourScenes.filter(scene => scene.role === 1);
+  assert.deepEqual(athlete.map(scene => scene.id), [
+    "athlete-dashboard", "workout", "nutrition", "athlete-progress", "athlete-chat",
+  ]);
+  assert.equal(athlete[0].text, "athleteDashboard");
+  assert.equal(athlete.at(-1)?.text, "athleteChat");
+  assert.equal(roleCopy.ro.athleteDashboard[0], "Dashboard");
+  assert.equal(roleCopy.ro.athleteChat[0], "Chat cu Pegasus");
+  for (const locale of siteLanguages) {
+    const tour = roleCopy[locale];
+    assert.match(tour.athleteChat[0], /Pegasus/);
+    const screen = (id: string) => readFileSync(`public/pegasus/${locale}/${id}.webp`);
+    for (const [personal, trainer, client] of [
+      ["athlete-dashboard", "trainer-dashboard", "client-today"],
+      ["athlete-chat", "trainer-chat", "chat"],
+    ]) {
+      const shot = screen(personal);
+      assert.ok(!shot.equals(screen(trainer)) && !shot.equals(screen(client)));
+    }
+  }
+});
+
+test("the exercise demos shared by the athlete and client tours are animated", () => {
+  const exercises = readFileSync("public/pegasus/exercise-previews.webp");
+  assert.equal(exercises.toString("ascii", 8, 12), "WEBP");
+  assert.ok(exercises.includes("ANIM") && exercises.includes("ANMF"));
 });
 
 test("client tour separates the assigned week and menu from self-training", () => {

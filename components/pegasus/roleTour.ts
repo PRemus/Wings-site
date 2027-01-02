@@ -20,7 +20,9 @@ type RoleCopy = {
   website: Scene;
   requests: Scene;
   plans: Scene;
+  athleteDashboard: Scene;
   personal: Scene;
+  athleteChat: Scene;
   today: Scene;
   week: Scene;
   meals: Scene;
@@ -46,10 +48,12 @@ export const roleCopy: Record<SiteLanguage, RoleCopy> = {
     website: ["Site", "Pagina ta de antrenor.", "Adaugă poze, specializări și pachete, apoi publică gratuit site-ul tău. Trimite linkul celor care te întreabă cum pot lucra cu tine."],
     requests: ["Cereri", "Mara vrea să înceapă.", "Din formularul de pe site, cererea Marei ajunge direct în Wings. Îi citești răspunsurile și discutați despre obiectivul ei. Lucrezi deja cu cineva? Îl poți invita direct prin cod."],
     plans: ["Planuri", "Un plan pentru fiecare.", "Pornești de la un șablon sau creezi un plan de la zero. Pentru Mara alegi trei zile de sală, stabilești seriile, repetările și pauzele, apoi îi pregătești meniul."],
+    athleteDashboard: ["Dashboard", "Cum arată ziua ta?", "Pe ecranul „Azi” vezi dacă ai antrenament sau zi de pauză. Tot aici verifici următorul antrenament, bifezi obiceiurile și urmărești caloriile și greutatea."],
+    athleteChat: ["Chat cu Pegasus", "Pegas îți răspunde.", "Ai trei zile pe săptămână pentru sală? Pe ecranul „Azi”, apasă pe Pegas și întreabă-l cum să-ți faci programul. Îți arată cum alegi zilele, adaugi exercițiile și salvezi planul."],
     personal: ["Progres", "Urmărește-ți progresul.", "Ai un obiectiv de greutate? Notează cum evoluezi, adaugă măsurători și compară fotografii în timp. Dacă ești și antrenor, progresul tău rămâne separat de cel al clienților."],
     today: ["Azi", "Ce ai de făcut azi?", "Deschizi Wings și vezi antrenamentul pregătit de antrenor, câte exerciții ai și cât durează. Tot aici găsești obiceiurile de azi și data următorului check-in."],
-    week: ["Săptămână", "Săptămâna mea.", "Ai terminat un antrenament din cele patru planificate. Vezi ce ți-a pregătit antrenorul pentru azi, verifici seriile și repetările fiecărui exercițiu și începi direct din program."],
-    meals: ["Nutriție", "Ce mai ai în meniu?", "Bifezi mesele din planul primit de la antrenor. În exemplul de aici, după trei mese din patru, ai ajuns la 1.550 din 2.150 kcal. Vezi și câte proteine, câți carbohidrați și câte grăsimi ai consumat."],
+    week: ["Săptămână", "Săptămâna mea.", "Vezi ce ți-a pregătit antrenorul pentru azi. La fiecare exercițiu ai o demonstrație, numărul de serii și repetările. Începi antrenamentul direct din program."],
+    meals: ["Nutriție", "Ce mai ai în meniu?", "Ai bifat trei mese din patru. La cină ai toast cu ou și avocado. Lângă poza fiecărei mese vezi caloriile și cantitățile de proteine, carbohidrați și grăsimi."],
   },
   en: {
     dashboard: ["Dashboard", "Your coaching day.", "Ana trains at 8. Mara just finished her workout. Your dashboard shows who’s next, how many clients are training today and which check-ins need attention."],
@@ -70,10 +74,12 @@ export const roleCopy: Record<SiteLanguage, RoleCopy> = {
     website: ["Website", "Your coaching website.", "Add photos, specialties and packages, then publish your site for free. When someone asks about working with you, send them your link."],
     requests: ["Applications", "Mara is ready to start.", "Mara fills out the form on your site. Read her answers in Wings and talk about her goals. Already working with someone? Invite them directly with a code."],
     plans: ["Plans", "A plan for each client.", "Start from a template or build a plan from scratch. Give Mara three gym days, set her reps, sets and rest times, then plan her meals."],
+    athleteDashboard: ["Dashboard", "What’s on today?", "Open Today to see whether it’s a workout day or a rest day. Preview your next session, check off your habits and track your calories and weight in one place."],
+    athleteChat: ["Chat with Pegasus", "Three days to train. What’s the plan?", "Tap Pegas on the Today screen in the app and tell him how often you can train. The sample chat shows how to choose your workout days and save your plan."],
     personal: ["Progress", "Track your own progress.", "Working toward a target weight? Log your weight, add measurements and compare photos over time. If you also coach, your progress stays separate from your clients’ records."],
     today: ["Today", "What’s on today?", "Open Wings to see the workout your coach assigned, how many exercises you have and how long it takes. Check today’s habits and your next check-in date."],
-    week: ["Week", "My week.", "You’ve finished one of four planned workouts. See what your coach scheduled for today, check the sets and reps for each exercise and start the workout right from your weekly plan."],
-    meals: ["Nutrition", "What’s left on the menu?", "Check off meals from your coach’s plan. In this example, three of four meals add up to 1,550 of 2,150 kcal. See how much protein, carbs and fat you’ve logged so far."],
+    week: ["Week", "My week.", "See what your coach has planned for today. Each exercise comes with a demo, sets and reps. Start your workout right from your weekly plan."],
+    meals: ["Nutrition", "What’s left on the menu?", "You’ve checked off three meals out of four. Egg and avocado toast is on the menu for dinner. Each photo comes with the calories, protein, carbs and fat for that meal."],
   },
   de: {
     dashboard: ["Dashboard", "Dein Tag als Coach.", "Ana trainiert um 8 Uhr. Mara ist gerade fertig geworden. Im Dashboard siehst du, wer als Nächstes dran ist, wer heute trainiert und welche Check-ins anstehen."],
@@ -94,10 +100,12 @@ export const roleCopy: Record<SiteLanguage, RoleCopy> = {
     website: ["Website", "Deine Coaching-Website.", "Füge Fotos, Schwerpunkte und Pakete hinzu und veröffentliche deine Website kostenlos. Wer mit dir trainieren möchte, bekommt deinen Link."],
     requests: ["Anfragen", "Mara möchte loslegen.", "Mara füllt das Formular auf deiner Website aus. Lies ihre Antworten in Wings und besprecht ihre Ziele. Bestehende Kunden kannst du direkt per Code einladen."],
     plans: ["Pläne", "Ein individueller Plan.", "Nutze eine Vorlage oder beginne von vorn. Plane für Mara drei Trainingstage, lege Sätze, Wiederholungen und Pausen fest und stelle ihre Mahlzeiten zusammen."],
+    athleteDashboard: ["Dashboard", "Was steht heute an?", "Unter „Heute“ siehst du, ob du trainierst oder einen Ruhetag hast. Schau dir deine nächste Einheit an, hake deine Gewohnheiten ab und behalte Kalorien und Gewicht im Blick."],
+    athleteChat: ["Chat mit Pegasus", "Drei Tage Zeit fürs Training?", "Tippe in der App unter „Heute“ auf Pegas und sag ihm, wie oft du trainieren kannst. Der Beispielchat zeigt dir, wie du deine Trainingstage auswählst und deinen Plan speicherst."],
     personal: ["Fortschritt", "Dein eigenes Ziel.", "Erfasse dein Gewicht und deine Maße und vergleiche Fotos im Zeitverlauf. Wenn du auch als Coach arbeitest, bleiben deine Fortschritte von denen deiner Kunden getrennt."],
     today: ["Heute", "Was steht heute an?", "Sieh dir das Training deines Coaches an, mit Übungen und voraussichtlicher Dauer. Hier findest du auch deine täglichen Gewohnheiten und den nächsten Check-in."],
-    week: ["Woche", "Meine Woche.", "Eine von vier Einheiten ist geschafft. Sieh nach, was dein Coach für heute geplant hat, prüfe die Sätze und Wiederholungen und starte direkt aus deinem Wochenplan."],
-    meals: ["Ernährung", "Was steht noch auf dem Speiseplan?", "Hake Mahlzeiten im Plan deines Coaches ab. Im Beispiel kommst du nach drei von vier Mahlzeiten auf 1.550 von 2.150 kcal. Sieh nach, wie viel Eiweiß, Kohlenhydrate und Fett du schon erfasst hast."],
+    week: ["Woche", "Meine Woche.", "Sieh dir an, was dein Coach für heute geplant hat. Zu jeder Übung siehst du die Bewegung, die Sätze und die Wiederholungen. Starte dein Training direkt im Wochenplan."],
+    meals: ["Ernährung", "Was steht noch auf dem Speiseplan?", "Drei von vier Mahlzeiten sind abgehakt. Zum Abendessen gibt es Avocadotoast mit Ei. Neben jedem Foto siehst du die Kalorien und die Mengen an Eiweiß, Kohlenhydraten und Fett."],
   },
   es: {
     dashboard: ["Panel", "Tu día de entrenador.", "Ana entrena a las 8. Mara acaba de terminar su sesión. Consulta la próxima cita, cuántos clientes entrenan hoy y qué revisiones tienes pendientes."],
@@ -118,10 +126,12 @@ export const roleCopy: Record<SiteLanguage, RoleCopy> = {
     website: ["Web", "Tu web de entrenador.", "Añade fotos, especialidades y paquetes y publica tu web gratis. Comparte el enlace con quienes quieran entrenar contigo."],
     requests: ["Solicitudes", "Mara quiere empezar.", "Mara rellena el formulario de tu web. Lee sus respuestas en Wings y habla con ella sobre sus objetivos. ¿Ya entrenas a alguien? Invítalo directamente con un código."],
     plans: ["Planes", "Un plan para cada cliente.", "Usa una plantilla o empieza desde cero. Programa tres días de gimnasio para Mara, define las series, las repeticiones y los descansos y prepara su menú."],
+    athleteDashboard: ["Panel", "¿Qué toca hoy?", "En «Hoy» ves si toca entrenar o descansar. Consulta tu próxima sesión, marca tus hábitos y revisa las calorías y el peso que has registrado."],
+    athleteChat: ["Chat con Pegasus", "¿Tres días para entrenar?", "En la app, toca a Pegas en «Hoy» y dile cuántos días puedes entrenar. En el chat de ejemplo verás cómo elegir tus días de entrenamiento y guardar tu plan."],
     personal: ["Progreso", "Sigue tu evolución.", "Registra el peso y las medidas y compara tus fotos a lo largo del tiempo. Si también entrenas a otras personas, tu progreso se guarda por separado."],
     today: ["Hoy", "¿Qué toca hoy?", "Consulta la rutina que te ha preparado tu entrenador, el número de ejercicios y la duración estimada. También puedes ver tus hábitos de hoy y la fecha de tu próxima revisión."],
-    week: ["Semana", "Mi semana.", "Ya has completado una de cuatro sesiones. Consulta lo que ha previsto tu entrenador para hoy, revisa las series y repeticiones de cada ejercicio y empieza desde tu plan semanal."],
-    meals: ["Nutrición", "¿Qué queda en el menú?", "Marca las comidas del plan de tu entrenador. En el ejemplo, tres de las cuatro comidas suman 1.550 de 2.150 kcal. Consulta también las proteínas, los hidratos y las grasas que llevas."],
+    week: ["Semana", "Mi semana.", "Consulta lo que te ha preparado tu entrenador para hoy. Cada ejercicio incluye una demostración, las series y las repeticiones. Empieza a entrenar desde tu plan semanal."],
+    meals: ["Nutrición", "¿Qué queda en el menú?", "Ya has marcado tres de las cuatro comidas. Para cenar te queda una tostada de huevo y aguacate. Junto a cada foto ves las calorías, las proteínas, los hidratos y las grasas del plato."],
   },
   fr: {
     dashboard: ["Tableau de bord", "Ta journée de coach.", "Ana s’entraîne à 8 h. Mara vient de terminer sa séance. Repère le prochain rendez-vous, les entraînements du jour et les bilans à vérifier."],
@@ -142,10 +152,12 @@ export const roleCopy: Record<SiteLanguage, RoleCopy> = {
     website: ["Site", "Ton site de coaching.", "Ajoute tes photos, tes spécialités et tes offres, puis publie ton site gratuitement. Partage ton lien avec les personnes qui souhaitent travailler avec toi."],
     requests: ["Demandes", "Mara veut se lancer.", "Mara remplit le formulaire sur ton site. Lis ses réponses dans Wings et discutez de ses objectifs. Tu as déjà des clients ? Invite-les directement avec un code."],
     plans: ["Programmes", "Un programme sur mesure.", "Pars d’un modèle ou crée un programme de zéro. Prévois trois séances par semaine pour Mara, fixe les séries, les répétitions et les pauses, puis prépare ses menus."],
+    athleteDashboard: ["Tableau de bord", "Au programme aujourd’hui ?", "L’écran « Aujourd’hui » t’indique si c’est un jour d’entraînement ou de repos. Consulte ta prochaine séance, coche tes habitudes et suis tes calories et ton poids."],
+    athleteChat: ["Chat avec Pegasus", "Trois jours pour t’entraîner ?", "Dans l’appli, touche Pegas sur l’écran « Aujourd’hui » et indique-lui tes disponibilités. L’exemple de conversation te montre comment choisir tes jours d’entraînement et enregistrer ton programme."],
     personal: ["Progrès", "Suis tes progrès.", "Note ton poids et tes mensurations et compare tes photos au fil du temps. Si tu es aussi coach, tes progrès restent séparés de ceux de tes clients."],
     today: ["Aujourd’hui", "Au programme du jour.", "Retrouve la séance préparée par ton coach, le nombre d’exercices et la durée estimée. Consulte tes habitudes du jour et la date de ton prochain bilan."],
-    week: ["Semaine", "Ma semaine.", "Tu as terminé une séance sur quatre. Découvre ce que ton coach a prévu pour aujourd’hui, vérifie les séries et les répétitions de chaque exercice et lance ta séance depuis le planning."],
-    meals: ["Nutrition", "Que reste-t-il au menu ?", "Coche les repas du plan de ton coach. Dans cet exemple, trois repas sur quatre représentent 1 550 kcal sur 2 150. Consulte aussi les quantités de protéines, de glucides et de lipides consommées."],
+    week: ["Semaine", "Ma semaine.", "Découvre la séance que ton coach a prévue pour aujourd’hui. Pour chaque exercice, tu vois le mouvement, les séries et les répétitions. Lance ta séance depuis le planning."],
+    meals: ["Nutrition", "Que reste-t-il au menu ?", "Tu as coché trois repas sur quatre. Pour le dîner, il te reste un toast à l’œuf et à l’avocat. À côté de chaque photo, tu retrouves les calories, les protéines, les glucides et les lipides du repas."],
   },
   it: {
     dashboard: ["Dashboard", "La tua giornata da coach.", "Ana si allena alle 8. Mara ha appena finito la sessione. Nella dashboard vedi il prossimo appuntamento, gli allenamenti di oggi e i check-in da controllare."],
@@ -166,10 +178,12 @@ export const roleCopy: Record<SiteLanguage, RoleCopy> = {
     website: ["Sito", "Il tuo sito da coach.", "Aggiungi foto, specializzazioni e pacchetti e pubblica il sito gratis. Condividi il link con chi vuole allenarsi con te."],
     requests: ["Richieste", "Mara vuole iniziare.", "Mara compila il modulo sul tuo sito. Leggi le risposte in Wings e parlate dei suoi obiettivi. Hai già dei clienti? Invitali direttamente con un codice."],
     plans: ["Piani", "Un piano per ogni cliente.", "Parti da un modello o crea un piano da zero. Scegli per Mara tre giorni in palestra, imposta serie, ripetizioni e pause, poi prepara il suo menù."],
+    athleteDashboard: ["Dashboard", "Cosa ti aspetta oggi?", "In «Oggi» vedi se è un giorno di allenamento o di riposo. Controlla la prossima sessione, spunta le tue abitudini e tieni d’occhio calorie e peso."],
+    athleteChat: ["Chat con Pegasus", "Tre giorni per allenarti?", "Nell’app, tocca Pegas nella schermata «Oggi» e digli quanti giorni puoi allenarti. La chat di esempio ti mostra come scegliere i giorni di allenamento e salvare la scheda."],
     personal: ["Progressi", "Segui i tuoi progressi.", "Registra peso e misure e confronta le foto nel tempo. Se sei anche coach, i tuoi progressi restano separati da quelli dei clienti."],
     today: ["Oggi", "Cosa ti aspetta oggi?", "Apri Wings per vedere la sessione preparata dal coach, il numero di esercizi e la durata prevista. Trovi anche le abitudini di oggi e la data del prossimo check-in."],
-    week: ["Settimana", "La mia settimana.", "Hai completato una delle quattro sessioni. Guarda cosa ha previsto il coach per oggi, controlla serie e ripetizioni per ogni esercizio e inizia dal programma settimanale."],
-    meals: ["Nutrizione", "Cosa resta nel menù?", "Spunta i pasti del piano del coach. In questo esempio, dopo tre pasti su quattro hai raggiunto 1.550 kcal su 2.150. Puoi anche controllare le proteine, i carboidrati e i grassi che hai consumato."],
+    week: ["Settimana", "La mia settimana.", "Scopri cosa ti ha preparato il coach per oggi. Per ogni esercizio trovi una dimostrazione, le serie e le ripetizioni. Avvia l’allenamento dal programma settimanale."],
+    meals: ["Nutrizione", "Cosa resta nel menù?", "Hai spuntato tre pasti su quattro. Per cena ti aspetta un toast con uovo e avocado. Accanto a ogni foto trovi calorie, proteine, carboidrati e grassi del pasto."],
   },
 };
 
@@ -183,9 +197,11 @@ export const tourScenes = [
   { role: 0, id: "trainer-clients", clip: "coach", text: "clients" },
   { role: 0, id: "trainer-plans", clip: "workout", text: "plans" },
   { role: 0, id: "trainer-requests", clip: "chat", text: "requests" },
+  { role: 1, id: "athlete-dashboard", clip: "languages", text: "athleteDashboard" },
   { role: 1, id: "workout", clip: "workout", text: 0 },
   { role: 1, id: "nutrition", clip: "nutrition", text: 1 },
   { role: 1, id: "athlete-progress", clip: "progress", text: "personal" },
+  { role: 1, id: "athlete-chat", clip: "chat", text: "athleteChat" },
   { role: 2, id: "client-today", clip: "workout", text: "today" },
   { role: 2, id: "client-week", clip: "workout", text: "week" },
   { role: 2, id: "client-nutrition", clip: "nutrition", text: "meals" },
